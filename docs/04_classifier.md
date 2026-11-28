@@ -1,6 +1,6 @@
 # 04 — EEG classifier
 
-**Evidence snapshot:** commit `386a78b` (`Add Study D classifier LOSO evidence`), based on `optimise` / `origin/optimise` commit `7b37a5c`. It commits the Study D LOSO runner, result JSON, score arrays, classifier documentation, and architecture diagram. The worktree also has unrelated uncommitted changes to `README.md` and `prototype/app.js`, plus ignored, untracked `INVESTIGATION_SUMMARY.md`; they are not used as evidence. Dataset/cache inputs are external or ignored unless explicitly stated. The origin branch/tag listing below is based on the user's verified check dated 2026-10-26.
+**Evidence snapshot:** locked Study D and Study Q results below remain as previously recorded. Exploratory cross-study artifacts are tracked on `optimise`; full zero-shot E/G result files were renamed in commit `9e5b0b4`. Their recorded run commit is `2423e45`; artifact files and scripts were added in `03c7cfb`. Dataset/cache inputs are external or ignored unless explicitly stated. The origin branch/tag listing below is based on the user's verified check dated 2026-10-26.
 
 ## 1. Purpose, inputs, and outputs
 
@@ -39,6 +39,8 @@ The final D lock calibrates scalar temperature against row/column sequence NLL. 
 | EEGNet | Epoch tensor (channels × time), configured feature window and channel selection. | BCE / softmax / combined sequence-loss modes; run-grouped CV script defaults to 30 epochs, patience 6, seed 42. No result artifact exists under `results/tables/`; the finalist lock reports MPS unavailable and CPU training not attempted. | `src/models/eegnet.py`; `scripts/run_eegnet_cv.py` | NOT RUN (recorded unavailable) | `optimise`; `splits/finalist_lock.json` |
 | RP/CWT CNN | Eight-channel 2D recurrence/CWT feature path. | Exploratory CNN; historical training metadata includes test-labelled runs and is not a clean control. | `src/models/cnn_classifier.py` and feature scripts on `CNN` | DEAD / SUPERSEDED | `CNN`; `classifier_protocol_audit.json`; `INVESTIGATION_SUMMARY.md` |
 | Study Q clean M0 | Study Q 9×8 group-flash data; membership masks, 1–12 Hz, no baseline, 0–0.8 s, decim 2. | Same streaming SGD family; 360 clean SE001/SE002 training runs; session-grouped OOF and separate SE003 one-shot evaluation. | `scripts/run_study_q_classifier_cv.py`; `splits/studyq_classifier_lock.json` | FINAL for Study Q locked comparison | `optimise`; Q lock/results |
+| M0-16ch (D-trained, frozen) | First 16 channels of the Study D common-channel order: F3 Fz F4 T7 C3 Cz C4 T8 CP3 CP4 P3 Pz P4 PO7 PO8 Oz; clean 1–12 Hz, baseline off. | Locked M0 recipe fitted on clean Study D RC/Train cache; exported at temperature 1.0. Zero-shot E/G scoring only. | `scripts/export_m0_channel_subset.py`; `scripts/score_frozen_m0_on_study.py` | EXPLORATORY (not locked) | `optimise`; `results/tables/zero_shot_m0_16ch_StudyE.json`; `results/tables/zero_shot_m0_16ch_StudyG.json` |
+| M0-pooled-16ch (D+E+G, LOSO) | Same 16-channel, 1–12 Hz, baseline-off M0 recipe and group-flash/row-column scoring by study. | Subject-held-out evaluation with pooled, D-only, and own-study training arms; uncalibrated full-repetition accuracy. | `scripts/run_pooled_loso.py`; `scripts/aggregate_pooled_loso.py` | EXPLORATORY (not locked) | `optimise`; `results/tables/pooled_loso_3seed.json` |
 
 ## 3. Selection protocol and Phase 2 screens
 
@@ -210,6 +212,63 @@ Study Q uses another dataset and group-flash design. It has 9×8 grid membership
 | SE003 one-shot | 180 runs, 36 subjects, 1,296 as-recorded characters; M0 EEG-only 55.86%, fused 59.41%. No stopping, flashes-per-character, or ITR estimand in the lock. | `study_q_test_once.json`; `splits/study_q_manifest.json`; `splits/studyq_classifier_lock.json` |
 | Calibration | Membership-grid sequence NLL, clean training-only OOF; temperature 1.6921645662. | `splits/studyq_classifier_lock.json` |
 
+## Exploratory cross-study classifier (D+E+G, 16 channels)
+
+This exploratory analysis asks whether a D-trained 16-channel clean M0 transfers zero-shot to Studies E/G, and whether pooled D+E+G training changes subject-held-out accuracy. It does not alter the paper-final clean M0 classifier, the 32-channel Study D manifest results, or any locked value.
+
+### Definition and zero-shot results
+
+The channel subset is F3, Fz, F4, T7, C3, Cz, C4, T8, CP3, CP4, P3, Pz, P4, PO7, PO8, Oz (first 16 channels of the Study D common-channel order). The D cache uses 1–12 Hz, baseline off, no artifact rejection, epoch −0.1…0.8 s, and the locked 0…0.8 s feature window with decimation 2. The exported 16-channel scorer uses temperature 1.0; the 32-channel Study D temperature does not apply. E/G are checkerboard group-flash Train files; scoring parses at native rate, uses `aggregate_membership_logits`, and reports depths through 10 sequences without tuning. Protocol/code: `scripts/export_m0_channel_subset.py`, `scripts/score_frozen_m0_on_study.py`; preprocessing recipe: `configs/classifier_optimization/preprocessing/baseline_off.json`, `splits/finalist_lock.json`.
+
+| Evaluation population | Runs / characters | Pooled epoch AUC | Accuracy at depth 10 | Per-subject depth-10 range | Evidence artifact |
+|---|---:|---:|---:|---:|---|
+| Study E Train, 8 subjects | 48 / 287 | .7016 | 36.93% | 2.78%–97.22% | `results/tables/zero_shot_m0_16ch_StudyE.json` |
+| Study G Train, 20 subjects | 120 / 721 | .7667 | 66.30% | 5.56%–100% | `results/tables/zero_shot_m0_16ch_StudyG.json` |
+
+The corresponding parse audits are `results/tables/zero_shot_StudyE_audit.json` (Study E Train; 48 runs, 287 characters) and `results/tables/zero_shot_StudyG_audit.json` (Study G Train; 120 runs, 721 characters). Both report zero parse failures. Values above come from the full result artifacts, not the one-run smoke result.
+
+### Pooled LOSO design and results
+
+The cache combines clean Study D RC/Train data with Study E and G Train files. LOSO holds out one study-labeled subject ID per fold within each study; whether IDs from different studies belong to the same participant is **UNVERIFIED**. The `pooled` arm trains on the other available study-labeled IDs across D/E/G; `d_only` trains on D, with a shared D-only scorer for E/G; `own_study` trains within the held-out subject ID’s study and is reported for E/G. Study D is evaluated with the existing row/column scorer; E/G use group-flash membership scoring. There are three seed offsets (0, 1000, 2000); the aggregate averages subject accuracy across seeds before the paired comparisons. Accuracy is uncalibrated full-repetition accuracy: no temperature, stopping rule, NLL, or ITR is evaluated. The 3-seed aggregate is in `results/tables/pooled_loso_3seed.json`; implementation is in `scripts/run_pooled_loso.py` and `scripts/aggregate_pooled_loso.py`.
+
+| LOSO population | Training arm | Mean full-repetition accuracy across seeds | Seed 0 / 1000 / 2000 | Evidence |
+|---|---|---:|---:|---|
+| Study D, 17 held-out subjects | pooled | 77.53% | 77.92% / 77.16% / 77.52% | `results/tables/pooled_loso_3seed.json` |
+| Study D, 17 held-out subjects | d_only | 74.07% | 72.92% / 74.38% / 74.92% | `results/tables/pooled_loso_3seed.json` |
+| Study E, 8 held-out subjects | pooled | 48.55% | 47.99% / 48.66% / 49.01% | `results/tables/pooled_loso_3seed.json` |
+| Study E, 8 held-out subjects | d_only | 37.88% | 38.58% / 38.22% / 36.85% | `results/tables/pooled_loso_3seed.json` |
+| Study E, 8 held-out subjects | own_study | 35.44% | 34.74% / 35.09% / 36.49% | `results/tables/pooled_loso_3seed.json` |
+| Study G, 20 held-out subjects | pooled | 75.96% | 76.00% / 76.14% / 75.72% | `results/tables/pooled_loso_3seed.json` |
+| Study G, 20 held-out subjects | d_only | 66.20% | 66.44% / 68.10% / 64.08% | `results/tables/pooled_loso_3seed.json` |
+| Study G, 20 held-out subjects | own_study | 69.27% | 71.86% / 67.70% / 68.26% | `results/tables/pooled_loso_3seed.json` |
+
+| Comparison family | LOSO population | Contrast | Mean paired difference (95% subject-bootstrap CI) | Better / tied / worse | Wilcoxon p | Holm p | Evidence |
+|---|---|---|---:|---:|---:|---:|---|
+| Primary (Holm over D/E/G) | Study D, 17 subjects | pooled − d_only | +3.46 pp (−0.49, +7.51) | 11 / 1 / 5 | .0928 | .0928 | `results/tables/pooled_loso_3seed.json` |
+| Primary (Holm over D/E/G) | Study E, 8 subjects | pooled − d_only | +10.67 pp (+6.64, +14.35) | 7 / 1 / 0 | .0180 | .0359 | `results/tables/pooled_loso_3seed.json` |
+| Primary (Holm over D/E/G) | Study G, 20 subjects | pooled − d_only | +9.75 pp (+6.88, +12.69) | 18 / 1 / 1 | .000182 | .000545 | `results/tables/pooled_loso_3seed.json` |
+| Secondary (Holm over E/G) | Study E, 8 subjects | pooled − own_study | +13.11 pp (+4.66, +22.26) | 6 / 1 / 1 | .0280 | .0280 | `results/tables/pooled_loso_3seed.json` |
+| Secondary (Holm over E/G) | Study G, 20 subjects | pooled − own_study | +6.68 pp (+1.90, +11.11) | 16 / 0 / 4 | .0121 | .0242 | `results/tables/pooled_loso_3seed.json` |
+
+The comparison families are named in the aggregation script header and were committed together with the seed-0 results in `03c7cfb`; repository history therefore does not timestamp them as pre-registered. The primary family is exploratory. The point estimates show pooled-versus-D-only gains in E and G, while the D comparison is not significant. Against own-study training, the pooled arm is higher in E and G in this analysis. Because pooled training uses more and more varied data (44 of 45 study-labeled subject IDs in the pooled training arm, versus fewer in the own-study arms; `results/tables/pooled_loso_3seed.json`), the supported interpretation is that more diverse training data helps here; these results do not establish a method-specific effect.
+
+**Scope and limitations:** Study E has 8 subjects and its confidence intervals are wide. Participant overlap across Studies D, E, and G is **UNVERIFIED**; the available repository documentation does not resolve it, so these folds establish held-out study-ID performance rather than verified person-level separation across datasets. These 16-channel results are not directly comparable to the 32-channel Study D clean M0 LOSO accuracy of 74.30%, because the channel setup and evaluation pipelines differ. No D manifest evaluation of the pooled model exists, and it must not be used for selection. The clean 32-channel M0 remains the paper-final classifier; none of these exploratory results changes a locked number.
+
+**Exploratory artifact ledger:**
+
+| Evidence | Population label | Artifact | Commit | Status |
+|---|---|---|---|---|
+| Parse audit | Study E Train, 8 subjects / 48 runs / 287 characters | `results/tables/zero_shot_StudyE_audit.json` | `03c7cfb` (run metadata `2423e45`) | EXPLORATORY |
+| Parse audit | Study G Train, 20 subjects / 120 runs / 721 characters | `results/tables/zero_shot_StudyG_audit.json` | `03c7cfb` (run metadata `2423e45`) | EXPLORATORY |
+| Zero-shot frozen scorer | Study E Train, 8 subjects / 48 runs / 287 characters | `results/tables/zero_shot_m0_16ch_StudyE.json` | `9e5b0b4` rename; run metadata `2423e45` | EXPLORATORY |
+| Zero-shot frozen scorer | Study G Train, 20 subjects / 120 runs / 721 characters | `results/tables/zero_shot_m0_16ch_StudyG.json` | `9e5b0b4` rename; run metadata `2423e45` | EXPLORATORY |
+| Pooled LOSO seed 0 | Studies D/E/G; 17/8/20 subjects respectively | `results/tables/pooled_loso_seed0.json` | `03c7cfb` (run metadata `2423e45`) | EXPLORATORY |
+| Pooled LOSO seed 1000 | Studies D/E/G; 17/8/20 subjects respectively | `results/tables/pooled_loso_seed1000.json` | `03c7cfb` (run metadata `2423e45`) | EXPLORATORY |
+| Pooled LOSO seed 2000 | Studies D/E/G; 17/8/20 subjects respectively | `results/tables/pooled_loso_seed2000.json` | `03c7cfb` (run metadata `2423e45`) | EXPLORATORY |
+| Three-seed aggregate | Studies D/E/G; 17/8/20 subjects respectively | `results/tables/pooled_loso_3seed.json` | `03c7cfb` | EXPLORATORY |
+
+**Ignored local inputs and provenance:** `data/cache/classifier_1_12_no_baseline_16ch.h5` and `data/cache/pooled_DEG_16ch.h5` are ignored local caches. The intended scorer output, `data/processed/m0_16ch_epoch_scorer.pkl`, is also an ignored local artifact but is not present in the current working copy. The channel-subset cache and scorer are regenerable with `scripts/export_m0_channel_subset.py`; the pooled cache is built by `scripts/run_pooled_loso.py`. No SHA-256 was supplied or recorded for these exploratory files, so their byte-level provenance is **UNVERIFIED**. The listed JSON results and scripts are committed evidence; ignored local inputs are not.
+
 ## 10. Limitations and open items
 
 - D OOF and manifest results have different populations and reverse the M3a-vs-M0 point-estimate sign; the cause is not isolated.
@@ -222,6 +281,8 @@ Study Q uses another dataset and group-flash design. It has 9×8 grid membership
 - Origin tags and the CNN remote branch tip are recorded from the user's origin check dated 2026-10-26; the local environment could not independently reach GitHub during this turn.
 - M2/M3a binary-logit calibration artifacts, nested sequence temperatures, and final lock temperatures use different scopes. Do not substitute one for another.
 - The earlier classical/Riemann artifacts contain 249-character metrics from a superseded sequence/character grouping path. The corrected nested results cover 498 characters. Treat the 249-character table as exploratory and superseded; do not interpret the accuracy gap as a separate subject population effect.
+- Cross-study exploratory results and their provenance limitations are summarized in the exploratory section above. The primary family is not time-stamped as pre-registered; participant overlap across D/E/G and ignored-file byte provenance remain **UNVERIFIED**.
+- `scripts/run_pooled_loso.py` contains a leftover no-op summary-loop assignment (`sx = {r["subject"]: r for r in []}`); remove or explain it in a future code cleanup. The pooled scorer has no calibration temperature or lock.
 
 ## 11. Reproduction and provenance checks
 
@@ -235,6 +296,14 @@ Commands below are limited to parser-confirmed arguments. Cache and dataset inpu
 | Riemann CV | `.venv/bin/python scripts/run_riemann_cv.py --cache data/cache/classifier_1_12_no_baseline.h5 --config configs/classifier_optimization/preprocessing/baseline_off.json --manifest splits/heldout_manifest.json --folds 3 --fit-samples 3000 --output results/tables/classifier_riemann_inner.json` | Validated parser flags; model choices and scores-output are optional. |
 | Nested calibration | `.venv/bin/python scripts/nested_sequence_calibration.py --cache data/cache/classifier_1_12_no_baseline.h5 --config configs/classifier_optimization/preprocessing/baseline_off.json --manifest splits/heldout_manifest.json --models M0 M2 M3a M3b --outer-folds 3 --inner-folds 3 --max-fit-samples 3000 --output results/tables/classifier_nested_calibration.json --scores results/tables/classifier_nested_calibration_scores.npz` | Run only if regenerating training-only OOF artifacts; script has no held-out evaluation. |
 | Study Q session-grouped CV | `.venv/bin/python scripts/run_study_q_classifier_cv.py --scheme session --folds 3 --output results/tables/study_q_classifier_inner.json` | Parser also accepts cache, manifest, exclusions, scores. Uses Study Q paths/defaults. |
+| Export exploratory 16-channel M0 | `.venv/bin/python scripts/export_m0_channel_subset.py --channels F3 Fz F4 T7 C3 Cz C4 T8 CP3 CP4 P3 Pz P4 PO7 PO8 Oz --subset-cache data/cache/classifier_1_12_no_baseline_16ch_repro.h5 --output data/processed/m0_16ch_epoch_scorer_repro.pkl` | Uses parser-defined options; fits the locked M0 recipe on the D clean cache. |
+| Audit Study E Train files | `.venv/bin/python scripts/score_frozen_m0_on_study.py --study-dir /path/to/StudyE --label StudyE --phase Train --audit-only --output results/tables/zero_shot_StudyE_audit_reproduced.json` | Parser-confirmed; audit only, no scorer loaded. |
+| Audit Study G Train files | `.venv/bin/python scripts/score_frozen_m0_on_study.py --study-dir /path/to/StudyG --label StudyG --phase Train --audit-only --output results/tables/zero_shot_StudyG_audit_reproduced.json` | Parser-confirmed; audit only, no scorer loaded. |
+| Zero-shot score Study E Train | `.venv/bin/python scripts/score_frozen_m0_on_study.py --study-dir /path/to/StudyE --label StudyE --phase Train --target-flashes-per-selection 20 --scorer data/processed/m0_16ch_epoch_scorer_repro.pkl --output results/tables/zero_shot_m0_16ch_StudyE_reproduced.json` | Parser-confirmed; requires the external Study E directory and exported scorer. |
+| Zero-shot score Study G Train | `.venv/bin/python scripts/score_frozen_m0_on_study.py --study-dir /path/to/StudyG --label StudyG --phase Train --target-flashes-per-selection 20 --scorer data/processed/m0_16ch_epoch_scorer_repro.pkl --output results/tables/zero_shot_m0_16ch_StudyG_reproduced.json` | Parser-confirmed; requires the external Study G directory and exported scorer. |
+| Pooled LOSO seed 0 | `.venv/bin/python scripts/run_pooled_loso.py --e-dir /path/to/StudyE --g-dir /path/to/StudyG --pooled-cache data/cache/pooled_DEG_16ch_repro.h5 --seed-offset 0 --output results/tables/pooled_loso_seed0_reproduced.json` | Parser-confirmed; about 90 subject-held-out classifier fits across Studies D/E/G per seed; requires external E/G Train files. |
+| Pooled LOSO seed 1000 / 2000 | Repeat the pooled LOSO command with `--seed-offset 1000` and `--seed-offset 2000`, changing the output filename for each run. | Parser-confirmed; long-running. |
+| Aggregate three pooled LOSO seeds | `.venv/bin/python scripts/aggregate_pooled_loso.py --inputs results/tables/pooled_loso_seed0.json results/tables/pooled_loso_seed1000.json results/tables/pooled_loso_seed2000.json --output results/tables/pooled_loso_3seed.json` | Parser-confirmed; primary and secondary families as recorded in the aggregate artifact. |
 | Lock digests | `shasum -a 256 splits/finalist_lock.json splits/ablation_lock.json splits/heldout_manifest.json splits/studyq_classifier_lock.json splits/study_q_manifest.json` | Compare to hashes embedded in lock/result files where present. |
 | Inspect one-shot D evaluator CLI | `scripts/evaluate_classifier_manifest.py` | Parser includes `--allow-heldout-eval`, `--dry-run-training`, `--lock`, `--manifest`, `--cache`, `--config`, `--raw-dir`, `--old-model`, `--output`. Already run; do not rerun. |
 
@@ -254,3 +323,4 @@ No command is given for an EEGNet result because no result artifact is present; 
 10. Study D clean M0 LOSO is EEG-only (no LM/fusion): 17 subjects held out one at a time; 498 characters; AUC .7869; calibrated row/column NLL 1.6639; full/stopped accuracy 74.30/73.90%; 6.86 mean sequences.
 11. LOSO stopped EEG-only accuracy 73.90% vs run-grouped OOF EEG-only 79.52% at the same policy: −5.56 pp, descriptive cross-protocol gap.
 12. Neither D OOF, D manifest, D LOSO, nor Q numbers should be pooled across studies or evaluation populations; all future priors consume the locked calibrated score interface.
+13. Exploratory cross-study tier: D-trained frozen 16-channel M0 gives 36.93% at depth 10 on Study E Train and 66.30% on Study G Train; 3-seed pooled LOSO accuracy is 48.55% (E) and 75.96% (G), with no significant D pooled-versus-D-only difference. This does not change the locked 32-channel clean M0.
