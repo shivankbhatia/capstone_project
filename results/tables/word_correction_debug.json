@@ -1,0 +1,151 @@
+{
+  "exploratory": true,
+  "policy": "full",
+  "words": 83,
+  "eligible_words": 71,
+  "truth_in_nbest": 68,
+  "lm_only_picks_truth": {
+    "distilgpt2|space": 0
+  },
+  "raw_word_accuracy": 0.6144578313253012,
+  "corrected_word_accuracy": 0.5903614457831325,
+  "raw_char_accuracy": 0.7871485943775102,
+  "corrected_char_accuracy": 0.7791164658634538,
+  "fixed": 0,
+  "harmed": 2,
+  "harm_fraction_of_raw_correct": 0.0392156862745098,
+  "word_accuracy_grid_all_words": {
+    "distilgpt2|space": {
+      "0.0": 0.6144578313253012,
+      "0.1": 0.6144578313253012,
+      "0.2": 0.6144578313253012,
+      "0.3": 0.5662650602409639,
+      "0.5": 0.5662650602409639,
+      "0.75": 0.5180722891566265,
+      "1.0": 0.4819277108433735,
+      "1.5": 0.40963855421686746,
+      "2.0": 0.3373493975903614
+    }
+  },
+  "loso_selected": {
+    "D_01": {
+      "model": "distilgpt2",
+      "format": "space",
+      "beta": 0.0
+    },
+    "D_02": {
+      "model": "distilgpt2",
+      "format": "space",
+      "beta": 0.0
+    },
+    "D_03": {
+      "model": "distilgpt2",
+      "format": "space",
+      "beta": 0.0
+    },
+    "D_04": {
+      "model": "distilgpt2",
+      "format": "space",
+      "beta": 0.1
+    },
+    "D_05": {
+      "model": "distilgpt2",
+      "format": "space",
+      "beta": 0.0
+    },
+    "D_06": {
+      "model": "distilgpt2",
+      "format": "space",
+      "beta": 0.1
+    },
+    "D_07": {
+      "model": "distilgpt2",
+      "format": "space",
+      "beta": 0.0
+    },
+    "D_08": {
+      "model": "distilgpt2",
+      "format": "space",
+      "beta": 0.0
+    },
+    "D_09": {
+      "model": "distilgpt2",
+      "format": "space",
+      "beta": 0.0
+    },
+    "D_10": {
+      "model": "distilgpt2",
+      "format": "space",
+      "beta": 0.0
+    },
+    "D_11": {
+      "model": "distilgpt2",
+      "format": "space",
+      "beta": 0.0
+    },
+    "D_12": {
+      "model": "distilgpt2",
+      "format": "space",
+      "beta": 0.0
+    },
+    "D_13": {
+      "model": "distilgpt2",
+      "format": "space",
+      "beta": 0.0
+    },
+    "D_14": {
+      "model": "distilgpt2",
+      "format": "space",
+      "beta": 0.0
+    },
+    "D_15": {
+      "model": "distilgpt2",
+      "format": "space",
+      "beta": 0.0
+    },
+    "D_16": {
+      "model": "distilgpt2",
+      "format": "space",
+      "beta": 0.0
+    },
+    "D_17": {
+      "model": "distilgpt2",
+      "format": "space",
+      "beta": 0.0
+    }
+  },
+  "paired_word_accuracy": {
+    "n_subjects": 17,
+    "mean_difference": -0.026470588235294117,
+    "ci95": [
+      -0.06470588235294118,
+      0.0
+    ],
+    "wilcoxon_p": 0.17971249487899976,
+    "better": 0,
+    "tied": 15,
+    "worse": 2
+  },
+  "settings": {
+    "models": [
+      "distilgpt2"
+    ],
+    "formats": [
+      "space"
+    ],
+    "k": 5,
+    "beam": 200,
+    "n_best": 100,
+    "betas": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.5,
+      0.75,
+      1.0,
+      1.5,
+      2.0
+    ]
+  }
+}
