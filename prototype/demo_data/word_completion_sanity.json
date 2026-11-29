@@ -1,0 +1,1250 @@
+{
+ "arms": {
+  "eeg_only": {
+   "alpha": 0.0,
+   "suggestions": false
+  },
+  "lm": {
+   "alpha": 0.1,
+   "suggestions": false
+  },
+  "lm_wc": {
+   "alpha": 0.1,
+   "suggestions": true
+  }
+ },
+ "label": "Word suggestions \u2014 simulated EEG; concept feature, not evaluated in the paper.",
+ "metric_definitions": {
+  "char_accuracy": "100 * max(0, 1 - Levenshtein(final text, intended) / len(intended))",
+  "chars_per_min": "characters in the final text / recording minutes",
+  "itr_bits_per_min": "sum over selections of Wolpaw bits(N = selectable cells at that selection, P = arm's fraction of correct selections) / recording minutes",
+  "keystroke_savings": "1 - selections / characters of the intended text",
+  "recording_ms": "recorded flashes x 125 ms (feedback pauses excluded)",
+  "selections": "number of selections made",
+  "sequences": "sum of sequences used"
+ },
+ "note": "reported as computed; nothing tuned",
+ "pooled_mean_of_preset_means": {
+  "arm3_vs_arm2": {
+   "runs": 500,
+   "seeds_less_accurate": 95,
+   "seeds_slower": 46
+  },
+  "eeg_only": {
+   "char_accuracy": 92.1814,
+   "chars_per_min": 4.0787,
+   "itr_bits_per_min": 22.2618,
+   "keystroke_savings": 0.0,
+   "recording_ms": 198696.0,
+   "selections": 13.6,
+   "sequences": 93.504
+  },
+  "lm": {
+   "char_accuracy": 93.8642,
+   "chars_per_min": 4.3519,
+   "itr_bits_per_min": 24.2664,
+   "keystroke_savings": 0.0,
+   "recording_ms": 188164.5,
+   "selections": 13.6,
+   "sequences": 88.548
+  },
+  "lm_wc": {
+   "char_accuracy": 94.7815,
+   "chars_per_min": 7.1844,
+   "itr_bits_per_min": 24.3483,
+   "keystroke_savings": 0.3559,
+   "recording_ms": 118498.25,
+   "selections": 8.256,
+   "sequences": 54.126
+  }
+ },
+ "presets": {
+  "CALL MY NURSE": {
+   "arm3_vs_arm2": {
+    "seeds": 50,
+    "seeds_less_accurate": 13,
+    "seeds_slower": 4
+   },
+   "eeg_only": {
+    "char_accuracy": {
+     "max": 100.0,
+     "mean": 90.925,
+     "min": 69.23
+    },
+    "chars_per_min": {
+     "max": 4.71,
+     "mean": 4.0926,
+     "min": 3.14
+    },
+    "itr_bits_per_min": {
+     "max": 29.03,
+     "mean": 21.6848,
+     "min": 13.66
+    },
+    "keystroke_savings": {
+     "max": 0.0,
+     "mean": 0.0,
+     "min": 0.0
+    },
+    "recording_ms": {
+     "max": 212500.0,
+     "mean": 188232.5,
+     "min": 155125.0
+    },
+    "selections": {
+     "max": 13.0,
+     "mean": 13.0,
+     "min": 13.0
+    },
+    "sequences": {
+     "max": 100.0,
+     "mean": 88.58,
+     "min": 73.0
+    }
+   },
+   "lm": {
+    "char_accuracy": {
+     "max": 100.0,
+     "mean": 91.5402,
+     "min": 69.23
+    },
+    "chars_per_min": {
+     "max": 5.1,
+     "mean": 4.3252,
+     "min": 3.49
+    },
+    "itr_bits_per_min": {
+     "max": 31.45,
+     "mean": 23.1206,
+     "min": 13.81
+    },
+    "keystroke_savings": {
+     "max": 0.0,
+     "mean": 0.0,
+     "min": 0.0
+    },
+    "recording_ms": {
+     "max": 206125.0,
+     "mean": 179435.0,
+     "min": 146625.0
+    },
+    "selections": {
+     "max": 13.0,
+     "mean": 13.0,
+     "min": 13.0
+    },
+    "sequences": {
+     "max": 97.0,
+     "mean": 84.44,
+     "min": 69.0
+    }
+   },
+   "lm_wc": {
+    "char_accuracy": {
+     "max": 100.0,
+     "mean": 93.2312,
+     "min": 61.54
+    },
+    "chars_per_min": {
+     "max": 10.78,
+     "mean": 6.9588,
+     "min": 3.25
+    },
+    "itr_bits_per_min": {
+     "max": 36.06,
+     "mean": 23.475,
+     "min": 13.37
+    },
+    "keystroke_savings": {
+     "max": 0.4615,
+     "mean": 0.38,
+     "min": 0.0769
+    },
+    "recording_ms": {
+     "max": 203375.0,
+     "mean": 117817.5,
+     "min": 72375.0
+    },
+    "selections": {
+     "max": 12.0,
+     "mean": 8.06,
+     "min": 7.0
+    },
+    "sequences": {
+     "max": 92.0,
+     "mean": 53.74,
+     "min": 33.0
+    }
+   }
+  },
+  "GOOD MORNING": {
+   "arm3_vs_arm2": {
+    "seeds": 50,
+    "seeds_less_accurate": 8,
+    "seeds_slower": 3
+   },
+   "eeg_only": {
+    "char_accuracy": {
+     "max": 100.0,
+     "mean": 91.8338,
+     "min": 75.0
+    },
+    "chars_per_min": {
+     "max": 5.29,
+     "mean": 4.0402,
+     "min": 3.29
+    },
+    "itr_bits_per_min": {
+     "max": 29.44,
+     "mean": 21.9382,
+     "min": 13.77
+    },
+    "keystroke_savings": {
+     "max": 0.0,
+     "mean": 0.0,
+     "min": 0.0
+    },
+    "recording_ms": {
+     "max": 218875.0,
+     "mean": 176460.0,
+     "min": 136000.0
+    },
+    "selections": {
+     "max": 12.0,
+     "mean": 12.0,
+     "min": 12.0
+    },
+    "sequences": {
+     "max": 103.0,
+     "mean": 83.04,
+     "min": 64.0
+    }
+   },
+   "lm": {
+    "char_accuracy": {
+     "max": 100.0,
+     "mean": 94.1672,
+     "min": 75.0
+    },
+    "chars_per_min": {
+     "max": 5.21,
+     "mean": 4.3246,
+     "min": 3.35
+    },
+    "itr_bits_per_min": {
+     "max": 32.16,
+     "mean": 24.2132,
+     "min": 15.6
+    },
+    "keystroke_savings": {
+     "max": 0.0,
+     "mean": 0.0,
+     "min": 0.0
+    },
+    "recording_ms": {
+     "max": 214625.0,
+     "mean": 167152.5,
+     "min": 138125.0
+    },
+    "selections": {
+     "max": 12.0,
+     "mean": 12.0,
+     "min": 12.0
+    },
+    "sequences": {
+     "max": 101.0,
+     "mean": 78.66,
+     "min": 65.0
+    }
+   },
+   "lm_wc": {
+    "char_accuracy": {
+     "max": 100.0,
+     "mean": 95.6664,
+     "min": 66.67
+    },
+    "chars_per_min": {
+     "max": 18.29,
+     "mean": 11.6112,
+     "min": 3.43
+    },
+    "itr_bits_per_min": {
+     "max": 37.84,
+     "mean": 25.4096,
+     "min": 14.77
+    },
+    "keystroke_savings": {
+     "max": 0.6667,
+     "mean": 0.5784,
+     "min": 0.0
+    },
+    "recording_ms": {
+     "max": 209625.0,
+     "mean": 72652.5,
+     "min": 39375.0
+    },
+    "selections": {
+     "max": 12.0,
+     "mean": 5.06,
+     "min": 4.0
+    },
+    "sequences": {
+     "max": 96.0,
+     "mean": 33.28,
+     "min": 18.0
+    }
+   }
+  },
+  "I AM IN PAIN": {
+   "arm3_vs_arm2": {
+    "seeds": 50,
+    "seeds_less_accurate": 11,
+    "seeds_slower": 7
+   },
+   "eeg_only": {
+    "char_accuracy": {
+     "max": 100.0,
+     "mean": 90.6674,
+     "min": 66.67
+    },
+    "chars_per_min": {
+     "max": 5.46,
+     "mean": 4.1094,
+     "min": 3.35
+    },
+    "itr_bits_per_min": {
+     "max": 29.86,
+     "mean": 21.7682,
+     "min": 13.73
+    },
+    "keystroke_savings": {
+     "max": 0.0,
+     "mean": 0.0,
+     "min": 0.0
+    },
+    "recording_ms": {
+     "max": 214625.0,
+     "mean": 174547.5,
+     "min": 131750.0
+    },
+    "selections": {
+     "max": 12.0,
+     "mean": 12.0,
+     "min": 12.0
+    },
+    "sequences": {
+     "max": 101.0,
+     "mean": 82.14,
+     "min": 62.0
+    }
+   },
+   "lm": {
+    "char_accuracy": {
+     "max": 100.0,
+     "mean": 91.667,
+     "min": 75.0
+    },
+    "chars_per_min": {
+     "max": 5.13,
+     "mean": 4.2744,
+     "min": 3.41
+    },
+    "itr_bits_per_min": {
+     "max": 31.67,
+     "mean": 22.9788,
+     "min": 14.23
+    },
+    "keystroke_savings": {
+     "max": 0.0,
+     "mean": 0.0,
+     "min": 0.0
+    },
+    "recording_ms": {
+     "max": 206125.0,
+     "mean": 168427.5,
+     "min": 140250.0
+    },
+    "selections": {
+     "max": 12.0,
+     "mean": 12.0,
+     "min": 12.0
+    },
+    "sequences": {
+     "max": 97.0,
+     "mean": 79.26,
+     "min": 66.0
+    }
+   },
+   "lm_wc": {
+    "char_accuracy": {
+     "max": 100.0,
+     "mean": 93.167,
+     "min": 66.67
+    },
+    "chars_per_min": {
+     "max": 7.84,
+     "mean": 5.5314,
+     "min": 3.51
+    },
+    "itr_bits_per_min": {
+     "max": 32.44,
+     "mean": 23.0632,
+     "min": 12.94
+    },
+    "keystroke_savings": {
+     "max": 0.3333,
+     "mean": 0.2383,
+     "min": 0.0
+    },
+    "recording_ms": {
+     "max": 190125.0,
+     "mean": 133512.5,
+     "min": 91875.0
+    },
+    "selections": {
+     "max": 12.0,
+     "mean": 9.14,
+     "min": 8.0
+    },
+    "sequences": {
+     "max": 87.0,
+     "mean": 61.06,
+     "min": 42.0
+    }
+   }
+  },
+  "I NEED WATER": {
+   "arm3_vs_arm2": {
+    "seeds": 50,
+    "seeds_less_accurate": 7,
+    "seeds_slower": 0
+   },
+   "eeg_only": {
+    "char_accuracy": {
+     "max": 100.0,
+     "mean": 94.3344,
+     "min": 75.0
+    },
+    "chars_per_min": {
+     "max": 5.13,
+     "mean": 4.0584,
+     "min": 3.27
+    },
+    "itr_bits_per_min": {
+     "max": 29.03,
+     "mean": 22.7438,
+     "min": 12.82
+    },
+    "keystroke_savings": {
+     "max": 0.0,
+     "mean": 0.0,
+     "min": 0.0
+    },
+    "recording_ms": {
+     "max": 214625.0,
+     "mean": 177947.5,
+     "min": 140250.0
+    },
+    "selections": {
+     "max": 12.0,
+     "mean": 12.0,
+     "min": 12.0
+    },
+    "sequences": {
+     "max": 101.0,
+     "mean": 83.74,
+     "min": 66.0
+    }
+   },
+   "lm": {
+    "char_accuracy": {
+     "max": 100.0,
+     "mean": 94.8342,
+     "min": 75.0
+    },
+    "chars_per_min": {
+     "max": 5.21,
+     "mean": 4.2888,
+     "min": 3.34
+    },
+    "itr_bits_per_min": {
+     "max": 32.16,
+     "mean": 24.265,
+     "min": 12.82
+    },
+    "keystroke_savings": {
+     "max": 0.0,
+     "mean": 0.0,
+     "min": 0.0
+    },
+    "recording_ms": {
+     "max": 214625.0,
+     "mean": 168767.5,
+     "min": 138125.0
+    },
+    "selections": {
+     "max": 12.0,
+     "mean": 12.0,
+     "min": 12.0
+    },
+    "sequences": {
+     "max": 101.0,
+     "mean": 79.42,
+     "min": 65.0
+    }
+   },
+   "lm_wc": {
+    "char_accuracy": {
+     "max": 100.0,
+     "mean": 95.0,
+     "min": 58.33
+    },
+    "chars_per_min": {
+     "max": 12.15,
+     "mean": 7.8568,
+     "min": 3.52
+    },
+    "itr_bits_per_min": {
+     "max": 37.73,
+     "mean": 25.0878,
+     "min": 11.3
+    },
+    "keystroke_savings": {
+     "max": 0.5,
+     "mean": 0.4417,
+     "min": 0.0
+    },
+    "recording_ms": {
+     "max": 156875.0,
+     "mean": 95522.5,
+     "min": 59250.0
+    },
+    "selections": {
+     "max": 12.0,
+     "mean": 6.7,
+     "min": 6.0
+    },
+    "sequences": {
+     "max": 73.0,
+     "mean": 43.78,
+     "min": 27.0
+    }
+   }
+  },
+  "I WOULD LIKE SOME WATER": {
+   "arm3_vs_arm2": {
+    "seeds": 50,
+    "seeds_less_accurate": 14,
+    "seeds_slower": 0
+   },
+   "eeg_only": {
+    "char_accuracy": {
+     "max": 100.0,
+     "mean": 93.5636,
+     "min": 78.26
+    },
+    "chars_per_min": {
+     "max": 4.78,
+     "mean": 4.1122,
+     "min": 3.55
+    },
+    "itr_bits_per_min": {
+     "max": 27.63,
+     "mean": 22.7406,
+     "min": 16.97
+    },
+    "keystroke_savings": {
+     "max": 0.0,
+     "mean": 0.0,
+     "min": 0.0
+    },
+    "recording_ms": {
+     "max": 380375.0,
+     "mean": 332562.5,
+     "min": 289000.0
+    },
+    "selections": {
+     "max": 23.0,
+     "mean": 23.0,
+     "min": 23.0
+    },
+    "sequences": {
+     "max": 179.0,
+     "mean": 156.5,
+     "min": 136.0
+    }
+   },
+   "lm": {
+    "char_accuracy": {
+     "max": 100.0,
+     "mean": 94.607,
+     "min": 78.26
+    },
+    "chars_per_min": {
+     "max": 5.11,
+     "mean": 4.3822,
+     "min": 3.74
+    },
+    "itr_bits_per_min": {
+     "max": 31.55,
+     "mean": 24.6144,
+     "min": 17.24
+    },
+    "keystroke_savings": {
+     "max": 0.0,
+     "mean": 0.0,
+     "min": 0.0
+    },
+    "recording_ms": {
+     "max": 359125.0,
+     "mean": 314202.5,
+     "min": 269875.0
+    },
+    "selections": {
+     "max": 23.0,
+     "mean": 23.0,
+     "min": 23.0
+    },
+    "sequences": {
+     "max": 169.0,
+     "mean": 147.86,
+     "min": 127.0
+    }
+   },
+   "lm_wc": {
+    "char_accuracy": {
+     "max": 100.0,
+     "mean": 95.1296,
+     "min": 78.26
+    },
+    "chars_per_min": {
+     "max": 10.01,
+     "mean": 7.587,
+     "min": 4.01
+    },
+    "itr_bits_per_min": {
+     "max": 29.74,
+     "mean": 23.8426,
+     "min": 16.51
+    },
+    "keystroke_savings": {
+     "max": 0.5217,
+     "mean": 0.4182,
+     "min": 0.087
+    },
+    "recording_ms": {
+     "max": 314125.0,
+     "mean": 189862.5,
+     "min": 137875.0
+    },
+    "selections": {
+     "max": 21.0,
+     "mean": 13.38,
+     "min": 11.0
+    },
+    "sequences": {
+     "max": 144.0,
+     "mean": 87.0,
+     "min": 63.0
+    }
+   }
+  },
+  "PLEASE CALL MY DAUGHTER": {
+   "arm3_vs_arm2": {
+    "seeds": 50,
+    "seeds_less_accurate": 13,
+    "seeds_slower": 0
+   },
+   "eeg_only": {
+    "char_accuracy": {
+     "max": 100.0,
+     "mean": 92.0856,
+     "min": 82.61
+    },
+    "chars_per_min": {
+     "max": 4.57,
+     "mean": 4.0216,
+     "min": 3.39
+    },
+    "itr_bits_per_min": {
+     "max": 28.22,
+     "mean": 21.7354,
+     "min": 17.85
+    },
+    "keystroke_savings": {
+     "max": 0.0,
+     "mean": 0.0,
+     "min": 0.0
+    },
+    "recording_ms": {
+     "max": 380375.0,
+     "mean": 337917.5,
+     "min": 301750.0
+    },
+    "selections": {
+     "max": 23.0,
+     "mean": 23.0,
+     "min": 23.0
+    },
+    "sequences": {
+     "max": 179.0,
+     "mean": 159.02,
+     "min": 142.0
+    }
+   },
+   "lm": {
+    "char_accuracy": {
+     "max": 100.0,
+     "mean": 93.9982,
+     "min": 82.61
+    },
+    "chars_per_min": {
+     "max": 5.2,
+     "mean": 4.3066,
+     "min": 3.71
+    },
+    "itr_bits_per_min": {
+     "max": 29.32,
+     "mean": 23.8526,
+     "min": 19.9
+    },
+    "keystroke_savings": {
+     "max": 0.0,
+     "mean": 0.0,
+     "min": 0.0
+    },
+    "recording_ms": {
+     "max": 371875.0,
+     "mean": 319302.5,
+     "min": 265625.0
+    },
+    "selections": {
+     "max": 23.0,
+     "mean": 23.0,
+     "min": 23.0
+    },
+    "sequences": {
+     "max": 175.0,
+     "mean": 150.26,
+     "min": 125.0
+    }
+   },
+   "lm_wc": {
+    "char_accuracy": {
+     "max": 100.0,
+     "mean": 95.2168,
+     "min": 82.61
+    },
+    "chars_per_min": {
+     "max": 10.29,
+     "mean": 7.6502,
+     "min": 4.57
+    },
+    "itr_bits_per_min": {
+     "max": 30.61,
+     "mean": 23.8992,
+     "min": 15.75
+    },
+    "keystroke_savings": {
+     "max": 0.5217,
+     "mean": 0.4269,
+     "min": 0.1739
+    },
+    "recording_ms": {
+     "max": 288250.0,
+     "mean": 186892.5,
+     "min": 134125.0
+    },
+    "selections": {
+     "max": 19.0,
+     "mean": 13.18,
+     "min": 11.0
+    },
+    "sequences": {
+     "max": 131.0,
+     "mean": 85.24,
+     "min": 61.0
+    }
+   }
+  },
+  "PLEASE HELP": {
+   "arm3_vs_arm2": {
+    "seeds": 50,
+    "seeds_less_accurate": 4,
+    "seeds_slower": 2
+   },
+   "eeg_only": {
+    "char_accuracy": {
+     "max": 100.0,
+     "mean": 92.1826,
+     "min": 72.73
+    },
+    "chars_per_min": {
+     "max": 5.35,
+     "mean": 4.1048,
+     "min": 3.06
+    },
+    "itr_bits_per_min": {
+     "max": 30.91,
+     "mean": 22.614,
+     "min": 15.42
+    },
+    "keystroke_savings": {
+     "max": 0.0,
+     "mean": 0.0,
+     "min": 0.0
+    },
+    "recording_ms": {
+     "max": 187000.0,
+     "mean": 158100.0,
+     "min": 123250.0
+    },
+    "selections": {
+     "max": 11.0,
+     "mean": 11.0,
+     "min": 11.0
+    },
+    "sequences": {
+     "max": 88.0,
+     "mean": 74.4,
+     "min": 58.0
+    }
+   },
+   "lm": {
+    "char_accuracy": {
+     "max": 100.0,
+     "mean": 93.2734,
+     "min": 81.82
+    },
+    "chars_per_min": {
+     "max": 5.97,
+     "mean": 4.5152,
+     "min": 3.28
+    },
+    "itr_bits_per_min": {
+     "max": 34.22,
+     "mean": 25.1492,
+     "min": 15.77
+    },
+    "keystroke_savings": {
+     "max": 0.0,
+     "mean": 0.0,
+     "min": 0.0
+    },
+    "recording_ms": {
+     "max": 182750.0,
+     "mean": 145732.5,
+     "min": 110500.0
+    },
+    "selections": {
+     "max": 11.0,
+     "mean": 11.0,
+     "min": 11.0
+    },
+    "sequences": {
+     "max": 86.0,
+     "mean": 68.58,
+     "min": 52.0
+    }
+   },
+   "lm_wc": {
+    "char_accuracy": {
+     "max": 100.0,
+     "mean": 96.1822,
+     "min": 54.55
+    },
+    "chars_per_min": {
+     "max": 11.16,
+     "mean": 7.02,
+     "min": 3.95
+    },
+    "itr_bits_per_min": {
+     "max": 37.88,
+     "mean": 25.0242,
+     "min": 17.81
+    },
+    "keystroke_savings": {
+     "max": 0.4545,
+     "mean": 0.3909,
+     "min": 0.0909
+    },
+    "recording_ms": {
+     "max": 152000.0,
+     "mean": 96942.5,
+     "min": 59125.0
+    },
+    "selections": {
+     "max": 10.0,
+     "mean": 6.7,
+     "min": 6.0
+    },
+    "sequences": {
+     "max": 70.0,
+     "mean": 44.08,
+     "min": 27.0
+    }
+   }
+  },
+  "THANK YOU": {
+   "arm3_vs_arm2": {
+    "seeds": 50,
+    "seeds_less_accurate": 6,
+    "seeds_slower": 1
+   },
+   "eeg_only": {
+    "char_accuracy": {
+     "max": 100.0,
+     "mean": 92.0008,
+     "min": 66.67
+    },
+    "chars_per_min": {
+     "max": 4.98,
+     "mean": 4.0454,
+     "min": 3.18
+    },
+    "itr_bits_per_min": {
+     "max": 30.74,
+     "mean": 22.3056,
+     "min": 14.46
+    },
+    "keystroke_savings": {
+     "max": 0.0,
+     "mean": 0.0,
+     "min": 0.0
+    },
+    "recording_ms": {
+     "max": 159375.0,
+     "mean": 131070.0,
+     "min": 106250.0
+    },
+    "selections": {
+     "max": 9.0,
+     "mean": 9.0,
+     "min": 9.0
+    },
+    "sequences": {
+     "max": 75.0,
+     "mean": 61.68,
+     "min": 50.0
+    }
+   },
+   "lm": {
+    "char_accuracy": {
+     "max": 100.0,
+     "mean": 95.1116,
+     "min": 77.78
+    },
+    "chars_per_min": {
+     "max": 5.41,
+     "mean": 4.3256,
+     "min": 3.42
+    },
+    "itr_bits_per_min": {
+     "max": 33.36,
+     "mean": 24.8144,
+     "min": 14.88
+    },
+    "keystroke_savings": {
+     "max": 0.0,
+     "mean": 0.0,
+     "min": 0.0
+    },
+    "recording_ms": {
+     "max": 153000.0,
+     "mean": 125120.0,
+     "min": 99875.0
+    },
+    "selections": {
+     "max": 9.0,
+     "mean": 9.0,
+     "min": 9.0
+    },
+    "sequences": {
+     "max": 72.0,
+     "mean": 58.88,
+     "min": 47.0
+    }
+   },
+   "lm_wc": {
+    "char_accuracy": {
+     "max": 100.0,
+     "mean": 96.2226,
+     "min": 77.78
+    },
+    "chars_per_min": {
+     "max": 9.04,
+     "mean": 6.301,
+     "min": 4.08
+    },
+    "itr_bits_per_min": {
+     "max": 37.49,
+     "mean": 25.7912,
+     "min": 14.42
+    },
+    "keystroke_savings": {
+     "max": 0.3333,
+     "mean": 0.2955,
+     "min": 0.1111
+    },
+    "recording_ms": {
+     "max": 132375.0,
+     "mean": 89050.0,
+     "min": 59750.0
+    },
+    "selections": {
+     "max": 8.0,
+     "mean": 6.34,
+     "min": 6.0
+    },
+    "sequences": {
+     "max": 61.0,
+     "mean": 40.54,
+     "min": 27.0
+    }
+   }
+  },
+  "TURN OFF THE LIGHT": {
+   "arm3_vs_arm2": {
+    "seeds": 50,
+    "seeds_less_accurate": 16,
+    "seeds_slower": 2
+   },
+   "eeg_only": {
+    "char_accuracy": {
+     "max": 100.0,
+     "mean": 92.2202,
+     "min": 72.22
+    },
+    "chars_per_min": {
+     "max": 4.58,
+     "mean": 3.9714,
+     "min": 3.37
+    },
+    "itr_bits_per_min": {
+     "max": 28.0,
+     "mean": 21.7242,
+     "min": 14.0
+    },
+    "keystroke_savings": {
+     "max": 0.0,
+     "mean": 0.0,
+     "min": 0.0
+    },
+    "recording_ms": {
+     "max": 308125.0,
+     "mean": 266900.0,
+     "min": 235875.0
+    },
+    "selections": {
+     "max": 18.0,
+     "mean": 18.0,
+     "min": 18.0
+    },
+    "sequences": {
+     "max": 145.0,
+     "mean": 125.6,
+     "min": 111.0
+    }
+   },
+   "lm": {
+    "char_accuracy": {
+     "max": 100.0,
+     "mean": 94.1092,
+     "min": 77.78
+    },
+    "chars_per_min": {
+     "max": 4.84,
+     "mean": 4.26,
+     "min": 3.66
+    },
+    "itr_bits_per_min": {
+     "max": 29.31,
+     "mean": 23.797,
+     "min": 16.29
+    },
+    "keystroke_savings": {
+     "max": 0.0,
+     "mean": 0.0,
+     "min": 0.0
+    },
+    "recording_ms": {
+     "max": 286875.0,
+     "mean": 252407.5,
+     "min": 223125.0
+    },
+    "selections": {
+     "max": 18.0,
+     "mean": 18.0,
+     "min": 18.0
+    },
+    "sequences": {
+     "max": 135.0,
+     "mean": 118.78,
+     "min": 105.0
+    }
+   },
+   "lm_wc": {
+    "char_accuracy": {
+     "max": 100.0,
+     "mean": 93.332,
+     "min": 72.22
+    },
+    "chars_per_min": {
+     "max": 9.65,
+     "mean": 7.0388,
+     "min": 3.52
+    },
+    "itr_bits_per_min": {
+     "max": 29.99,
+     "mean": 23.2438,
+     "min": 15.25
+    },
+    "keystroke_savings": {
+     "max": 0.5,
+     "mean": 0.3889,
+     "min": 0.1111
+    },
+    "recording_ms": {
+     "max": 272500.0,
+     "mean": 160045.0,
+     "min": 111875.0
+    },
+    "selections": {
+     "max": 16.0,
+     "mean": 11.0,
+     "min": 9.0
+    },
+    "sequences": {
+     "max": 124.0,
+     "mean": 73.14,
+     "min": 51.0
+    }
+   }
+  },
+  "YES": {
+   "arm3_vs_arm2": {
+    "seeds": 50,
+    "seeds_less_accurate": 3,
+    "seeds_slower": 27
+   },
+   "eeg_only": {
+    "char_accuracy": {
+     "max": 100.0,
+     "mean": 92.0008,
+     "min": 66.67
+    },
+    "chars_per_min": {
+     "max": 6.05,
+     "mean": 4.231,
+     "min": 2.26
+    },
+    "itr_bits_per_min": {
+     "max": 37.33,
+     "mean": 23.363,
+     "min": 9.69
+    },
+    "keystroke_savings": {
+     "max": 0.0,
+     "mean": 0.0,
+     "min": 0.0
+    },
+    "recording_ms": {
+     "max": 59500.0,
+     "mean": 43222.5,
+     "min": 29750.0
+    },
+    "selections": {
+     "max": 3.0,
+     "mean": 3.0,
+     "min": 3.0
+    },
+    "sequences": {
+     "max": 28.0,
+     "mean": 20.34,
+     "min": 14.0
+    }
+   },
+   "lm": {
+    "char_accuracy": {
+     "max": 100.0,
+     "mean": 95.3338,
+     "min": 66.67
+    },
+    "chars_per_min": {
+     "max": 6.52,
+     "mean": 4.516,
+     "min": 3.14
+    },
+    "itr_bits_per_min": {
+     "max": 40.2,
+     "mean": 25.8584,
+     "min": 11.79
+    },
+    "keystroke_savings": {
+     "max": 0.0,
+     "mean": 0.0,
+     "min": 0.0
+    },
+    "recording_ms": {
+     "max": 57375.0,
+     "mean": 41097.5,
+     "min": 27625.0
+    },
+    "selections": {
+     "max": 3.0,
+     "mean": 3.0,
+     "min": 3.0
+    },
+    "sequences": {
+     "max": 27.0,
+     "mean": 19.34,
+     "min": 13.0
+    }
+   },
+   "lm_wc": {
+    "char_accuracy": {
+     "max": 100.0,
+     "mean": 94.667,
+     "min": 33.33
+    },
+    "chars_per_min": {
+     "max": 6.23,
+     "mean": 4.2884,
+     "min": 2.46
+    },
+    "itr_bits_per_min": {
+     "max": 38.79,
+     "mean": 24.6462,
+     "min": 4.4
+    },
+    "keystroke_savings": {
+     "max": 0.0,
+     "mean": 0.0,
+     "min": 0.0
+    },
+    "recording_ms": {
+     "max": 55625.0,
+     "mean": 42685.0,
+     "min": 28875.0
+    },
+    "selections": {
+     "max": 3.0,
+     "mean": 3.0,
+     "min": 3.0
+    },
+    "sequences": {
+     "max": 25.0,
+     "mean": 19.4,
+     "min": 13.0
+    }
+   }
+  }
+ },
+ "seeds": [
+  1,
+  50
+ ],
+ "user_policy": "Simulated user (fixed): if the intended current word is among the 4 suggestions, the target is that suggestion cell; otherwise the target is the next intended character. Selecting a suggestion replaces the partial word with the suggested word plus a space. Errors are kept (no undo). After each selection the user moves on through the intended text by the intended action (one character, or to the end of the word and its space). A wrongly selected control key (Bs, Tab, ...) types nothing. Prior context = the decoded text so far (not teacher-forced).",
+ "word_vocab_count": 24568,
+ "word_vocab_sha256": "0e246c96da44dd8435be417df5ed89127e707005ba56b22b1b121b48649ac48c"
+}

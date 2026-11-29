@@ -1,0 +1,3367 @@
+{
+  "tier": "post_hoc_sensitivity",
+  "task": "Study D re-scoring against cued targets (post hoc correction)",
+  "status": "completed",
+  "decision": "locked results remain confirmatory; this is a post hoc correction (author, 2026-11-29)",
+  "run_once_marker": "results/tables/posthoc_studyd_cue_rescore.started",
+  "git_hash": "220fe1d9eb24e59b10ec4955bc7cb9b532ddf2a5",
+  "git_dirty": true,
+  "code": {
+    "A": {
+      "worktree_commit": "e16ed2236e41480a7eb494a233d7a1e18c94ef16",
+      "worker": "studyd_cue_worker_finalist.py"
+    },
+    "B": {
+      "worktree_commit": "e7b133c987d266eb3790b4a4a956f09c586802e5",
+      "worker": "studyd_cue_worker_ablation.py"
+    }
+  },
+  "cue_definition": "majority target row/column code among target-labelled flashes per character",
+  "library_versions": {
+    "python": "3.9.6",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "scikit_learn": "1.5.2",
+    "mne": "1.8.0",
+    "h5py": "3.14.0",
+    "pyriemann": "0.7",
+    "torch": "2.8.0",
+    "transformers": "4.57.6"
+  },
+  "parts": {
+    "A_finalist_t1": {
+      "tier": "post_hoc_sensitivity",
+      "worker": "A finalist + T1",
+      "git_hash": "220fe1d9eb24e59b10ec4955bc7cb9b532ddf2a5",
+      "git_dirty": true,
+      "code_git_hash": "e16ed2236e41480a7eb494a233d7a1e18c94ef16",
+      "code_root": "git worktree pinned to the evaluator commit of the locked one-shot run",
+      "status": "completed",
+      "sanity_locked_path_reproduces_originals": {
+        "M0": {
+          "records_compared": 349,
+          "reference_records": 349,
+          "mismatches": 0,
+          "first": []
+        },
+        "M3a": {
+          "records_compared": 349,
+          "reference_records": 349,
+          "mismatches": 0,
+          "first": []
+        },
+        "M0_102": {
+          "records_compared": 349,
+          "reference_records": 349,
+          "mismatches": 0,
+          "first": []
+        },
+        "passed": true
+      },
+      "finalist_lock_sha256": "46e7c2008f89c772158e3f11aedb4af799e09b1fbc30a0c628df6c079731509a",
+      "manifest_sha256": "de2fd72215e6f2766cc66c629ebd08fd9a1c55b6dab40c63a2e7890a0a8bac7b",
+      "clean_cache_sha256": "7615c89e80b266d70403180d9f3880611d8201dd3c7e78384c912212b4f3093e",
+      "cache_102_sha256": "9705c0baa19849720a9e13274e5020be0a8a2cbc786fb390e9db42034fbef78d",
+      "M0_102_temperature": 3.5781331455860927,
+      "cue_keys_by_run": {
+        "D_01_SE001_DynBigram_Test03": [
+          "L",
+          "I",
+          "S",
+          "T",
+          "E",
+          "N"
+        ],
+        "D_01_SE001_DynBigram_Test04": [
+          "N",
+          "A",
+          "T",
+          "U",
+          "R",
+          "E"
+        ],
+        "D_01_SE001_Dyn_Test02": [
+          "R",
+          "I",
+          "G",
+          "H",
+          "T",
+          "S"
+        ],
+        "D_01_SE001_RC_Train06": [
+          "9",
+          "7",
+          "1",
+          "4",
+          "9",
+          "9"
+        ],
+        "D_02_SE001_DynBigram_Test05": [
+          "A",
+          "L",
+          "L",
+          "O",
+          "W",
+          "S"
+        ],
+        "D_02_SE001_Dyn_Test01": [
+          "P",
+          "I",
+          "E",
+          "C",
+          "E",
+          "S"
+        ],
+        "D_02_SE001_Dyn_Test06": [
+          "5",
+          "9",
+          "8",
+          "5",
+          "2",
+          "4"
+        ],
+        "D_03_SE001_DynBigram_Test03": [
+          "F",
+          "A",
+          "I",
+          "R",
+          "L",
+          "Y"
+        ],
+        "D_03_SE001_DynBigram_Test08": [
+          "7",
+          "6",
+          "4",
+          "0",
+          "7",
+          "0"
+        ],
+        "D_03_SE001_Dyn_Test01": [
+          "D",
+          "R",
+          "I",
+          "V",
+          "E",
+          "S"
+        ],
+        "D_03_SE001_Dyn_Test04": [
+          "D",
+          "R",
+          "I",
+          "V",
+          "E",
+          "R"
+        ],
+        "D_03_SE001_RC_Train06": [
+          "3",
+          "8",
+          "7",
+          "7",
+          "4",
+          "5"
+        ],
+        "D_04_SE001_DynBigram_Test03": [
+          "D",
+          "R",
+          "I",
+          "V",
+          "E",
+          "R"
+        ],
+        "D_04_SE001_DynBigram_Test05": [
+          "C",
+          "O",
+          "U",
+          "P",
+          "L",
+          "E"
+        ],
+        "D_04_SE001_Dyn_Test07": [
+          "7",
+          "0",
+          "3",
+          "4",
+          "2",
+          "2"
+        ],
+        "D_04_SE001_RC_Train04": [
+          "A",
+          "L",
+          "W",
+          "A",
+          "Y",
+          "S"
+        ],
+        "D_04_SE001_RC_Train06": [
+          "9",
+          "7",
+          "6",
+          "2",
+          "9",
+          "2"
+        ],
+        "D_05_SE001_Dyn_Test04": [
+          "S",
+          "I",
+          "L",
+          "V",
+          "E",
+          "R"
+        ],
+        "D_05_SE001_Dyn_Test05": [
+          "A",
+          "L",
+          "L",
+          "O",
+          "W",
+          "S"
+        ],
+        "D_05_SE001_RC_Train03": [
+          "G",
+          "O",
+          "P",
+          "H",
+          "E",
+          "R"
+        ],
+        "D_05_SE001_RC_Train04": [
+          "S",
+          "P",
+          "R",
+          "E",
+          "A",
+          "D"
+        ],
+        "D_06_SE001_DynBigram_Test04": [
+          "O",
+          "P",
+          "T",
+          "I",
+          "O",
+          "N"
+        ],
+        "D_06_SE001_Dyn_Test02": [
+          "G",
+          "R",
+          "O",
+          "W",
+          "T",
+          "H"
+        ],
+        "D_06_SE001_RC_Train03": [
+          "L",
+          "E",
+          "N",
+          "G",
+          "T",
+          "H"
+        ],
+        "D_07_SE001_Dyn_Test02": [
+          "T",
+          "H",
+          "I",
+          "N",
+          "K",
+          "S"
+        ],
+        "D_07_SE001_RC_Train05": [
+          "D",
+          "E",
+          "G",
+          "R",
+          "E",
+          "E"
+        ],
+        "D_08_SE001_DynBigram_Test02": [
+          "R",
+          "E",
+          "D",
+          "U",
+          "C",
+          "E"
+        ],
+        "D_08_SE001_DynBigram_Test06": [
+          "7",
+          "3",
+          "8",
+          null,
+          "2",
+          "7"
+        ],
+        "D_08_SE001_Dyn_Test07": [
+          "1",
+          "9",
+          "1",
+          "7",
+          "4",
+          "6"
+        ],
+        "D_08_SE001_RC_Train02": [
+          "R",
+          "I",
+          "G",
+          "H",
+          "T",
+          "S"
+        ],
+        "D_08_SE001_RC_Train03": [
+          "A",
+          "F",
+          "F",
+          "O",
+          "R",
+          "D"
+        ],
+        "D_09_SE001_DynBigram_Test05": [
+          "S",
+          "E",
+          "E",
+          "M",
+          "E",
+          "D"
+        ],
+        "D_09_SE001_RC_Train04": [
+          "C",
+          "O",
+          "U",
+          "R",
+          "S",
+          "E"
+        ],
+        "D_10_SE001_Dyn_Test01": [
+          "P",
+          "O",
+          "S",
+          "T",
+          "E",
+          "R"
+        ],
+        "D_10_SE001_Dyn_Test03": [
+          "A",
+          "C",
+          null,
+          "E",
+          "P",
+          "T"
+        ],
+        "D_10_SE001_Dyn_Test04": [
+          "M",
+          "O",
+          "T",
+          "H",
+          "E",
+          "R"
+        ],
+        "D_10_SE001_Dyn_Test05": [
+          "M",
+          "O",
+          "D",
+          "E",
+          "L",
+          "S"
+        ],
+        "D_10_SE001_RC_Train01": [
+          "R",
+          "A",
+          "I",
+          "S",
+          "E",
+          "D"
+        ],
+        "D_10_SE001_RC_Train05": [
+          "S",
+          "T",
+          "R",
+          "I",
+          "N",
+          "G"
+        ],
+        "D_11_SE001_DynBigram_Test05": [
+          "S",
+          "A",
+          "L",
+          "A",
+          "R",
+          "Y"
+        ],
+        "D_11_SE001_Dyn_Test03": [
+          "P",
+          "L",
+          "A",
+          "Y",
+          "E",
+          "R"
+        ],
+        "D_11_SE001_RC_Train02": [
+          "W",
+          "A",
+          "R",
+          "N",
+          "E",
+          "D"
+        ],
+        "D_11_SE001_RC_Train03": [
+          "C",
+          "O",
+          "U",
+          "N",
+          "T",
+          "Y"
+        ],
+        "D_12_SE001_DynBigram_Test01": [
+          "F",
+          "R",
+          "I",
+          "E",
+          "N",
+          "D"
+        ],
+        "D_12_SE001_Dyn_Test03": [
+          "C",
+          "H",
+          "E",
+          "C",
+          "K",
+          "S"
+        ],
+        "D_13_SE001_DynBigram_Test03": [
+          "D",
+          "E",
+          "F",
+          "I",
+          "N",
+          "E"
+        ],
+        "D_13_SE001_DynBigram_Test05": [
+          "B",
+          "E",
+          "H",
+          "I",
+          "N",
+          "D"
+        ],
+        "D_13_SE001_DynBigram_Test06": [
+          "2",
+          "2",
+          "1",
+          "9",
+          "0",
+          "1"
+        ],
+        "D_13_SE001_Dyn_Test05": [
+          "T",
+          "A",
+          "U",
+          "G",
+          "H",
+          "T"
+        ],
+        "D_13_SE001_RC_Train01": [
+          "I",
+          "N",
+          "S",
+          "I",
+          "D",
+          "E"
+        ],
+        "D_14_SE001_Dyn_Test04": [
+          "T",
+          "H",
+          "R",
+          "E",
+          "A",
+          "T"
+        ],
+        "D_14_SE001_RC_Train02": [
+          "B",
+          "O",
+          "U",
+          "G",
+          "H",
+          "T"
+        ],
+        "D_15_SE001_RC_Train06": [
+          "1",
+          "3",
+          "2",
+          "2",
+          "5",
+          "2"
+        ],
+        "D_16_SE001_RC_Train04": [
+          "B",
+          "R",
+          "I",
+          "D",
+          "G",
+          "E"
+        ],
+        "D_17_SE001_DynBigram_Test01": [
+          "E",
+          "X",
+          "P",
+          "E",
+          "C",
+          "T"
+        ],
+        "D_17_SE001_DynBigram_Test06": [
+          "4",
+          "8",
+          "4",
+          "0",
+          "4",
+          "2"
+        ],
+        "D_17_SE001_Dyn_Test05": [
+          "R",
+          "A",
+          "T",
+          "H",
+          "E",
+          "R"
+        ]
+      },
+      "finalist_cue": {
+        "summaries": {
+          "M0": {
+            "None": {
+              "characters": 340,
+              "zero_coverage_terminal_characters": 2,
+              "eeg_accuracy": 0.7470588235294118,
+              "fused_accuracy": 0.8411764705882353,
+              "mean_sequences": 3.773529411764706,
+              "eeg_flashes_per_character": 84.7,
+              "flashes_per_character": 64.15,
+              "itr_bits_per_minute": 36.266150394055224,
+              "wpm_approx": 7.253230078811045,
+              "sequence_row_column_nll": 1.4083221742067507,
+              "per_subject": {
+                "D_01": {
+                  "characters": 24,
+                  "eeg_accuracy": 0.9166666666666666,
+                  "fused_accuracy": 0.9583333333333334
+                },
+                "D_02": {
+                  "characters": 18,
+                  "eeg_accuracy": 0.7777777777777778,
+                  "fused_accuracy": 0.8333333333333334
+                },
+                "D_03": {
+                  "characters": 30,
+                  "eeg_accuracy": 0.7666666666666667,
+                  "fused_accuracy": 0.8333333333333334
+                },
+                "D_04": {
+                  "characters": 30,
+                  "eeg_accuracy": 0.7333333333333333,
+                  "fused_accuracy": 0.8666666666666667
+                },
+                "D_05": {
+                  "characters": 24,
+                  "eeg_accuracy": 0.8333333333333334,
+                  "fused_accuracy": 0.9583333333333334
+                },
+                "D_06": {
+                  "characters": 18,
+                  "eeg_accuracy": 0.6111111111111112,
+                  "fused_accuracy": 0.7222222222222222
+                },
+                "D_07": {
+                  "characters": 12,
+                  "eeg_accuracy": 0.6666666666666666,
+                  "fused_accuracy": 0.8333333333333334
+                },
+                "D_08": {
+                  "characters": 29,
+                  "eeg_accuracy": 0.8620689655172413,
+                  "fused_accuracy": 0.896551724137931
+                },
+                "D_09": {
+                  "characters": 12,
+                  "eeg_accuracy": 0.5833333333333334,
+                  "fused_accuracy": 0.75
+                },
+                "D_10": {
+                  "characters": 35,
+                  "eeg_accuracy": 0.8571428571428571,
+                  "fused_accuracy": 0.8285714285714286
+                },
+                "D_11": {
+                  "characters": 24,
+                  "eeg_accuracy": 0.3333333333333333,
+                  "fused_accuracy": 0.5833333333333334
+                },
+                "D_12": {
+                  "characters": 12,
+                  "eeg_accuracy": 0.75,
+                  "fused_accuracy": 0.9166666666666666
+                },
+                "D_13": {
+                  "characters": 30,
+                  "eeg_accuracy": 0.5,
+                  "fused_accuracy": 0.7
+                },
+                "D_14": {
+                  "characters": 12,
+                  "eeg_accuracy": 0.8333333333333334,
+                  "fused_accuracy": 0.9166666666666666
+                },
+                "D_15": {
+                  "characters": 6,
+                  "eeg_accuracy": 1.0,
+                  "fused_accuracy": 1.0
+                },
+                "D_16": {
+                  "characters": 6,
+                  "eeg_accuracy": 1.0,
+                  "fused_accuracy": 1.0
+                },
+                "D_17": {
+                  "characters": 18,
+                  "eeg_accuracy": 1.0,
+                  "fused_accuracy": 1.0
+                }
+              }
+            },
+            "RC/Train": {
+              "characters": 114,
+              "zero_coverage_terminal_characters": 0,
+              "eeg_accuracy": 0.7982456140350878,
+              "fused_accuracy": 0.868421052631579,
+              "mean_sequences": 4.614035087719298,
+              "eeg_flashes_per_character": 115.42105263157895,
+              "flashes_per_character": 78.43859649122807,
+              "itr_bits_per_minute": 31.202591981696703,
+              "wpm_approx": 6.240518396339341,
+              "sequence_row_column_nll": 1.6033308404648128,
+              "per_subject": {
+                "D_01": {
+                  "characters": 6,
+                  "eeg_accuracy": 1.0,
+                  "fused_accuracy": 0.8333333333333334
+                },
+                "D_03": {
+                  "characters": 6,
+                  "eeg_accuracy": 1.0,
+                  "fused_accuracy": 1.0
+                },
+                "D_04": {
+                  "characters": 12,
+                  "eeg_accuracy": 0.75,
+                  "fused_accuracy": 0.75
+                },
+                "D_05": {
+                  "characters": 12,
+                  "eeg_accuracy": 0.9166666666666666,
+                  "fused_accuracy": 0.9166666666666666
+                },
+                "D_06": {
+                  "characters": 6,
+                  "eeg_accuracy": 0.8333333333333334,
+                  "fused_accuracy": 1.0
+                },
+                "D_07": {
+                  "characters": 6,
+                  "eeg_accuracy": 0.6666666666666666,
+                  "fused_accuracy": 0.8333333333333334
+                },
+                "D_08": {
+                  "characters": 12,
+                  "eeg_accuracy": 0.8333333333333334,
+                  "fused_accuracy": 0.9166666666666666
+                },
+                "D_09": {
+                  "characters": 6,
+                  "eeg_accuracy": 0.8333333333333334,
+                  "fused_accuracy": 1.0
+                },
+                "D_10": {
+                  "characters": 12,
+                  "eeg_accuracy": 0.8333333333333334,
+                  "fused_accuracy": 0.8333333333333334
+                },
+                "D_11": {
+                  "characters": 12,
+                  "eeg_accuracy": 0.4166666666666667,
+                  "fused_accuracy": 0.6666666666666666
+                },
+                "D_13": {
+                  "characters": 6,
+                  "eeg_accuracy": 0.6666666666666666,
+                  "fused_accuracy": 0.8333333333333334
+                },
+                "D_14": {
+                  "characters": 6,
+                  "eeg_accuracy": 0.6666666666666666,
+                  "fused_accuracy": 0.8333333333333334
+                },
+                "D_15": {
+                  "characters": 6,
+                  "eeg_accuracy": 1.0,
+                  "fused_accuracy": 1.0
+                },
+                "D_16": {
+                  "characters": 6,
+                  "eeg_accuracy": 1.0,
+                  "fused_accuracy": 1.0
+                }
+              }
+            },
+            "Dyn/DynBigram": {
+              "characters": 226,
+              "zero_coverage_terminal_characters": 2,
+              "eeg_accuracy": 0.7212389380530974,
+              "fused_accuracy": 0.827433628318584,
+              "mean_sequences": 3.349557522123894,
+              "eeg_flashes_per_character": 69.20353982300885,
+              "flashes_per_character": 56.942477876106196,
+              "itr_bits_per_minute": 39.81251325075548,
+              "wpm_approx": 7.962502650151096,
+              "sequence_row_column_nll": 1.307272228963937,
+              "per_subject": {
+                "D_01": {
+                  "characters": 18,
+                  "eeg_accuracy": 0.8888888888888888,
+                  "fused_accuracy": 1.0
+                },
+                "D_02": {
+                  "characters": 18,
+                  "eeg_accuracy": 0.7777777777777778,
+                  "fused_accuracy": 0.8333333333333334
+                },
+                "D_03": {
+                  "characters": 24,
+                  "eeg_accuracy": 0.7083333333333334,
+                  "fused_accuracy": 0.7916666666666666
+                },
+                "D_04": {
+                  "characters": 18,
+                  "eeg_accuracy": 0.7222222222222222,
+                  "fused_accuracy": 0.9444444444444444
+                },
+                "D_05": {
+                  "characters": 12,
+                  "eeg_accuracy": 0.75,
+                  "fused_accuracy": 1.0
+                },
+                "D_06": {
+                  "characters": 12,
+                  "eeg_accuracy": 0.5,
+                  "fused_accuracy": 0.5833333333333334
+                },
+                "D_07": {
+                  "characters": 6,
+                  "eeg_accuracy": 0.6666666666666666,
+                  "fused_accuracy": 0.8333333333333334
+                },
+                "D_08": {
+                  "characters": 17,
+                  "eeg_accuracy": 0.8823529411764706,
+                  "fused_accuracy": 0.8823529411764706
+                },
+                "D_09": {
+                  "characters": 6,
+                  "eeg_accuracy": 0.3333333333333333,
+                  "fused_accuracy": 0.5
+                },
+                "D_10": {
+                  "characters": 23,
+                  "eeg_accuracy": 0.8695652173913043,
+                  "fused_accuracy": 0.8260869565217391
+                },
+                "D_11": {
+                  "characters": 12,
+                  "eeg_accuracy": 0.25,
+                  "fused_accuracy": 0.5
+                },
+                "D_12": {
+                  "characters": 12,
+                  "eeg_accuracy": 0.75,
+                  "fused_accuracy": 0.9166666666666666
+                },
+                "D_13": {
+                  "characters": 24,
+                  "eeg_accuracy": 0.4583333333333333,
+                  "fused_accuracy": 0.6666666666666666
+                },
+                "D_14": {
+                  "characters": 6,
+                  "eeg_accuracy": 1.0,
+                  "fused_accuracy": 1.0
+                },
+                "D_17": {
+                  "characters": 18,
+                  "eeg_accuracy": 1.0,
+                  "fused_accuracy": 1.0
+                }
+              }
+            }
+          },
+          "M3a": {
+            "None": {
+              "characters": 340,
+              "zero_coverage_terminal_characters": 2,
+              "eeg_accuracy": 0.6205882352941177,
+              "fused_accuracy": 0.7911764705882353,
+              "mean_sequences": 2.902941176470588,
+              "eeg_flashes_per_character": 63.6,
+              "flashes_per_character": 49.35,
+              "itr_bits_per_minute": 42.85121452070819,
+              "wpm_approx": 8.570242904141638,
+              "sequence_row_column_nll": 1.4147717034783422,
+              "per_subject": {
+                "D_01": {
+                  "characters": 24,
+                  "eeg_accuracy": 0.625,
+                  "fused_accuracy": 0.8333333333333334
+                },
+                "D_02": {
+                  "characters": 18,
+                  "eeg_accuracy": 0.7222222222222222,
+                  "fused_accuracy": 0.8888888888888888
+                },
+                "D_03": {
+                  "characters": 30,
+                  "eeg_accuracy": 0.5,
+                  "fused_accuracy": 0.5333333333333333
+                },
+                "D_04": {
+                  "characters": 30,
+                  "eeg_accuracy": 0.6,
+                  "fused_accuracy": 0.8333333333333334
+                },
+                "D_05": {
+                  "characters": 24,
+                  "eeg_accuracy": 0.7083333333333334,
+                  "fused_accuracy": 0.9166666666666666
+                },
+                "D_06": {
+                  "characters": 18,
+                  "eeg_accuracy": 0.4444444444444444,
+                  "fused_accuracy": 0.6666666666666666
+                },
+                "D_07": {
+                  "characters": 12,
+                  "eeg_accuracy": 0.4166666666666667,
+                  "fused_accuracy": 0.8333333333333334
+                },
+                "D_08": {
+                  "characters": 29,
+                  "eeg_accuracy": 0.896551724137931,
+                  "fused_accuracy": 0.8620689655172413
+                },
+                "D_09": {
+                  "characters": 12,
+                  "eeg_accuracy": 0.5833333333333334,
+                  "fused_accuracy": 0.75
+                },
+                "D_10": {
+                  "characters": 35,
+                  "eeg_accuracy": 0.6,
+                  "fused_accuracy": 0.8285714285714286
+                },
+                "D_11": {
+                  "characters": 24,
+                  "eeg_accuracy": 0.3333333333333333,
+                  "fused_accuracy": 0.7083333333333334
+                },
+                "D_12": {
+                  "characters": 12,
+                  "eeg_accuracy": 0.8333333333333334,
+                  "fused_accuracy": 0.9166666666666666
+                },
+                "D_13": {
+                  "characters": 30,
+                  "eeg_accuracy": 0.4,
+                  "fused_accuracy": 0.5666666666666667
+                },
+                "D_14": {
+                  "characters": 12,
+                  "eeg_accuracy": 0.8333333333333334,
+                  "fused_accuracy": 1.0
+                },
+                "D_15": {
+                  "characters": 6,
+                  "eeg_accuracy": 0.8333333333333334,
+                  "fused_accuracy": 0.6666666666666666
+                },
+                "D_16": {
+                  "characters": 6,
+                  "eeg_accuracy": 0.8333333333333334,
+                  "fused_accuracy": 1.0
+                },
+                "D_17": {
+                  "characters": 18,
+                  "eeg_accuracy": 0.8888888888888888,
+                  "fused_accuracy": 1.0
+                }
+              }
+            },
+            "RC/Train": {
+              "characters": 114,
+              "zero_coverage_terminal_characters": 0,
+              "eeg_accuracy": 0.6929824561403509,
+              "fused_accuracy": 0.8157894736842105,
+              "mean_sequences": 3.219298245614035,
+              "eeg_flashes_per_character": 71.57894736842105,
+              "flashes_per_character": 54.728070175438596,
+              "itr_bits_per_minute": 40.516981009654955,
+              "wpm_approx": 8.103396201930991,
+              "sequence_row_column_nll": 1.6033530919550003,
+              "per_subject": {
+                "D_01": {
+                  "characters": 6,
+                  "eeg_accuracy": 1.0,
+                  "fused_accuracy": 0.8333333333333334
+                },
+                "D_03": {
+                  "characters": 6,
+                  "eeg_accuracy": 0.3333333333333333,
+                  "fused_accuracy": 0.3333333333333333
+                },
+                "D_04": {
+                  "characters": 12,
+                  "eeg_accuracy": 0.6666666666666666,
+                  "fused_accuracy": 0.8333333333333334
+                },
+                "D_05": {
+                  "characters": 12,
+                  "eeg_accuracy": 0.9166666666666666,
+                  "fused_accuracy": 0.9166666666666666
+                },
+                "D_06": {
+                  "characters": 6,
+                  "eeg_accuracy": 0.6666666666666666,
+                  "fused_accuracy": 0.8333333333333334
+                },
+                "D_07": {
+                  "characters": 6,
+                  "eeg_accuracy": 0.5,
+                  "fused_accuracy": 1.0
+                },
+                "D_08": {
+                  "characters": 12,
+                  "eeg_accuracy": 0.9166666666666666,
+                  "fused_accuracy": 1.0
+                },
+                "D_09": {
+                  "characters": 6,
+                  "eeg_accuracy": 0.6666666666666666,
+                  "fused_accuracy": 0.8333333333333334
+                },
+                "D_10": {
+                  "characters": 12,
+                  "eeg_accuracy": 0.4166666666666667,
+                  "fused_accuracy": 0.75
+                },
+                "D_11": {
+                  "characters": 12,
+                  "eeg_accuracy": 0.5,
+                  "fused_accuracy": 0.75
+                },
+                "D_13": {
+                  "characters": 6,
+                  "eeg_accuracy": 0.5,
+                  "fused_accuracy": 0.5
+                },
+                "D_14": {
+                  "characters": 6,
+                  "eeg_accuracy": 1.0,
+                  "fused_accuracy": 1.0
+                },
+                "D_15": {
+                  "characters": 6,
+                  "eeg_accuracy": 0.8333333333333334,
+                  "fused_accuracy": 0.6666666666666666
+                },
+                "D_16": {
+                  "characters": 6,
+                  "eeg_accuracy": 0.8333333333333334,
+                  "fused_accuracy": 1.0
+                }
+              }
+            },
+            "Dyn/DynBigram": {
+              "characters": 226,
+              "zero_coverage_terminal_characters": 2,
+              "eeg_accuracy": 0.584070796460177,
+              "fused_accuracy": 0.7787610619469026,
+              "mean_sequences": 2.743362831858407,
+              "eeg_flashes_per_character": 59.575221238938056,
+              "flashes_per_character": 46.63716814159292,
+              "itr_bits_per_minute": 44.25522692969983,
+              "wpm_approx": 8.851045385939965,
+              "sequence_row_column_nll": 1.3170522567222558,
+              "per_subject": {
+                "D_01": {
+                  "characters": 18,
+                  "eeg_accuracy": 0.5,
+                  "fused_accuracy": 0.8333333333333334
+                },
+                "D_02": {
+                  "characters": 18,
+                  "eeg_accuracy": 0.7222222222222222,
+                  "fused_accuracy": 0.8888888888888888
+                },
+                "D_03": {
+                  "characters": 24,
+                  "eeg_accuracy": 0.5416666666666666,
+                  "fused_accuracy": 0.5833333333333334
+                },
+                "D_04": {
+                  "characters": 18,
+                  "eeg_accuracy": 0.5555555555555556,
+                  "fused_accuracy": 0.8333333333333334
+                },
+                "D_05": {
+                  "characters": 12,
+                  "eeg_accuracy": 0.5,
+                  "fused_accuracy": 0.9166666666666666
+                },
+                "D_06": {
+                  "characters": 12,
+                  "eeg_accuracy": 0.3333333333333333,
+                  "fused_accuracy": 0.5833333333333334
+                },
+                "D_07": {
+                  "characters": 6,
+                  "eeg_accuracy": 0.3333333333333333,
+                  "fused_accuracy": 0.6666666666666666
+                },
+                "D_08": {
+                  "characters": 17,
+                  "eeg_accuracy": 0.8823529411764706,
+                  "fused_accuracy": 0.7647058823529411
+                },
+                "D_09": {
+                  "characters": 6,
+                  "eeg_accuracy": 0.5,
+                  "fused_accuracy": 0.6666666666666666
+                },
+                "D_10": {
+                  "characters": 23,
+                  "eeg_accuracy": 0.6956521739130435,
+                  "fused_accuracy": 0.8695652173913043
+                },
+                "D_11": {
+                  "characters": 12,
+                  "eeg_accuracy": 0.16666666666666666,
+                  "fused_accuracy": 0.6666666666666666
+                },
+                "D_12": {
+                  "characters": 12,
+                  "eeg_accuracy": 0.8333333333333334,
+                  "fused_accuracy": 0.9166666666666666
+                },
+                "D_13": {
+                  "characters": 24,
+                  "eeg_accuracy": 0.375,
+                  "fused_accuracy": 0.5833333333333334
+                },
+                "D_14": {
+                  "characters": 6,
+                  "eeg_accuracy": 0.6666666666666666,
+                  "fused_accuracy": 1.0
+                },
+                "D_17": {
+                  "characters": 18,
+                  "eeg_accuracy": 0.8888888888888888,
+                  "fused_accuracy": 1.0
+                }
+              }
+            }
+          }
+        },
+        "statistics": {
+          "correction": "Holm across finalist vs M0 comparisons; maximum two",
+          "comparisons": [
+            {
+              "comparison": "M3a vs M0",
+              "metric": "fused character accuracy",
+              "subjects": 17,
+              "subject_ids": [
+                "D_01",
+                "D_02",
+                "D_03",
+                "D_04",
+                "D_05",
+                "D_06",
+                "D_07",
+                "D_08",
+                "D_09",
+                "D_10",
+                "D_11",
+                "D_12",
+                "D_13",
+                "D_14",
+                "D_15",
+                "D_16",
+                "D_17"
+              ],
+              "mean_paired_delta": -0.04663624070317784,
+              "subjects_better": 3,
+              "subjects_tied": 6,
+              "subjects_worse": 8,
+              "wilcoxon_statistic": 17.5,
+              "p_uncorrected": 0.1679565842324926,
+              "bootstrap_95_ci_subject_resampling": [
+                -0.10424836601307189,
+                0.0038546596799638472
+              ],
+              "p_holm": 0.1679565842324926,
+              "significant_holm_0p05": false
+            }
+          ]
+        }
+      },
+      "t1_cue": {
+        "all_manifest_runs": {
+          "M0_clean": {
+            "characters": 340,
+            "runs": 57,
+            "subjects": 17,
+            "fused_accuracy": 0.8411764705882353,
+            "eeg_accuracy": 0.7470588235294118,
+            "mean_sequences_fused": 3.773529411764706,
+            "mean_sequences_eeg": 4.982352941176471,
+            "per_subject": {
+              "D_01": {
+                "characters": 24,
+                "fused_accuracy": 0.9583333333333334,
+                "eeg_accuracy": 0.9166666666666666
+              },
+              "D_02": {
+                "characters": 18,
+                "fused_accuracy": 0.8333333333333334,
+                "eeg_accuracy": 0.7777777777777778
+              },
+              "D_03": {
+                "characters": 30,
+                "fused_accuracy": 0.8333333333333334,
+                "eeg_accuracy": 0.7666666666666667
+              },
+              "D_04": {
+                "characters": 30,
+                "fused_accuracy": 0.8666666666666667,
+                "eeg_accuracy": 0.7333333333333333
+              },
+              "D_05": {
+                "characters": 24,
+                "fused_accuracy": 0.9583333333333334,
+                "eeg_accuracy": 0.8333333333333334
+              },
+              "D_06": {
+                "characters": 18,
+                "fused_accuracy": 0.7222222222222222,
+                "eeg_accuracy": 0.6111111111111112
+              },
+              "D_07": {
+                "characters": 12,
+                "fused_accuracy": 0.8333333333333334,
+                "eeg_accuracy": 0.6666666666666666
+              },
+              "D_08": {
+                "characters": 29,
+                "fused_accuracy": 0.896551724137931,
+                "eeg_accuracy": 0.8620689655172413
+              },
+              "D_09": {
+                "characters": 12,
+                "fused_accuracy": 0.75,
+                "eeg_accuracy": 0.5833333333333334
+              },
+              "D_10": {
+                "characters": 35,
+                "fused_accuracy": 0.8285714285714286,
+                "eeg_accuracy": 0.8571428571428571
+              },
+              "D_11": {
+                "characters": 24,
+                "fused_accuracy": 0.5833333333333334,
+                "eeg_accuracy": 0.3333333333333333
+              },
+              "D_12": {
+                "characters": 12,
+                "fused_accuracy": 0.9166666666666666,
+                "eeg_accuracy": 0.75
+              },
+              "D_13": {
+                "characters": 30,
+                "fused_accuracy": 0.7,
+                "eeg_accuracy": 0.5
+              },
+              "D_14": {
+                "characters": 12,
+                "fused_accuracy": 0.9166666666666666,
+                "eeg_accuracy": 0.8333333333333334
+              },
+              "D_15": {
+                "characters": 6,
+                "fused_accuracy": 1.0,
+                "eeg_accuracy": 1.0
+              },
+              "D_16": {
+                "characters": 6,
+                "fused_accuracy": 1.0,
+                "eeg_accuracy": 1.0
+              },
+              "D_17": {
+                "characters": 18,
+                "fused_accuracy": 1.0,
+                "eeg_accuracy": 1.0
+              }
+            }
+          },
+          "M0_102": {
+            "characters": 340,
+            "runs": 57,
+            "subjects": 17,
+            "fused_accuracy": 0.8470588235294118,
+            "eeg_accuracy": 0.7323529411764705,
+            "mean_sequences_fused": 3.761764705882353,
+            "mean_sequences_eeg": 4.932352941176471,
+            "per_subject": {
+              "D_01": {
+                "characters": 24,
+                "fused_accuracy": 0.9583333333333334,
+                "eeg_accuracy": 0.9166666666666666
+              },
+              "D_02": {
+                "characters": 18,
+                "fused_accuracy": 0.7777777777777778,
+                "eeg_accuracy": 0.6111111111111112
+              },
+              "D_03": {
+                "characters": 30,
+                "fused_accuracy": 0.8666666666666667,
+                "eeg_accuracy": 0.7666666666666667
+              },
+              "D_04": {
+                "characters": 30,
+                "fused_accuracy": 0.8,
+                "eeg_accuracy": 0.6666666666666666
+              },
+              "D_05": {
+                "characters": 24,
+                "fused_accuracy": 0.9166666666666666,
+                "eeg_accuracy": 0.8333333333333334
+              },
+              "D_06": {
+                "characters": 18,
+                "fused_accuracy": 0.7222222222222222,
+                "eeg_accuracy": 0.6111111111111112
+              },
+              "D_07": {
+                "characters": 12,
+                "fused_accuracy": 0.9166666666666666,
+                "eeg_accuracy": 0.6666666666666666
+              },
+              "D_08": {
+                "characters": 29,
+                "fused_accuracy": 0.9310344827586207,
+                "eeg_accuracy": 0.8620689655172413
+              },
+              "D_09": {
+                "characters": 12,
+                "fused_accuracy": 0.75,
+                "eeg_accuracy": 0.6666666666666666
+              },
+              "D_10": {
+                "characters": 35,
+                "fused_accuracy": 0.8857142857142857,
+                "eeg_accuracy": 0.8571428571428571
+              },
+              "D_11": {
+                "characters": 24,
+                "fused_accuracy": 0.5416666666666666,
+                "eeg_accuracy": 0.3333333333333333
+              },
+              "D_12": {
+                "characters": 12,
+                "fused_accuracy": 0.9166666666666666,
+                "eeg_accuracy": 0.75
+              },
+              "D_13": {
+                "characters": 30,
+                "fused_accuracy": 0.7666666666666667,
+                "eeg_accuracy": 0.5
+              },
+              "D_14": {
+                "characters": 12,
+                "fused_accuracy": 0.9166666666666666,
+                "eeg_accuracy": 0.8333333333333334
+              },
+              "D_15": {
+                "characters": 6,
+                "fused_accuracy": 1.0,
+                "eeg_accuracy": 1.0
+              },
+              "D_16": {
+                "characters": 6,
+                "fused_accuracy": 1.0,
+                "eeg_accuracy": 1.0
+              },
+              "D_17": {
+                "characters": 18,
+                "fused_accuracy": 1.0,
+                "eeg_accuracy": 0.9444444444444444
+              }
+            }
+          },
+          "M0_102_minus_M0_clean": {
+            "fused_accuracy": {
+              "metric": "fused_accuracy",
+              "subjects": 17,
+              "subject_ids": [
+                "D_01",
+                "D_02",
+                "D_03",
+                "D_04",
+                "D_05",
+                "D_06",
+                "D_07",
+                "D_08",
+                "D_09",
+                "D_10",
+                "D_11",
+                "D_12",
+                "D_13",
+                "D_14",
+                "D_15",
+                "D_16",
+                "D_17"
+              ],
+              "mean_paired_subject_delta": 0.004082552561254371,
+              "pooled_character_delta": 0.00588235294117645,
+              "subjects_improved": 5,
+              "subjects_tied": 8,
+              "subjects_declined": 4,
+              "wilcoxon_statistic": 19.0,
+              "p_two_sided": 0.6781357416657017,
+              "bootstrap_95_ci": [
+                -0.014801667793554204,
+                0.02338935574229691
+              ],
+              "bootstrap": {
+                "reps": 20000,
+                "seed": 42,
+                "unit": "subject"
+              }
+            },
+            "eeg_accuracy": {
+              "metric": "eeg_accuracy",
+              "subjects": 17,
+              "subject_ids": [
+                "D_01",
+                "D_02",
+                "D_03",
+                "D_04",
+                "D_05",
+                "D_06",
+                "D_07",
+                "D_08",
+                "D_09",
+                "D_10",
+                "D_11",
+                "D_12",
+                "D_13",
+                "D_14",
+                "D_15",
+                "D_16",
+                "D_17"
+              ],
+              "mean_paired_subject_delta": -0.012091503267973858,
+              "pooled_character_delta": -0.014705882352941235,
+              "subjects_improved": 1,
+              "subjects_tied": 13,
+              "subjects_declined": 3,
+              "wilcoxon_statistic": 3.0,
+              "p_two_sided": 0.4652088184521418,
+              "bootstrap_95_ci": [
+                -0.037254901960784306,
+                0.009803921568627442
+              ],
+              "bootstrap": {
+                "reps": 20000,
+                "seed": 42,
+                "unit": "subject"
+              }
+            }
+          }
+        },
+        "overlap_19_rc_train_runs": {
+          "M0_clean": {
+            "characters": 114,
+            "runs": 19,
+            "subjects": 14,
+            "fused_accuracy": 0.868421052631579,
+            "eeg_accuracy": 0.7982456140350878,
+            "mean_sequences_fused": 4.614035087719298,
+            "mean_sequences_eeg": 6.7894736842105265,
+            "per_subject": {
+              "D_01": {
+                "characters": 6,
+                "fused_accuracy": 0.8333333333333334,
+                "eeg_accuracy": 1.0
+              },
+              "D_03": {
+                "characters": 6,
+                "fused_accuracy": 1.0,
+                "eeg_accuracy": 1.0
+              },
+              "D_04": {
+                "characters": 12,
+                "fused_accuracy": 0.75,
+                "eeg_accuracy": 0.75
+              },
+              "D_05": {
+                "characters": 12,
+                "fused_accuracy": 0.9166666666666666,
+                "eeg_accuracy": 0.9166666666666666
+              },
+              "D_06": {
+                "characters": 6,
+                "fused_accuracy": 1.0,
+                "eeg_accuracy": 0.8333333333333334
+              },
+              "D_07": {
+                "characters": 6,
+                "fused_accuracy": 0.8333333333333334,
+                "eeg_accuracy": 0.6666666666666666
+              },
+              "D_08": {
+                "characters": 12,
+                "fused_accuracy": 0.9166666666666666,
+                "eeg_accuracy": 0.8333333333333334
+              },
+              "D_09": {
+                "characters": 6,
+                "fused_accuracy": 1.0,
+                "eeg_accuracy": 0.8333333333333334
+              },
+              "D_10": {
+                "characters": 12,
+                "fused_accuracy": 0.8333333333333334,
+                "eeg_accuracy": 0.8333333333333334
+              },
+              "D_11": {
+                "characters": 12,
+                "fused_accuracy": 0.6666666666666666,
+                "eeg_accuracy": 0.4166666666666667
+              },
+              "D_13": {
+                "characters": 6,
+                "fused_accuracy": 0.8333333333333334,
+                "eeg_accuracy": 0.6666666666666666
+              },
+              "D_14": {
+                "characters": 6,
+                "fused_accuracy": 0.8333333333333334,
+                "eeg_accuracy": 0.6666666666666666
+              },
+              "D_15": {
+                "characters": 6,
+                "fused_accuracy": 1.0,
+                "eeg_accuracy": 1.0
+              },
+              "D_16": {
+                "characters": 6,
+                "fused_accuracy": 1.0,
+                "eeg_accuracy": 1.0
+              }
+            }
+          },
+          "M0_102": {
+            "characters": 114,
+            "runs": 19,
+            "subjects": 14,
+            "fused_accuracy": 0.8859649122807017,
+            "eeg_accuracy": 0.8070175438596491,
+            "mean_sequences_fused": 4.649122807017544,
+            "mean_sequences_eeg": 6.640350877192983,
+            "per_subject": {
+              "D_01": {
+                "characters": 6,
+                "fused_accuracy": 0.8333333333333334,
+                "eeg_accuracy": 1.0
+              },
+              "D_03": {
+                "characters": 6,
+                "fused_accuracy": 1.0,
+                "eeg_accuracy": 1.0
+              },
+              "D_04": {
+                "characters": 12,
+                "fused_accuracy": 0.5833333333333334,
+                "eeg_accuracy": 0.5833333333333334
+              },
+              "D_05": {
+                "characters": 12,
+                "fused_accuracy": 0.9166666666666666,
+                "eeg_accuracy": 1.0
+              },
+              "D_06": {
+                "characters": 6,
+                "fused_accuracy": 1.0,
+                "eeg_accuracy": 0.8333333333333334
+              },
+              "D_07": {
+                "characters": 6,
+                "fused_accuracy": 1.0,
+                "eeg_accuracy": 0.6666666666666666
+              },
+              "D_08": {
+                "characters": 12,
+                "fused_accuracy": 1.0,
+                "eeg_accuracy": 0.8333333333333334
+              },
+              "D_09": {
+                "characters": 6,
+                "fused_accuracy": 1.0,
+                "eeg_accuracy": 1.0
+              },
+              "D_10": {
+                "characters": 12,
+                "fused_accuracy": 1.0,
+                "eeg_accuracy": 0.9166666666666666
+              },
+              "D_11": {
+                "characters": 12,
+                "fused_accuracy": 0.6666666666666666,
+                "eeg_accuracy": 0.5
+              },
+              "D_13": {
+                "characters": 6,
+                "fused_accuracy": 0.8333333333333334,
+                "eeg_accuracy": 0.5
+              },
+              "D_14": {
+                "characters": 6,
+                "fused_accuracy": 0.8333333333333334,
+                "eeg_accuracy": 0.6666666666666666
+              },
+              "D_15": {
+                "characters": 6,
+                "fused_accuracy": 1.0,
+                "eeg_accuracy": 1.0
+              },
+              "D_16": {
+                "characters": 6,
+                "fused_accuracy": 1.0,
+                "eeg_accuracy": 1.0
+              }
+            }
+          },
+          "M0_102_minus_M0_clean": {
+            "fused_accuracy": {
+              "metric": "fused_accuracy",
+              "subjects": 14,
+              "subject_ids": [
+                "D_01",
+                "D_03",
+                "D_04",
+                "D_05",
+                "D_06",
+                "D_07",
+                "D_08",
+                "D_09",
+                "D_10",
+                "D_11",
+                "D_13",
+                "D_14",
+                "D_15",
+                "D_16"
+              ],
+              "mean_paired_subject_delta": 0.017857142857142856,
+              "pooled_character_delta": 0.01754385964912275,
+              "subjects_improved": 3,
+              "subjects_tied": 10,
+              "subjects_declined": 1,
+              "wilcoxon_statistic": 3.0,
+              "p_two_sided": 0.4496917979688909,
+              "bootstrap_95_ci": [
+                -0.023809523809523805,
+                0.05952380952380952
+              ],
+              "bootstrap": {
+                "reps": 20000,
+                "seed": 42,
+                "unit": "subject"
+              }
+            },
+            "eeg_accuracy": {
+              "metric": "eeg_accuracy",
+              "subjects": 14,
+              "subject_ids": [
+                "D_01",
+                "D_03",
+                "D_04",
+                "D_05",
+                "D_06",
+                "D_07",
+                "D_08",
+                "D_09",
+                "D_10",
+                "D_11",
+                "D_13",
+                "D_14",
+                "D_15",
+                "D_16"
+              ],
+              "mean_paired_subject_delta": 0.005952380952380951,
+              "pooled_character_delta": 0.00877192982456132,
+              "subjects_improved": 4,
+              "subjects_tied": 8,
+              "subjects_declined": 2,
+              "wilcoxon_statistic": 10.0,
+              "p_two_sided": 0.9155825203905921,
+              "bootstrap_95_ci": [
+                -0.04166666666666665,
+                0.047619047619047616
+              ],
+              "bootstrap": {
+                "reps": 20000,
+                "seed": 42,
+                "unit": "subject"
+              }
+            }
+          }
+        },
+        "non_overlap_38_runs": {
+          "M0_clean": {
+            "characters": 226,
+            "runs": 38,
+            "subjects": 15,
+            "fused_accuracy": 0.827433628318584,
+            "eeg_accuracy": 0.7212389380530974,
+            "mean_sequences_fused": 3.349557522123894,
+            "mean_sequences_eeg": 4.070796460176991,
+            "per_subject": {
+              "D_01": {
+                "characters": 18,
+                "fused_accuracy": 1.0,
+                "eeg_accuracy": 0.8888888888888888
+              },
+              "D_02": {
+                "characters": 18,
+                "fused_accuracy": 0.8333333333333334,
+                "eeg_accuracy": 0.7777777777777778
+              },
+              "D_03": {
+                "characters": 24,
+                "fused_accuracy": 0.7916666666666666,
+                "eeg_accuracy": 0.7083333333333334
+              },
+              "D_04": {
+                "characters": 18,
+                "fused_accuracy": 0.9444444444444444,
+                "eeg_accuracy": 0.7222222222222222
+              },
+              "D_05": {
+                "characters": 12,
+                "fused_accuracy": 1.0,
+                "eeg_accuracy": 0.75
+              },
+              "D_06": {
+                "characters": 12,
+                "fused_accuracy": 0.5833333333333334,
+                "eeg_accuracy": 0.5
+              },
+              "D_07": {
+                "characters": 6,
+                "fused_accuracy": 0.8333333333333334,
+                "eeg_accuracy": 0.6666666666666666
+              },
+              "D_08": {
+                "characters": 17,
+                "fused_accuracy": 0.8823529411764706,
+                "eeg_accuracy": 0.8823529411764706
+              },
+              "D_09": {
+                "characters": 6,
+                "fused_accuracy": 0.5,
+                "eeg_accuracy": 0.3333333333333333
+              },
+              "D_10": {
+                "characters": 23,
+                "fused_accuracy": 0.8260869565217391,
+                "eeg_accuracy": 0.8695652173913043
+              },
+              "D_11": {
+                "characters": 12,
+                "fused_accuracy": 0.5,
+                "eeg_accuracy": 0.25
+              },
+              "D_12": {
+                "characters": 12,
+                "fused_accuracy": 0.9166666666666666,
+                "eeg_accuracy": 0.75
+              },
+              "D_13": {
+                "characters": 24,
+                "fused_accuracy": 0.6666666666666666,
+                "eeg_accuracy": 0.4583333333333333
+              },
+              "D_14": {
+                "characters": 6,
+                "fused_accuracy": 1.0,
+                "eeg_accuracy": 1.0
+              },
+              "D_17": {
+                "characters": 18,
+                "fused_accuracy": 1.0,
+                "eeg_accuracy": 1.0
+              }
+            }
+          },
+          "M0_102": {
+            "characters": 226,
+            "runs": 38,
+            "subjects": 15,
+            "fused_accuracy": 0.827433628318584,
+            "eeg_accuracy": 0.6946902654867256,
+            "mean_sequences_fused": 3.314159292035398,
+            "mean_sequences_eeg": 4.070796460176991,
+            "per_subject": {
+              "D_01": {
+                "characters": 18,
+                "fused_accuracy": 1.0,
+                "eeg_accuracy": 0.8888888888888888
+              },
+              "D_02": {
+                "characters": 18,
+                "fused_accuracy": 0.7777777777777778,
+                "eeg_accuracy": 0.6111111111111112
+              },
+              "D_03": {
+                "characters": 24,
+                "fused_accuracy": 0.8333333333333334,
+                "eeg_accuracy": 0.7083333333333334
+              },
+              "D_04": {
+                "characters": 18,
+                "fused_accuracy": 0.9444444444444444,
+                "eeg_accuracy": 0.7222222222222222
+              },
+              "D_05": {
+                "characters": 12,
+                "fused_accuracy": 0.9166666666666666,
+                "eeg_accuracy": 0.6666666666666666
+              },
+              "D_06": {
+                "characters": 12,
+                "fused_accuracy": 0.5833333333333334,
+                "eeg_accuracy": 0.5
+              },
+              "D_07": {
+                "characters": 6,
+                "fused_accuracy": 0.8333333333333334,
+                "eeg_accuracy": 0.6666666666666666
+              },
+              "D_08": {
+                "characters": 17,
+                "fused_accuracy": 0.8823529411764706,
+                "eeg_accuracy": 0.8823529411764706
+              },
+              "D_09": {
+                "characters": 6,
+                "fused_accuracy": 0.5,
+                "eeg_accuracy": 0.3333333333333333
+              },
+              "D_10": {
+                "characters": 23,
+                "fused_accuracy": 0.8260869565217391,
+                "eeg_accuracy": 0.8260869565217391
+              },
+              "D_11": {
+                "characters": 12,
+                "fused_accuracy": 0.4166666666666667,
+                "eeg_accuracy": 0.16666666666666666
+              },
+              "D_12": {
+                "characters": 12,
+                "fused_accuracy": 0.9166666666666666,
+                "eeg_accuracy": 0.75
+              },
+              "D_13": {
+                "characters": 24,
+                "fused_accuracy": 0.75,
+                "eeg_accuracy": 0.5
+              },
+              "D_14": {
+                "characters": 6,
+                "fused_accuracy": 1.0,
+                "eeg_accuracy": 1.0
+              },
+              "D_17": {
+                "characters": 18,
+                "fused_accuracy": 1.0,
+                "eeg_accuracy": 0.9444444444444444
+              }
+            }
+          },
+          "M0_102_minus_M0_clean": {
+            "fused_accuracy": {
+              "metric": "fused_accuracy",
+              "subjects": 15,
+              "subject_ids": [
+                "D_01",
+                "D_02",
+                "D_03",
+                "D_04",
+                "D_05",
+                "D_06",
+                "D_07",
+                "D_08",
+                "D_09",
+                "D_10",
+                "D_11",
+                "D_12",
+                "D_13",
+                "D_14",
+                "D_17"
+              ],
+              "mean_paired_subject_delta": -0.006481481481481477,
+              "pooled_character_delta": 0.0,
+              "subjects_improved": 2,
+              "subjects_tied": 10,
+              "subjects_declined": 3,
+              "wilcoxon_statistic": 5.5,
+              "p_two_sided": 0.5879367461735663,
+              "bootstrap_95_ci": [
+                -0.027777777777777783,
+                0.013888888888888899
+              ],
+              "bootstrap": {
+                "reps": 20000,
+                "seed": 42,
+                "unit": "subject"
+              }
+            },
+            "eeg_accuracy": {
+              "metric": "eeg_accuracy",
+              "subjects": 15,
+              "subject_ids": [
+                "D_01",
+                "D_02",
+                "D_03",
+                "D_04",
+                "D_05",
+                "D_06",
+                "D_07",
+                "D_08",
+                "D_09",
+                "D_10",
+                "D_11",
+                "D_12",
+                "D_13",
+                "D_14",
+                "D_17"
+              ],
+              "mean_paired_subject_delta": -0.02604669887278583,
+              "pooled_character_delta": -0.026548672566371723,
+              "subjects_improved": 1,
+              "subjects_tied": 9,
+              "subjects_declined": 5,
+              "wilcoxon_statistic": 1.0,
+              "p_two_sided": 0.04639946187090461,
+              "bootstrap_95_ci": [
+                -0.0538244766505636,
+                -0.002898550724637679
+              ],
+              "bootstrap": {
+                "reps": 20000,
+                "seed": 42,
+                "unit": "subject"
+              }
+            }
+          }
+        },
+        "harmonized_312_characters_runs": {
+          "M0_clean": {
+            "characters": 310,
+            "runs": 52,
+            "subjects": 17,
+            "fused_accuracy": 0.8451612903225807,
+            "eeg_accuracy": 0.7516129032258064,
+            "mean_sequences_fused": 3.7838709677419353,
+            "mean_sequences_eeg": 5.012903225806451,
+            "per_subject": {
+              "D_01": {
+                "characters": 24,
+                "fused_accuracy": 0.9583333333333334,
+                "eeg_accuracy": 0.9166666666666666
+              },
+              "D_02": {
+                "characters": 12,
+                "fused_accuracy": 0.8333333333333334,
+                "eeg_accuracy": 0.75
+              },
+              "D_03": {
+                "characters": 30,
+                "fused_accuracy": 0.8333333333333334,
+                "eeg_accuracy": 0.7666666666666667
+              },
+              "D_04": {
+                "characters": 30,
+                "fused_accuracy": 0.8666666666666667,
+                "eeg_accuracy": 0.7333333333333333
+              },
+              "D_05": {
+                "characters": 24,
+                "fused_accuracy": 0.9583333333333334,
+                "eeg_accuracy": 0.8333333333333334
+              },
+              "D_06": {
+                "characters": 18,
+                "fused_accuracy": 0.7222222222222222,
+                "eeg_accuracy": 0.6111111111111112
+              },
+              "D_07": {
+                "characters": 6,
+                "fused_accuracy": 0.8333333333333334,
+                "eeg_accuracy": 0.6666666666666666
+              },
+              "D_08": {
+                "characters": 29,
+                "fused_accuracy": 0.896551724137931,
+                "eeg_accuracy": 0.8620689655172413
+              },
+              "D_09": {
+                "characters": 12,
+                "fused_accuracy": 0.75,
+                "eeg_accuracy": 0.5833333333333334
+              },
+              "D_10": {
+                "characters": 35,
+                "fused_accuracy": 0.8285714285714286,
+                "eeg_accuracy": 0.8571428571428571
+              },
+              "D_11": {
+                "characters": 18,
+                "fused_accuracy": 0.6111111111111112,
+                "eeg_accuracy": 0.2777777777777778
+              },
+              "D_12": {
+                "characters": 6,
+                "fused_accuracy": 1.0,
+                "eeg_accuracy": 1.0
+              },
+              "D_13": {
+                "characters": 30,
+                "fused_accuracy": 0.7,
+                "eeg_accuracy": 0.5
+              },
+              "D_14": {
+                "characters": 12,
+                "fused_accuracy": 0.9166666666666666,
+                "eeg_accuracy": 0.8333333333333334
+              },
+              "D_15": {
+                "characters": 6,
+                "fused_accuracy": 1.0,
+                "eeg_accuracy": 1.0
+              },
+              "D_16": {
+                "characters": 6,
+                "fused_accuracy": 1.0,
+                "eeg_accuracy": 1.0
+              },
+              "D_17": {
+                "characters": 12,
+                "fused_accuracy": 1.0,
+                "eeg_accuracy": 1.0
+              }
+            }
+          },
+          "M0_102": {
+            "characters": 310,
+            "runs": 52,
+            "subjects": 17,
+            "fused_accuracy": 0.8548387096774194,
+            "eeg_accuracy": 0.7516129032258064,
+            "mean_sequences_fused": 3.764516129032258,
+            "mean_sequences_eeg": 4.945161290322581,
+            "per_subject": {
+              "D_01": {
+                "characters": 24,
+                "fused_accuracy": 0.9583333333333334,
+                "eeg_accuracy": 0.9166666666666666
+              },
+              "D_02": {
+                "characters": 12,
+                "fused_accuracy": 0.8333333333333334,
+                "eeg_accuracy": 0.75
+              },
+              "D_03": {
+                "characters": 30,
+                "fused_accuracy": 0.8666666666666667,
+                "eeg_accuracy": 0.7666666666666667
+              },
+              "D_04": {
+                "characters": 30,
+                "fused_accuracy": 0.8,
+                "eeg_accuracy": 0.6666666666666666
+              },
+              "D_05": {
+                "characters": 24,
+                "fused_accuracy": 0.9166666666666666,
+                "eeg_accuracy": 0.8333333333333334
+              },
+              "D_06": {
+                "characters": 18,
+                "fused_accuracy": 0.7222222222222222,
+                "eeg_accuracy": 0.6111111111111112
+              },
+              "D_07": {
+                "characters": 6,
+                "fused_accuracy": 1.0,
+                "eeg_accuracy": 0.6666666666666666
+              },
+              "D_08": {
+                "characters": 29,
+                "fused_accuracy": 0.9310344827586207,
+                "eeg_accuracy": 0.8620689655172413
+              },
+              "D_09": {
+                "characters": 12,
+                "fused_accuracy": 0.75,
+                "eeg_accuracy": 0.6666666666666666
+              },
+              "D_10": {
+                "characters": 35,
+                "fused_accuracy": 0.8857142857142857,
+                "eeg_accuracy": 0.8571428571428571
+              },
+              "D_11": {
+                "characters": 18,
+                "fused_accuracy": 0.5555555555555556,
+                "eeg_accuracy": 0.3333333333333333
+              },
+              "D_12": {
+                "characters": 6,
+                "fused_accuracy": 1.0,
+                "eeg_accuracy": 1.0
+              },
+              "D_13": {
+                "characters": 30,
+                "fused_accuracy": 0.7666666666666667,
+                "eeg_accuracy": 0.5
+              },
+              "D_14": {
+                "characters": 12,
+                "fused_accuracy": 0.9166666666666666,
+                "eeg_accuracy": 0.8333333333333334
+              },
+              "D_15": {
+                "characters": 6,
+                "fused_accuracy": 1.0,
+                "eeg_accuracy": 1.0
+              },
+              "D_16": {
+                "characters": 6,
+                "fused_accuracy": 1.0,
+                "eeg_accuracy": 1.0
+              },
+              "D_17": {
+                "characters": 12,
+                "fused_accuracy": 1.0,
+                "eeg_accuracy": 1.0
+              }
+            }
+          },
+          "M0_102_minus_M0_clean": {
+            "fused_accuracy": {
+              "metric": "fused_accuracy",
+              "subjects": 17,
+              "subject_ids": [
+                "D_01",
+                "D_02",
+                "D_03",
+                "D_04",
+                "D_05",
+                "D_06",
+                "D_07",
+                "D_08",
+                "D_09",
+                "D_10",
+                "D_11",
+                "D_12",
+                "D_13",
+                "D_14",
+                "D_15",
+                "D_16",
+                "D_17"
+              ],
+              "mean_paired_subject_delta": 0.011435493737724966,
+              "pooled_character_delta": 0.009677419354838679,
+              "subjects_improved": 5,
+              "subjects_tied": 9,
+              "subjects_declined": 3,
+              "wilcoxon_statistic": 13.0,
+              "p_two_sided": 0.4838398513935682,
+              "bootstrap_95_ci": [
+                -0.010854341736694684,
+                0.03832631040922114
+              ],
+              "bootstrap": {
+                "reps": 20000,
+                "seed": 42,
+                "unit": "subject"
+              }
+            },
+            "eeg_accuracy": {
+              "metric": "eeg_accuracy",
+              "subjects": 17,
+              "subject_ids": [
+                "D_01",
+                "D_02",
+                "D_03",
+                "D_04",
+                "D_05",
+                "D_06",
+                "D_07",
+                "D_08",
+                "D_09",
+                "D_10",
+                "D_11",
+                "D_12",
+                "D_13",
+                "D_14",
+                "D_15",
+                "D_16",
+                "D_17"
+              ],
+              "mean_paired_subject_delta": 0.00424836601307189,
+              "pooled_character_delta": 0.0,
+              "subjects_improved": 2,
+              "subjects_tied": 14,
+              "subjects_declined": 1,
+              "wilcoxon_statistic": 2.0,
+              "p_two_sided": 0.5929800980174267,
+              "bootstrap_95_ci": [
+                -0.00849673202614379,
+                0.017973856209150315
+              ],
+              "bootstrap": {
+                "reps": 20000,
+                "seed": 42,
+                "unit": "subject"
+              }
+            }
+          }
+        }
+      }
+    },
+    "B_ablation": {
+      "tier": "post_hoc_sensitivity",
+      "worker": "B ablation rungs 0/1",
+      "git_hash": "220fe1d9eb24e59b10ec4955bc7cb9b532ddf2a5",
+      "git_dirty": true,
+      "code_git_hash": "e7b133c987d266eb3790b4a4a956f09c586802e5",
+      "code_root": "git worktree pinned to the evaluator commit of the locked one-shot run",
+      "status": "completed",
+      "sanity_locked_path_reproduces_original_rungs_0_1": {
+        "records_compared": 678,
+        "reference_records": 678,
+        "mismatches": 0,
+        "first": [],
+        "passed": true
+      },
+      "ablation_lock_sha256": "840c12db474735757ece08ae70b489795870c09933dfd18819a34a32de895095",
+      "manifest_sha256": "de2fd72215e6f2766cc66c629ebd08fd9a1c55b6dab40c63a2e7890a0a8bac7b",
+      "scorer_sha256": "03489e60ace656c35b6feb6a6e78479c24b3672a0d4792caab69b48e2756f5e8",
+      "cue_characters_without_cue_dropped": 2,
+      "parsed_length_guard_substitutions": 3,
+      "locked_reference_vs_cue_agreement_tokenised_as_locked": {
+        "RC/Train": {
+          "chars": 114,
+          "locked_equals_cue": 114,
+          "fraction": 1.0,
+          "runs_length_mismatch": 0
+        },
+        "Dyn/DynBigram": {
+          "chars": 210,
+          "locked_equals_cue": 186,
+          "fraction": 0.8857142857142857,
+          "runs_length_mismatch": 3
+        }
+      },
+      "cue_keys_by_run": {
+        "D_01_SE001_DynBigram_Test03": [
+          "L",
+          "I",
+          "S",
+          "T",
+          "E",
+          "N"
+        ],
+        "D_01_SE001_DynBigram_Test04": [
+          "N",
+          "A",
+          "T",
+          "U",
+          "R",
+          "E"
+        ],
+        "D_01_SE001_Dyn_Test02": [
+          "R",
+          "I",
+          "G",
+          "H",
+          "T",
+          "S"
+        ],
+        "D_01_SE001_RC_Train06": [
+          "9",
+          "7",
+          "1",
+          "4",
+          "9",
+          "9"
+        ],
+        "D_02_SE001_DynBigram_Test05": [
+          "A",
+          "L",
+          "L",
+          "O",
+          "W",
+          "S"
+        ],
+        "D_02_SE001_Dyn_Test01": [
+          "P",
+          "I",
+          "E",
+          "C",
+          "E",
+          "S"
+        ],
+        "D_02_SE001_Dyn_Test06": [
+          "5",
+          "9",
+          "8",
+          "5",
+          "2",
+          "4"
+        ],
+        "D_03_SE001_DynBigram_Test03": [
+          "F",
+          "A",
+          "I",
+          "R",
+          "L",
+          "Y"
+        ],
+        "D_03_SE001_DynBigram_Test08": [
+          "7",
+          "6",
+          "4",
+          "0",
+          "7",
+          "0"
+        ],
+        "D_03_SE001_Dyn_Test01": [
+          "D",
+          "R",
+          "I",
+          "V",
+          "E",
+          "S"
+        ],
+        "D_03_SE001_Dyn_Test04": [
+          "D",
+          "R",
+          "I",
+          "V",
+          "E",
+          "R"
+        ],
+        "D_03_SE001_RC_Train06": [
+          "3",
+          "8",
+          "7",
+          "7",
+          "4",
+          "5"
+        ],
+        "D_04_SE001_DynBigram_Test03": [
+          "D",
+          "R",
+          "I",
+          "V",
+          "E",
+          "R"
+        ],
+        "D_04_SE001_DynBigram_Test05": [
+          "C",
+          "O",
+          "U",
+          "P",
+          "L",
+          "E"
+        ],
+        "D_04_SE001_Dyn_Test07": [
+          "7",
+          "0",
+          "3",
+          "4",
+          "2",
+          "2"
+        ],
+        "D_04_SE001_RC_Train04": [
+          "A",
+          "L",
+          "W",
+          "A",
+          "Y",
+          "S"
+        ],
+        "D_04_SE001_RC_Train06": [
+          "9",
+          "7",
+          "6",
+          "2",
+          "9",
+          "2"
+        ],
+        "D_05_SE001_Dyn_Test04": [
+          "S",
+          "I",
+          "L",
+          "V",
+          "E",
+          "R"
+        ],
+        "D_05_SE001_Dyn_Test05": [
+          "A",
+          "L",
+          "L",
+          "O",
+          "W",
+          "S"
+        ],
+        "D_05_SE001_RC_Train03": [
+          "G",
+          "O",
+          "P",
+          "H",
+          "E",
+          "R"
+        ],
+        "D_05_SE001_RC_Train04": [
+          "S",
+          "P",
+          "R",
+          "E",
+          "A",
+          "D"
+        ],
+        "D_06_SE001_DynBigram_Test04": [
+          "O",
+          "P",
+          "T",
+          "I",
+          "O",
+          "N"
+        ],
+        "D_06_SE001_Dyn_Test02": [
+          "G",
+          "R",
+          "O",
+          "W",
+          "T",
+          "H"
+        ],
+        "D_06_SE001_RC_Train03": [
+          "L",
+          "E",
+          "N",
+          "G",
+          "T",
+          "H"
+        ],
+        "D_07_SE001_Dyn_Test02": [
+          "T",
+          "H",
+          "I",
+          "N",
+          "K",
+          "S"
+        ],
+        "D_07_SE001_RC_Train05": [
+          "D",
+          "E",
+          "G",
+          "R",
+          "E",
+          "E"
+        ],
+        "D_08_SE001_DynBigram_Test02": [
+          "R",
+          "E",
+          "D",
+          "U",
+          "C",
+          "E"
+        ],
+        "D_08_SE001_DynBigram_Test06": [
+          "7",
+          "3",
+          "8",
+          null,
+          "2",
+          "7"
+        ],
+        "D_08_SE001_Dyn_Test07": [
+          "1",
+          "9",
+          "1",
+          "7",
+          "4",
+          "6"
+        ],
+        "D_08_SE001_RC_Train02": [
+          "R",
+          "I",
+          "G",
+          "H",
+          "T",
+          "S"
+        ],
+        "D_08_SE001_RC_Train03": [
+          "A",
+          "F",
+          "F",
+          "O",
+          "R",
+          "D"
+        ],
+        "D_09_SE001_DynBigram_Test05": [
+          "S",
+          "E",
+          "E",
+          "M",
+          "E",
+          "D"
+        ],
+        "D_09_SE001_RC_Train04": [
+          "C",
+          "O",
+          "U",
+          "R",
+          "S",
+          "E"
+        ],
+        "D_10_SE001_Dyn_Test01": [
+          "P",
+          "O",
+          "S",
+          "T",
+          "E",
+          "R"
+        ],
+        "D_10_SE001_Dyn_Test03": [
+          "A",
+          "C",
+          null,
+          "E",
+          "P",
+          "T"
+        ],
+        "D_10_SE001_Dyn_Test04": [
+          "M",
+          "O",
+          "T",
+          "H",
+          "E",
+          "R"
+        ],
+        "D_10_SE001_Dyn_Test05": [
+          "M",
+          "O",
+          "D",
+          "E",
+          "L",
+          "S"
+        ],
+        "D_10_SE001_RC_Train01": [
+          "R",
+          "A",
+          "I",
+          "S",
+          "E",
+          "D"
+        ],
+        "D_10_SE001_RC_Train05": [
+          "S",
+          "T",
+          "R",
+          "I",
+          "N",
+          "G"
+        ],
+        "D_11_SE001_DynBigram_Test05": [
+          "S",
+          "A",
+          "L",
+          "A",
+          "R",
+          "Y"
+        ],
+        "D_11_SE001_Dyn_Test03": [
+          "P",
+          "L",
+          "A",
+          "Y",
+          "E",
+          "R"
+        ],
+        "D_11_SE001_RC_Train02": [
+          "W",
+          "A",
+          "R",
+          "N",
+          "E",
+          "D"
+        ],
+        "D_11_SE001_RC_Train03": [
+          "C",
+          "O",
+          "U",
+          "N",
+          "T",
+          "Y"
+        ],
+        "D_12_SE001_DynBigram_Test01": [
+          "F",
+          "R",
+          "I",
+          "E",
+          "N",
+          "D"
+        ],
+        "D_12_SE001_Dyn_Test03": [
+          "C",
+          "H",
+          "E",
+          "C",
+          "K",
+          "S"
+        ],
+        "D_13_SE001_DynBigram_Test03": [
+          "D",
+          "E",
+          "F",
+          "I",
+          "N",
+          "E"
+        ],
+        "D_13_SE001_DynBigram_Test05": [
+          "B",
+          "E",
+          "H",
+          "I",
+          "N",
+          "D"
+        ],
+        "D_13_SE001_DynBigram_Test06": [
+          "2",
+          "2",
+          "1",
+          "9",
+          "0",
+          "1"
+        ],
+        "D_13_SE001_Dyn_Test05": [
+          "T",
+          "A",
+          "U",
+          "G",
+          "H",
+          "T"
+        ],
+        "D_13_SE001_RC_Train01": [
+          "I",
+          "N",
+          "S",
+          "I",
+          "D",
+          "E"
+        ],
+        "D_14_SE001_Dyn_Test04": [
+          "T",
+          "H",
+          "R",
+          "E",
+          "A",
+          "T"
+        ],
+        "D_14_SE001_RC_Train02": [
+          "B",
+          "O",
+          "U",
+          "G",
+          "H",
+          "T"
+        ],
+        "D_15_SE001_RC_Train06": [
+          "1",
+          "3",
+          "2",
+          "2",
+          "5",
+          "2"
+        ],
+        "D_16_SE001_RC_Train04": [
+          "B",
+          "R",
+          "I",
+          "D",
+          "G",
+          "E"
+        ],
+        "D_17_SE001_DynBigram_Test01": [
+          "E",
+          "X",
+          "P",
+          "E",
+          "C",
+          "T"
+        ],
+        "D_17_SE001_DynBigram_Test06": [
+          "4",
+          "8",
+          "4",
+          "0",
+          "4",
+          "2"
+        ],
+        "D_17_SE001_Dyn_Test05": [
+          "R",
+          "A",
+          "T",
+          "H",
+          "E",
+          "R"
+        ]
+      },
+      "ablation_cue": {
+        "summaries": {
+          "0": {
+            "overall": {
+              "characters": 340,
+              "zero_coverage_terminal_characters": 0,
+              "character_accuracy": 0.7441176470588236,
+              "flashes_per_character": 80.13823529411765,
+              "sequences_per_character": 4.920588235294118,
+              "mean_time_seconds": 9.4280276816609,
+              "itr_variable_time_bits_per_minute": 24.02948548776054,
+              "wpm": 4.805897097552108,
+              "sequence_nll": 2.9692461482013455,
+              "per_subject": {
+                "D_01": {
+                  "characters": 24,
+                  "accuracy": 0.9166666666666666,
+                  "flashes_per_character": 51.666666666666664,
+                  "sequence_nll": 2.893912556658119
+                },
+                "D_02": {
+                  "characters": 18,
+                  "accuracy": 0.7777777777777778,
+                  "flashes_per_character": 47.22222222222222,
+                  "sequence_nll": 2.8519305808524535
+                },
+                "D_03": {
+                  "characters": 30,
+                  "accuracy": 0.7666666666666667,
+                  "flashes_per_character": 82.23333333333333,
+                  "sequence_nll": 3.0401518101123743
+                },
+                "D_04": {
+                  "characters": 30,
+                  "accuracy": 0.7,
+                  "flashes_per_character": 79.2,
+                  "sequence_nll": 3.1198487495597687
+                },
+                "D_05": {
+                  "characters": 24,
+                  "accuracy": 0.8333333333333334,
+                  "flashes_per_character": 82.20833333333333,
+                  "sequence_nll": 2.9683910960661937
+                },
+                "D_06": {
+                  "characters": 18,
+                  "accuracy": 0.6111111111111112,
+                  "flashes_per_character": 72.5,
+                  "sequence_nll": 3.1806745485491272
+                },
+                "D_07": {
+                  "characters": 12,
+                  "accuracy": 0.6666666666666666,
+                  "flashes_per_character": 119.83333333333333,
+                  "sequence_nll": 3.4012491710916666
+                },
+                "D_08": {
+                  "characters": 29,
+                  "accuracy": 0.8620689655172413,
+                  "flashes_per_character": 67.3103448275862,
+                  "sequence_nll": 2.3520027743041534
+                },
+                "D_09": {
+                  "characters": 12,
+                  "accuracy": 0.5833333333333334,
+                  "flashes_per_character": 79.33333333333333,
+                  "sequence_nll": 3.0146676684248743
+                },
+                "D_10": {
+                  "characters": 35,
+                  "accuracy": 0.8571428571428571,
+                  "flashes_per_character": 48.371428571428574,
+                  "sequence_nll": 2.1753597533338693
+                },
+                "D_11": {
+                  "characters": 24,
+                  "accuracy": 0.3333333333333333,
+                  "flashes_per_character": 130.33333333333334,
+                  "sequence_nll": 3.916896860926016
+                },
+                "D_12": {
+                  "characters": 12,
+                  "accuracy": 0.75,
+                  "flashes_per_character": 28.666666666666668,
+                  "sequence_nll": 2.555747677455504
+                },
+                "D_13": {
+                  "characters": 30,
+                  "accuracy": 0.5,
+                  "flashes_per_character": 134.9,
+                  "sequence_nll": 3.880092757108719
+                },
+                "D_14": {
+                  "characters": 12,
+                  "accuracy": 0.8333333333333334,
+                  "flashes_per_character": 89.66666666666667,
+                  "sequence_nll": 2.6472577271910507
+                },
+                "D_15": {
+                  "characters": 6,
+                  "accuracy": 1.0,
+                  "flashes_per_character": 147.33333333333334,
+                  "sequence_nll": 3.2156303029473357
+                },
+                "D_16": {
+                  "characters": 6,
+                  "accuracy": 1.0,
+                  "flashes_per_character": 90.66666666666667,
+                  "sequence_nll": 2.4447016676140265
+                },
+                "D_17": {
+                  "characters": 18,
+                  "accuracy": 1.0,
+                  "flashes_per_character": 54.333333333333336,
+                  "sequence_nll": 2.6288030918535656
+                }
+              },
+              "flip_diagnostics_vs_rung1": {
+                "flips": 79,
+                "toward_target": 21,
+                "away_from_target": 46,
+                "sufficiency_gate_deferred_to_global_share": null
+              }
+            },
+            "RC/Train": {
+              "characters": 114,
+              "zero_coverage_terminal_characters": 0,
+              "character_accuracy": 0.7982456140350878,
+              "flashes_per_character": 115.42105263157895,
+              "sequences_per_character": 6.7894736842105265,
+              "mean_time_seconds": 13.578947368421053,
+              "itr_variable_time_bits_per_minute": 18.5747690716445,
+              "wpm": 3.7149538143289,
+              "sequence_nll": 3.0170094208192153,
+              "per_subject": {
+                "D_01": {
+                  "characters": 6,
+                  "accuracy": 1.0,
+                  "flashes_per_character": 102.0,
+                  "sequence_nll": 3.0096125359481043
+                },
+                "D_03": {
+                  "characters": 6,
+                  "accuracy": 1.0,
+                  "flashes_per_character": 138.83333333333334,
+                  "sequence_nll": 3.4107771627572703
+                },
+                "D_04": {
+                  "characters": 12,
+                  "accuracy": 0.75,
+                  "flashes_per_character": 126.08333333333333,
+                  "sequence_nll": 3.2493370906064993
+                },
+                "D_05": {
+                  "characters": 12,
+                  "accuracy": 0.9166666666666666,
+                  "flashes_per_character": 103.41666666666667,
+                  "sequence_nll": 2.8150244432737925
+                },
+                "D_06": {
+                  "characters": 6,
+                  "accuracy": 0.8333333333333334,
+                  "flashes_per_character": 99.16666666666667,
+                  "sequence_nll": 2.915542897832283
+                },
+                "D_07": {
+                  "characters": 6,
+                  "accuracy": 0.6666666666666666,
+                  "flashes_per_character": 138.83333333333334,
+                  "sequence_nll": 3.4590578436265917
+                },
+                "D_08": {
+                  "characters": 12,
+                  "accuracy": 0.8333333333333334,
+                  "flashes_per_character": 92.08333333333333,
+                  "sequence_nll": 2.5877675257112296
+                },
+                "D_09": {
+                  "characters": 6,
+                  "accuracy": 0.8333333333333334,
+                  "flashes_per_character": 124.66666666666667,
+                  "sequence_nll": 2.9026724378390796
+                },
+                "D_10": {
+                  "characters": 12,
+                  "accuracy": 0.8333333333333334,
+                  "flashes_per_character": 68.0,
+                  "sequence_nll": 2.1303824196571046
+                },
+                "D_11": {
+                  "characters": 12,
+                  "accuracy": 0.4166666666666667,
+                  "flashes_per_character": 143.08333333333334,
+                  "sequence_nll": 3.8489650692858723
+                },
+                "D_13": {
+                  "characters": 6,
+                  "accuracy": 0.6666666666666666,
+                  "flashes_per_character": 170.0,
+                  "sequence_nll": 3.8332233456487046
+                },
+                "D_14": {
+                  "characters": 6,
+                  "accuracy": 0.6666666666666666,
+                  "flashes_per_character": 116.16666666666667,
+                  "sequence_nll": 2.869007704282686
+                },
+                "D_15": {
+                  "characters": 6,
+                  "accuracy": 1.0,
+                  "flashes_per_character": 147.33333333333334,
+                  "sequence_nll": 3.2156303029473357
+                },
+                "D_16": {
+                  "characters": 6,
+                  "accuracy": 1.0,
+                  "flashes_per_character": 90.66666666666667,
+                  "sequence_nll": 2.4447016676140265
+                }
+              },
+              "flip_diagnostics_vs_rung1": {
+                "flips": 25,
+                "toward_target": 7,
+                "away_from_target": 15,
+                "sufficiency_gate_deferred_to_global_share": null
+              }
+            },
+            "Dyn/DynBigram": {
+              "characters": 226,
+              "zero_coverage_terminal_characters": 0,
+              "character_accuracy": 0.7168141592920354,
+              "flashes_per_character": 62.34070796460177,
+              "sequences_per_character": 3.97787610619469,
+              "mean_time_seconds": 7.334200937011973,
+              "itr_variable_time_bits_per_minute": 29.194576599897875,
+              "wpm": 5.838915319979575,
+              "sequence_nll": 2.945153169978173,
+              "per_subject": {
+                "D_01": {
+                  "characters": 18,
+                  "accuracy": 0.8888888888888888,
+                  "flashes_per_character": 34.888888888888886,
+                  "sequence_nll": 2.8553458968947902
+                },
+                "D_02": {
+                  "characters": 18,
+                  "accuracy": 0.7777777777777778,
+                  "flashes_per_character": 47.22222222222222,
+                  "sequence_nll": 2.8519305808524535
+                },
+                "D_03": {
+                  "characters": 24,
+                  "accuracy": 0.7083333333333334,
+                  "flashes_per_character": 68.08333333333333,
+                  "sequence_nll": 2.9474954719511506
+                },
+                "D_04": {
+                  "characters": 18,
+                  "accuracy": 0.6666666666666666,
+                  "flashes_per_character": 47.94444444444444,
+                  "sequence_nll": 3.0335231888619476
+                },
+                "D_05": {
+                  "characters": 12,
+                  "accuracy": 0.75,
+                  "flashes_per_character": 61.0,
+                  "sequence_nll": 3.1217577488585952
+                },
+                "D_06": {
+                  "characters": 12,
+                  "accuracy": 0.5,
+                  "flashes_per_character": 59.166666666666664,
+                  "sequence_nll": 3.31324037390755
+                },
+                "D_07": {
+                  "characters": 6,
+                  "accuracy": 0.6666666666666666,
+                  "flashes_per_character": 100.83333333333333,
+                  "sequence_nll": 3.3434404985567423
+                },
+                "D_08": {
+                  "characters": 17,
+                  "accuracy": 0.8823529411764706,
+                  "flashes_per_character": 49.8235294117647,
+                  "sequence_nll": 2.1855805968403352
+                },
+                "D_09": {
+                  "characters": 6,
+                  "accuracy": 0.3333333333333333,
+                  "flashes_per_character": 34.0,
+                  "sequence_nll": 3.126662899010668
+                },
+                "D_10": {
+                  "characters": 23,
+                  "accuracy": 0.8695652173913043,
+                  "flashes_per_character": 38.130434782608695,
+                  "sequence_nll": 2.1988261882956595
+                },
+                "D_11": {
+                  "characters": 12,
+                  "accuracy": 0.25,
+                  "flashes_per_character": 117.58333333333333,
+                  "sequence_nll": 3.984828652566161
+                },
+                "D_12": {
+                  "characters": 12,
+                  "accuracy": 0.75,
+                  "flashes_per_character": 28.666666666666668,
+                  "sequence_nll": 2.555747677455504
+                },
+                "D_13": {
+                  "characters": 24,
+                  "accuracy": 0.4583333333333333,
+                  "flashes_per_character": 126.125,
+                  "sequence_nll": 3.8918101099737226
+                },
+                "D_14": {
+                  "characters": 6,
+                  "accuracy": 1.0,
+                  "flashes_per_character": 63.166666666666664,
+                  "sequence_nll": 2.4255077500994155
+                },
+                "D_17": {
+                  "characters": 18,
+                  "accuracy": 1.0,
+                  "flashes_per_character": 54.333333333333336,
+                  "sequence_nll": 2.6288030918535656
+                }
+              },
+              "flip_diagnostics_vs_rung1": {
+                "flips": 54,
+                "toward_target": 14,
+                "away_from_target": 31,
+                "sufficiency_gate_deferred_to_global_share": null
+              }
+            }
+          },
+          "1": {
+            "overall": {
+              "characters": 340,
+              "zero_coverage_terminal_characters": 0,
+              "character_accuracy": 0.8176470588235294,
+              "flashes_per_character": 61.27647058823529,
+              "sequences_per_character": 3.7441176470588236,
+              "mean_time_seconds": 7.208996539792388,
+              "itr_variable_time_bits_per_minute": 36.315482174822556,
+              "wpm": 7.2630964349645115,
+              "sequence_nll": 2.9288820389009564,
+              "per_subject": {
+                "D_01": {
+                  "characters": 24,
+                  "accuracy": 0.875,
+                  "flashes_per_character": 43.083333333333336,
+                  "sequence_nll": 2.8364557435409705
+                },
+                "D_02": {
+                  "characters": 18,
+                  "accuracy": 0.8333333333333334,
+                  "flashes_per_character": 41.388888888888886,
+                  "sequence_nll": 2.7496861166030264
+                },
+                "D_03": {
+                  "characters": 30,
+                  "accuracy": 0.7666666666666667,
+                  "flashes_per_character": 70.2,
+                  "sequence_nll": 3.01705002482515
+                },
+                "D_04": {
+                  "characters": 30,
+                  "accuracy": 0.8,
+                  "flashes_per_character": 59.13333333333333,
+                  "sequence_nll": 3.0455403822454357
+                },
+                "D_05": {
+                  "characters": 24,
+                  "accuracy": 0.9583333333333334,
+                  "flashes_per_character": 56.083333333333336,
+                  "sequence_nll": 2.9229057390782973
+                },
+                "D_06": {
+                  "characters": 18,
+                  "accuracy": 0.7222222222222222,
+                  "flashes_per_character": 60.388888888888886,
+                  "sequence_nll": 3.17484708030436
+                },
+                "D_07": {
+                  "characters": 12,
+                  "accuracy": 0.8333333333333334,
+                  "flashes_per_character": 76.0,
+                  "sequence_nll": 3.400091274377637
+                },
+                "D_08": {
+                  "characters": 29,
+                  "accuracy": 0.9655172413793104,
+                  "flashes_per_character": 55.310344827586206,
+                  "sequence_nll": 2.288990315713516
+                },
+                "D_09": {
+                  "characters": 12,
+                  "accuracy": 0.6666666666666666,
+                  "flashes_per_character": 36.166666666666664,
+                  "sequence_nll": 2.933254002977011
+                },
+                "D_10": {
+                  "characters": 35,
+                  "accuracy": 0.9142857142857143,
+                  "flashes_per_character": 38.02857142857143,
+                  "sequence_nll": 2.184611639501186
+                },
+                "D_11": {
+                  "characters": 24,
+                  "accuracy": 0.6666666666666666,
+                  "flashes_per_character": 88.83333333333333,
+                  "sequence_nll": 3.8335440086382166
+                },
+                "D_12": {
+                  "characters": 12,
+                  "accuracy": 0.75,
+                  "flashes_per_character": 28.666666666666668,
+                  "sequence_nll": 2.555747677455504
+                },
+                "D_13": {
+                  "characters": 30,
+                  "accuracy": 0.5666666666666667,
+                  "flashes_per_character": 112.03333333333333,
+                  "sequence_nll": 3.895211063727053
+                },
+                "D_14": {
+                  "characters": 12,
+                  "accuracy": 1.0,
+                  "flashes_per_character": 62.333333333333336,
+                  "sequence_nll": 2.507243388396866
+                },
+                "D_15": {
+                  "characters": 6,
+                  "accuracy": 0.8333333333333334,
+                  "flashes_per_character": 119.0,
+                  "sequence_nll": 3.319551324468644
+                },
+                "D_16": {
+                  "characters": 6,
+                  "accuracy": 1.0,
+                  "flashes_per_character": 59.5,
+                  "sequence_nll": 2.329785292637462
+                },
+                "D_17": {
+                  "characters": 18,
+                  "accuracy": 0.8888888888888888,
+                  "flashes_per_character": 44.72222222222222,
+                  "sequence_nll": 2.5955743004738467
+                }
+              },
+              "flip_diagnostics_vs_rung1": {
+                "flips": 0,
+                "toward_target": 0,
+                "away_from_target": 0,
+                "sufficiency_gate_deferred_to_global_share": null
+              }
+            },
+            "RC/Train": {
+              "characters": 114,
+              "zero_coverage_terminal_characters": 0,
+              "character_accuracy": 0.868421052631579,
+              "flashes_per_character": 79.48245614035088,
+              "sequences_per_character": 4.675438596491228,
+              "mean_time_seconds": 9.350877192982455,
+              "itr_variable_time_bits_per_minute": 30.79280184310031,
+              "wpm": 6.158560368620062,
+              "sequence_nll": 2.9733440498060175,
+              "per_subject": {
+                "D_01": {
+                  "characters": 6,
+                  "accuracy": 1.0,
+                  "flashes_per_character": 73.66666666666667,
+                  "sequence_nll": 2.9815632449456584
+                },
+                "D_03": {
+                  "characters": 6,
+                  "accuracy": 1.0,
+                  "flashes_per_character": 119.0,
+                  "sequence_nll": 3.4359285328821625
+                },
+                "D_04": {
+                  "characters": 12,
+                  "accuracy": 0.75,
+                  "flashes_per_character": 80.75,
+                  "sequence_nll": 3.13839143167495
+                },
+                "D_05": {
+                  "characters": 12,
+                  "accuracy": 0.9166666666666666,
+                  "flashes_per_character": 60.916666666666664,
+                  "sequence_nll": 2.783518669108472
+                },
+                "D_06": {
+                  "characters": 6,
+                  "accuracy": 0.8333333333333334,
+                  "flashes_per_character": 85.0,
+                  "sequence_nll": 2.887366853353173
+                },
+                "D_07": {
+                  "characters": 6,
+                  "accuracy": 1.0,
+                  "flashes_per_character": 96.33333333333333,
+                  "sequence_nll": 3.3838179199569667
+                },
+                "D_08": {
+                  "characters": 12,
+                  "accuracy": 1.0,
+                  "flashes_per_character": 65.16666666666667,
+                  "sequence_nll": 2.459253742421213
+                },
+                "D_09": {
+                  "characters": 6,
+                  "accuracy": 0.6666666666666666,
+                  "flashes_per_character": 42.5,
+                  "sequence_nll": 2.7785651325110017
+                },
+                "D_10": {
+                  "characters": 12,
+                  "accuracy": 0.9166666666666666,
+                  "flashes_per_character": 48.166666666666664,
+                  "sequence_nll": 2.275814416081677
+                },
+                "D_11": {
+                  "characters": 12,
+                  "accuracy": 0.75,
+                  "flashes_per_character": 87.83333333333333,
+                  "sequence_nll": 3.661522673795238
+                },
+                "D_13": {
+                  "characters": 6,
+                  "accuracy": 0.5,
+                  "flashes_per_character": 141.66666666666666,
+                  "sequence_nll": 3.917524150181149
+                },
+                "D_14": {
+                  "characters": 6,
+                  "accuracy": 1.0,
+                  "flashes_per_character": 87.83333333333333,
+                  "sequence_nll": 2.8224326292150157
+                },
+                "D_15": {
+                  "characters": 6,
+                  "accuracy": 0.8333333333333334,
+                  "flashes_per_character": 119.0,
+                  "sequence_nll": 3.319551324468644
+                },
+                "D_16": {
+                  "characters": 6,
+                  "accuracy": 1.0,
+                  "flashes_per_character": 59.5,
+                  "sequence_nll": 2.329785292637462
+                }
+              },
+              "flip_diagnostics_vs_rung1": {
+                "flips": 0,
+                "toward_target": 0,
+                "away_from_target": 0,
+                "sufficiency_gate_deferred_to_global_share": null
+              }
+            },
+            "Dyn/DynBigram": {
+              "characters": 226,
+              "zero_coverage_terminal_characters": 0,
+              "character_accuracy": 0.7920353982300885,
+              "flashes_per_character": 52.0929203539823,
+              "sequences_per_character": 3.274336283185841,
+              "mean_time_seconds": 6.128578865174389,
+              "itr_variable_time_bits_per_minute": 40.662815517277316,
+              "wpm": 8.132563103455464,
+              "sequence_nll": 2.9064542988868998,
+              "per_subject": {
+                "D_01": {
+                  "characters": 18,
+                  "accuracy": 0.8333333333333334,
+                  "flashes_per_character": 32.888888888888886,
+                  "sequence_nll": 2.7880865764060747
+                },
+                "D_02": {
+                  "characters": 18,
+                  "accuracy": 0.8333333333333334,
+                  "flashes_per_character": 41.388888888888886,
+                  "sequence_nll": 2.7496861166030264
+                },
+                "D_03": {
+                  "characters": 24,
+                  "accuracy": 0.7083333333333334,
+                  "flashes_per_character": 58.0,
+                  "sequence_nll": 2.912330397810898
+                },
+                "D_04": {
+                  "characters": 18,
+                  "accuracy": 0.8333333333333334,
+                  "flashes_per_character": 44.72222222222222,
+                  "sequence_nll": 2.9836396826257596
+                },
+                "D_05": {
+                  "characters": 12,
+                  "accuracy": 1.0,
+                  "flashes_per_character": 51.25,
+                  "sequence_nll": 3.0622928090481234
+                },
+                "D_06": {
+                  "characters": 12,
+                  "accuracy": 0.6666666666666666,
+                  "flashes_per_character": 48.083333333333336,
+                  "sequence_nll": 3.3185871937799534
+                },
+                "D_07": {
+                  "characters": 6,
+                  "accuracy": 0.6666666666666666,
+                  "flashes_per_character": 55.666666666666664,
+                  "sequence_nll": 3.4163646287983056
+                },
+                "D_08": {
+                  "characters": 17,
+                  "accuracy": 0.9411764705882353,
+                  "flashes_per_character": 48.35294117647059,
+                  "sequence_nll": 2.168804367449259
+                },
+                "D_09": {
+                  "characters": 6,
+                  "accuracy": 0.6666666666666666,
+                  "flashes_per_character": 29.833333333333332,
+                  "sequence_nll": 3.0879428734430197
+                },
+                "D_10": {
+                  "characters": 23,
+                  "accuracy": 0.9130434782608695,
+                  "flashes_per_character": 32.73913043478261,
+                  "sequence_nll": 2.137027582154843
+                },
+                "D_11": {
+                  "characters": 12,
+                  "accuracy": 0.5833333333333334,
+                  "flashes_per_character": 89.83333333333333,
+                  "sequence_nll": 4.005565343481195
+                },
+                "D_12": {
+                  "characters": 12,
+                  "accuracy": 0.75,
+                  "flashes_per_character": 28.666666666666668,
+                  "sequence_nll": 2.555747677455504
+                },
+                "D_13": {
+                  "characters": 24,
+                  "accuracy": 0.5833333333333334,
+                  "flashes_per_character": 104.625,
+                  "sequence_nll": 3.8896327921135296
+                },
+                "D_14": {
+                  "characters": 6,
+                  "accuracy": 1.0,
+                  "flashes_per_character": 36.833333333333336,
+                  "sequence_nll": 2.192054147578717
+                },
+                "D_17": {
+                  "characters": 18,
+                  "accuracy": 0.8888888888888888,
+                  "flashes_per_character": 44.72222222222222,
+                  "sequence_nll": 2.5955743004738467
+                }
+              },
+              "flip_diagnostics_vs_rung1": {
+                "flips": 0,
+                "toward_target": 0,
+                "away_from_target": 0,
+                "sufficiency_gate_deferred_to_global_share": null
+              }
+            }
+          }
+        },
+        "statistics_1v0": {
+          "comparison": "1v0",
+          "n_subjects": 17,
+          "subjects": [
+            "D_01",
+            "D_02",
+            "D_03",
+            "D_04",
+            "D_05",
+            "D_06",
+            "D_07",
+            "D_08",
+            "D_09",
+            "D_10",
+            "D_11",
+            "D_12",
+            "D_13",
+            "D_14",
+            "D_15",
+            "D_16",
+            "D_17"
+          ],
+          "mean_accuracy_difference": 0.061734118934930304,
+          "median_accuracy_difference": 0.06666666666666665,
+          "subjects_better": 11,
+          "subjects_tied": 3,
+          "subjects_worse": 3,
+          "wilcoxon_p": 0.051588654139441026,
+          "holm_p_upper_bound_bonferroni5": 0.25794327069720513,
+          "bootstrap_subject_ci_95": [
+            0.009967320261437918,
+            0.114430257735278
+          ],
+          "bootstrap": {
+            "unit": "subject",
+            "n_boot": 10000,
+            "seed": 0
+          }
+        }
+      }
+    }
+  },
+  "partial_files_with_records": [
+    "results/tables/posthoc_studyd_cue_rescore_partA_finalist_t1.json",
+    "results/tables/posthoc_studyd_cue_rescore_partB_ablation.json"
+  ]
+}

@@ -1,0 +1,1 @@
+{"task": "E/G prespecified fusion replication", "lock_sha256": "764e2722ee273634a53de92150b6bdaa588955bf84e0fba826b8707b652c7260", "lock_commit": "305159abf03754291ecb3b33f26a7490169ad401", "lock_commit_time": "2026-11-29T10:05:39+05:30", "git_hash": "305159abf03754291ecb3b33f26a7490169ad401", "git_dirty": true, "claimed": "2026-11-29T10:09:16+0530"}

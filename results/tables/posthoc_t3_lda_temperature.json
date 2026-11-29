@@ -1,0 +1,12 @@
+{
+  "tier": "post_hoc_sensitivity",
+  "model": "shrinkage LDA (lsqr, auto, priors 0.5/0.5), streaming",
+  "temperature": 1.0457261381241496,
+  "oof_sequence_nll": 3.8103243015009087,
+  "oof_epoch_auc": 0.7773639897452751,
+  "scheme": "GroupKFold(3) by subject_session on SE001/SE002 (same splitter as locked M0 CV)",
+  "heldout_access": false,
+  "git_hash": "220fe1d9eb24e59b10ec4955bc7cb9b532ddf2a5",
+  "git_dirty": true,
+  "training_cache_sha256": "5af91b4a616410433ecfc83532b7561ca5fd6515be6f2119a733c6f78754b247"
+}

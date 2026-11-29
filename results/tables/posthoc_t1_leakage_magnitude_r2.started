@@ -1,0 +1,1 @@
+{"tier": "post_hoc_sensitivity", "note": "T1 manifest evaluation r2: M0_clean + M0_102, evaluator code pinned at e16ed22", "git_hash": "220fe1d9eb24e59b10ec4955bc7cb9b532ddf2a5", "git_dirty": true, "code_git_hash": "e16ed2236e41480a7eb494a233d7a1e18c94ef16", "code_root": "git worktree pinned to the evaluator commit of the locked one-shot run"}

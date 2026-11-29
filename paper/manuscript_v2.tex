@@ -1,0 +1,369 @@
+% manuscript_v2.tex -- revision of temp_fix.tex (2026-11-28)
+% Changes: retitled; Intro/Related Work/Methods rewritten; Methods reordered to data-flow order;
+% RAG/scheduler details moved to Appendix B; post hoc sensitivity analyses (T1--T5) added as
+% placeholders. Every \todo{} must be resolved or removed before submission.
+% Search for "VERIFY" in comments for facts to check against source artifacts / full texts.
+\documentclass[final,5p,times,twocolumn,authoryear]{elsarticle}
+\usepackage{amsmath,amssymb,array,booktabs,graphicx,hyperref,xcolor}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\journal{Manuscript draft}
+
+\begin{document}
+\begin{frontmatter}
+\title{Prespecified, leakage-audited tests of language-model fusion in a P300 speller: a session-held-out test and two external replications on bigP3BCI}
+\author[inst1]{Author names pending}
+\address[inst1]{Affiliations pending}
+
+\begin{abstract}
+\textit{Background.} Language-model priors are a well-established way to speed up P300 spellers, and large language models (LLMs) have renewed interest in them. Recent evaluations disagree: simulations and archival reanalyses report gains, whereas a 2026 factorial analysis found language priors harmful when EEG evidence is weak. Reported gains depend on how tuning and test data are separated, that separation is rarely audited, and no study has tested a fusion rule fixed in advance on held-out data and then replicated it.
+\textit{Methods.} We built an EEG P300 spelling pipeline that combines temperature-calibrated flash evidence, a grid-aligned DistilGPT-2 prior and sequential Bayesian decoding, and evaluated it on the public bigP3BCI archive under an evidence-tiered protocol. A run-level audit compared the historical Study D training pool with a later held-out manifest, and all affected results were quarantined. Development used only the clean pool; held-out data were evaluated once per locked method behind hash-verified access controls.
+\textit{Results.} The audit found that 19 of 102 historical training runs overlapped the held-out manifest; retraining with them changed held-out accuracy by at most about 2 points, with every confidence interval including zero. On the frozen 57-run Study D manifest, a streaming logistic classifier was retained over an xDAWN--LDA finalist (78.40\% versus 74.26\% fused accuracy; $p=.266$). On a prespecified, session-held-out Study Q test (36 subjects, 1,296 characters), fixed language-model fusion raised character accuracy from 55.86\% to 59.41\% (+3.55 points, 95\% CI 2.47 to 4.78; Holm-adjusted $p=3.95\times10^{-5}$), and no subject declined. A replication protocol locked before evaluation reproduced the gain on Studies E (+4.87 points, 95\% CI 3.13 to 6.61) and G (+5.54 points, 3.32 to 7.78; both Holm-adjusted $p<.02$). A post hoc check showed that the locked references were the online speller's selections rather than the cued targets (agreement 73.7\%). Re-scored against cued targets, the fusion gain was +7.72 points (6.02 to 9.49) with correct context and +4.94 points (3.55 to 6.40) when the context was the decoder's own output; in Study D it was +6.17 points (1.00 to 11.44).
+\textit{Conclusions.} A fusion rule fixed before testing improved accuracy in three prespecified tests on three populations, including one with weak EEG evidence, under leakage-controlled evaluation, and the gain survives decoding errors in the context. Archived online-spelling data distinguish selections from cued targets, and the choice changes measured accuracy substantially. Retrieval personalization and adaptive flash scheduling are implemented but not validated.
+\end{abstract}
+
+\begin{keyword}
+P300 speller \sep brain--computer interface \sep language model \sep data leakage \sep evaluation protocol \sep Bayesian fusion
+\end{keyword}
+\end{frontmatter}
+
+% ===========================================================================
+\section{Introduction}\label{sec:intro}
+
+People with severe motor impairment, including late-stage amyotrophic lateral sclerosis (ALS), may lose the ability to communicate by speech, keyboard or touch, and electroencephalography (EEG)-based brain--computer interfaces (BCIs) offer a non-invasive alternative channel \citep{wolpaw2002bci,mcfarland2011bci,sellers2006als}. The P300 speller, introduced by \citet{farwell1988}, is the most widely studied of these systems. A grid of symbols is flashed in groups, and the attended symbol is identified from the P300 event-related potential that its flashes evoke. Because the single-trial signal-to-noise ratio of the P300 is low, each selection normally requires several repeated stimulus sequences, which keeps typing rates to a few characters per minute.
+
+Three complementary routes have been used to reduce this cost: better detection of the evoked response through preprocessing and classifier design \citep{krusienski2006comparison,krusienski2008,rivet2009xdawn}, language priors that make likely next characters easier to select \citep{speier2012,orhan2013context}, and dynamic stopping that ends a selection once the posterior is confident enough \citep{throckmorton2013bayesian,schreuder2013stopping}. The second route has been revived by LLMs, which can supply context-dependent priors over the keyboard \citep{parthasarathy2024evaluation,hong2026chatbci,parthasarathy2026nearoptimal}.
+
+The size of a language-prior gain, however, is measured through a chain of choices: preprocessing, classifier, calibration, fusion weight and stopping threshold. Each choice is a degree of freedom, and the measured gain is only as trustworthy as the separation between the data used to make those choices and the data used to report the result. In EEG, recordings from the same participant and session are strongly correlated, so evaluations that split data below the level of the run or session can overstate generalization \citep{li2021block,varoquaux2018cv}, and leakage between tuning and test sets is a recognized source of irreproducible results in machine-learning-based science \citep{kapoor2023leakage}. Among the offline P300-speller language-model studies we reviewed (Section~\ref{sec:rw-gap}), we found no report of a run-level audit of overlap between development and held-out data, nor of how results affected by such overlap were handled.
+
+We therefore treat the separation between development and evaluation data as part of the method, auditing it at the level of runs and enforcing it in code. Applied to our Study D pipeline, the audit compared every run in the historical training pool with a later held-out manifest, found that 19 of 102 runs overlapped, and quarantined all results that depended on them; development was rebuilt on the 83 clean runs, and each locked method was evaluated once on held-out data. We use the bigP3BCI archive \citep{mainsah2025bigp3bci} and assign each study one evidentiary role: Study D for clean development and frozen-manifest replay, and Study Q for a prespecified session-held-out test of fixed language-model fusion. The project began with retrieval-based personalization of the language prior as its intended extension. That module is implemented end to end, but its validation requires participant-authored text that was not available, so we report it as an interface rather than a benefit.
+
+The contributions of this work are:
+\begin{itemize}
+\item Three prespecified tests of one fusion rule fixed in advance (DistilGPT-2, $\alpha=0.1$): a session-held-out test on Study Q (+3.55 points across 36 subjects, Holm-adjusted $p=3.95\times10^{-5}$, no subject declining) and two external replications on Studies E and G, locked in version control before evaluation (+4.87 and +5.54 points). The gain persisted with the decoder's own output as context and with a second, stronger classifier, and it held in Study E, where EEG-only accuracy was 33\%.
+\item An auditable evaluation protocol: a run-level leakage audit that identified, quarantined and then measured the effect of historical overlap with the held-out manifest; evidence tiers with a fixed permitted interpretation; and code-level access controls (hash-pinned manifests, separated label storage, run-once evaluators). Under this protocol a development-favoured xDAWN--LDA finalist did not outperform the baseline on held-out runs.
+\item A quantification of the consequence of scoring archived online-spelling data against recorded selections, which the dataset documents as the online decoder's prediction \citep{mainsah2025bigp3bci}: in bigP3BCI feedback runs the recorded selection differs from the cued target for 10--26\% of characters, and scoring against it changed EEG-only accuracy by 12.8 points in Study Q.
+\end{itemize}
+
+Section~\ref{sec:rw} reviews related work, Section~\ref{sec:methods} describes the pipeline and protocol, Section~\ref{sec:results} reports the results, and Sections~\ref{sec:discussion} and~\ref{sec:conclusion} discuss limitations and conclude.
+
+% ===========================================================================
+\section{Related work}\label{sec:rw}
+
+\subsection{Detecting the P300 response}
+The row/column paradigm of \citet{farwell1988} remains the reference design, while checkerboard and other group-flash paradigms reduce adjacency errors and repeated flashes of the same item \citep{townsend2010checkerboard}. Stepwise linear discriminant analysis (SWLDA) was established as a strong baseline in early comparisons \citep{krusienski2006comparison}, and its performance depends on channel set, decimation and filtering \citep{krusienski2008}. Shrinkage LDA regularizes the covariance estimate for high-dimensional spatio-temporal features \citep{blankertz2011erp}; xDAWN learns spatial filters that enhance the evoked response \citep{rivet2009xdawn}; Riemannian methods classify covariance representations in a tangent space \citep{barachant2012riemann}; and compact convolutional networks such as EEGNet learn features end to end \citep{lawhern2018eegnet}. In this literature, classifier rankings are known to depend on the dataset and the evaluation split, which motivates locking a finalist before held-out evaluation.
+
+\subsection{Language priors and dynamic stopping}
+Language knowledge was first combined with P300 evidence as a prior over the next symbol. \citet{speier2012} showed that natural-language processing combined with dynamic classification improved accuracy and bit rate; \citet{orhan2013context} quantified the contribution of an $n$-gram context prior to ERP-based typing through Bayesian fusion; \citet{delgado2015} tied classification to a vocabulary with word-level discriminative graphical models; and \citet{speier2015particle} used particle filtering to incorporate richer sequential language models. Dynamic stopping developed in parallel: Bayesian control of data collection reduced the number of flashes per character \citep{throckmorton2013bayesian}, a systematic comparison of stopping rules showed consistent gains across paradigms \citep{schreuder2013stopping}, and combining a language model with dynamic stopping produced further online improvements \citep{mainsah2014lm}. Neural character- and word-level language models were later applied to the same problem \citep{parthasarathy2020optimizing}.
+
+\subsection{Large language models and personalization}
+LLMs extend the prior from short $n$-gram contexts to long, open-vocabulary context. GPT-2-based word prediction combined with cross-subject training improved simulated typing speed \citep{parthasarathy2024evaluation}, and a multi-model simulation on EEG from 78 subjects reported typing-speed gains of up to about 45\% (within-subject) and 75\% (across-subject training), with several LLMs approaching a framework-specific bound \citep{parthasarathy2026nearoptimal}. LLMs have also been used after decoding, to correct P300 speller output \citep{paplavsky2026postprocessing}. ChatBCI integrated context-driven LLM word prediction into an online P300 interface tested with seven participants \citep{hong2026chatbci}. Closest to the present study, \citet{gorenshtein2026limits} reanalysed archived bigP3BCI selections and found that a reliability-gated adaptive fusion weight did not outperform a fixed weight tuned fairly across 22 language-model priors. Their analysis tuned weights out of fold but did not report an audit of development--test overlap and was not designed as a confirmatory test. A companion analysis of the same selections found that the language prior accounted for a mean of 8.6\% of posterior displacement and produced the intended character against the neural evidence in 4.4\% of selections \citep{gorenshtein2026influence}. In contrast, a factorial analysis on a 10-subject public dataset found that language priors reduced accuracy when EEG evidence was weak and were roughly neutral when classifier calibration was present \citep{yang2026antisynergy}. These studies differ in data, protocol and conclusion, and none tests a fusion rule fixed in advance on held-out data. Personalization offers a further route: augmentative and alternative communication (AAC) research has adapted transformers and character-level LLMs to individual users \citep{pereira2024praact,gaines2025aac}, while user studies caution that AI text prediction can also impede AAC users' communication \citep{valencia2023less}. Interpolating a user-specific memory into a language model has a long history in cache language models \citep{kuhn1990cache} and, more recently, in retrieval-based models \citep{khandelwal2020knnlm,lewis2020rag}.
+
+\subsection{Evaluation practice and data leakage}\label{sec:rw-gap}
+Leakage occurs when information from the evaluation data influences model construction, and it is a widespread cause of optimistic and irreproducible results in machine-learning-based science \citep{kapoor2023leakage}; recent EEG guidance recommends block- or session-wise splits and warns against tuning on test data \citep{razmara2026bestpractices}. EEG is particularly exposed: trials from the same block or session share slow drifts and state effects, so splits made below the level of the block, run or session can confound the class signal with temporal structure \citep{li2021block}, and small evaluation sets produce wide error bars even when the split is sound \citep{varoquaux2018cv}. In a language-prior speller the risk compounds, because the classifier, calibration temperature, fusion weight and stopping threshold may each be selected on different subsets of the same recordings. Table~\ref{tab:rw} summarizes how the studies above are positioned relative to this concern. Online evaluations largely avoid the problem by construction, because they test on sessions recorded after the system is configured. Offline analyses of archived recordings do not, and among the offline studies we reviewed, none describes a run-level audit of overlap between development and held-out data. A second, less discussed choice is the reference itself. Archived online sessions record both the target the participant was cued to spell and the symbol the online system selected, and the two differ whenever the online decoder erred; which one serves as ground truth determines what an offline accuracy measures. The bigP3BCI descriptor documents the selection channel as the predicted character \citep{mainsah2025bigp3bci}, and \citet{gorenshtein2026limits} score against the symbol the participant was asked to select, that is, the cued reference. The present work does not claim that language-model fusion is new; it contributes an audited, tier-separated evaluation of that fusion and a prespecified held-out test of it.
+
+\begin{table*}[t]
+\centering\small
+\caption{Positioning of P300-speller language-prior studies by data, setting and evaluation design, as described in each report.}\label{tab:rw}
+% VERIFY each Data/setting and Evaluation design entry against the full text before submission.
+\begin{tabular}{p{.20\textwidth}p{.21\textwidth}p{.24\textwidth}p{.27\textwidth}}
+\toprule
+Study & Language prior & Data and setting & Evaluation design\\
+\midrule
+\citet{speier2012} & $n$-gram + dynamic classification & Own recordings; offline & Offline analysis of recorded sessions\\
+\citet{orhan2013context} & $n$-gram, Bayesian fusion & Own recordings; offline & Offline simulation of typing\\
+\citet{mainsah2014lm} & $n$-gram + dynamic stopping & Own participants; online & Online sessions after calibration\\
+\citet{delgado2015} & Word-level graphical model & Own recordings; offline & Offline analysis of recorded sessions\\
+\citet{speier2015particle} & Particle-filter LM & Own recordings; offline & Offline analysis of recorded sessions\\
+\citet{parthasarathy2024evaluation} & GPT-2 word prediction & Sampled EEG; simulation & Within- and cross-subject simulation\\
+\citet{parthasarathy2026nearoptimal} & 14 open-weight LLMs & EEG from 78 subjects; simulation & Within- and across-subject simulation with performance bounds\\
+\citet{hong2026chatbci} & GPT-3.5 word prediction & 7 participants; online & Online sessions after calibration\\
+\citet{gorenshtein2026limits} & 22 LM priors; adaptive vs fixed fusion & bigP3BCI (47 participants with ALS); offline reanalysis & Per-session decoders; weights tuned out of fold; not confirmatory\\
+\citet{yang2026antisynergy} & LM and LLM priors; factorial design & Public dataset (10 subjects); offline & Within-session analysis; cross-session robustness check\\
+\textbf{This work} & DistilGPT-2; fixed fusion ($\alpha=0.1$) & bigP3BCI Studies D, Q, E, G; offline & Run-/session-held-out, leakage-audited; one prespecified test and two locked replications\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+% ===========================================================================
+\section{Methods}\label{sec:methods}
+
+\subsection{Overview and evidence tiers}\label{sec:design}
+The pipeline reconstructs stimulus events from EDF recordings, preprocesses and epochs the EEG, scores each flash with a calibrated classifier, converts flash scores into a posterior over keys, optionally fuses that posterior with a language prior, and accumulates evidence across sequences until a stopping rule is met (Fig.~\ref{fig:pipeline}). Sections~\ref{sec:data}--\ref{sec:decoding} follow this order. Sections~\ref{sec:evaluation} and~\ref{sec:stats} describe the evaluation designs and statistics, and Section~\ref{sec:posthoc} describes post hoc sensitivity analyses.
+
+Development decisions and held-out tests are easily confounded in a pipeline with this many tunable stages. Every result is therefore assigned to one of the evidence tiers in Table~\ref{tab:evidence-tiers}, each with a fixed permitted interpretation, and numbers from different tiers, evaluators, fusion weights or populations are not combined. The tiers are defined once here and referred to throughout.
+
+\begin{figure*}[t]
+\centering
+\fbox{\parbox[c][6cm][c]{0.95\textwidth}{\centering Figure 1 placeholder: hand-drawn architecture diagram (see figures/fig1\_pipeline.pdf as blueprint reference only)}}
+\caption{Pipeline and evidence tiers. (a) Data flow from EDF events to a character decision; the DistilGPT-2 prior enters the sequential decoder once, as a log-domain bias with weight $\alpha$ (Eq.~\ref{eq:bias}); $\alpha=0$ is the EEG-only decoder. (b) The five evidence tiers of Table~\ref{tab:evidence-tiers} and their populations. Locked one-shot evaluation is reachable only after the locks are committed, through a hash-pinned manifest and a run-once marker; post hoc analyses of the same held-out data claim their own run-once marker and must first reproduce the locked per-character records.}\label{fig:pipeline}
+\end{figure*}
+
+\begin{table*}[t]
+\centering\small
+\caption{Evidence tiers. Each result in the paper belongs to exactly one tier.}\label{tab:evidence-tiers}
+\begin{tabular}{p{.20\textwidth}p{.30\textwidth}p{.40\textwidth}}
+\toprule
+Tier & Population & Permitted interpretation\\
+\midrule
+Development (nested OOF) & Clean Study D RC/Train pool; clean Study Q SE001/SE002 pool & Model, weight and policy selection only; not a test estimate\\
+Locked one-shot evaluation & Frozen Study D manifest (57 runs, 17 subjects); Study Q SE003 Test (180 runs, 36 subjects) & Single evaluation of a method locked beforehand; Study Q fusion is the confirmatory test\\
+Post hoc sensitivity & Same held-out populations, analysed after the one-shot results were known & Robustness checks of locked results; no tuning, no confirmatory claim\\
+Prespecified external replication & Study E Train (8 subjects); Study G Train (20 subjects); within-study leave-one-subject-out & Replication of fixed fusion under a protocol committed before evaluation; own multiplicity family\\
+Exploratory transfer & Study E Train (8 subjects); Study G Train (20 subjects) & Descriptive zero-shot transfer of a Study D classifier; not a fusion test\\
+Simulation and software & Leave-subject-out EEG simulator; public-domain retrieval benchmark; interface tests & Implementation evidence only\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Dataset}\label{sec:dataset}
+All recordings come from bigP3BCI, a public, de-identified P300 BCI archive assembled from earlier online studies and recorded with BCI2000 and g.tec amplifiers \citep{mainsah2025bigp3bci}. In every session, participants copy-spelled predefined words or number sequences, being cued with each new character; a calibration phase without classifier feedback was followed by a test phase in which the online classifier's selection was shown after each character. All four studies used here present a 72-key ($9\times8$) grid. Study D uses a row/column paradigm with fixed training runs (RC/Train) and two adaptive test conditions with dynamic stopping (Dyn and DynBigram); 17 subjects, one session. Study Q uses a checkerboard group-flash paradigm \citep{townsend2010checkerboard} under three stimulus conditions (ColorIntensification, Grey-to-Color and Grey-to-White); 36 subjects, three sessions. Studies E and G also use the checkerboard paradigm, with 8 and 20 subjects. In all 307 Study D and 1,080 Study Q files, EEG was recorded at 256\,Hz from 32 channels (FP1, FP2, F7, F3, Fz, F4, F8, FC5, FC1, FC2, FC6, T7, C3, Cz, C4, T8, CP3, CPz, CP4, P7, P5, P3, Pz, P4, PO7, PO3, POz, PO4, PO8, O1, Oz, O2), with stimulus onsets every 125\,ms. Filtering was applied at the amplifier stage in the original recordings; sampling rates are read from each file and never resampled. The descriptor does not identify Studies D, E, G and Q as including target end users with ALS, and participant demographics were not analysed. No new data were collected, and the analysis of these public, de-identified recordings required no additional ethical approval.
+
+\subsection{Event reconstruction}\label{sec:data}
+Each EDF file contains EEG channels, one channel per grid cell encoding the key label and its coordinates, and trigger channels (\texttt{StimulusBegin}, \texttt{StimulusType}, \texttt{StimulusCode}, \texttt{CurrentTarget}, and, in adaptive runs, \texttt{SelectedTarget}). The grid layout is read from the file rather than assumed. Stimulus onsets are the rising edges of \texttt{StimulusBegin}. Each event receives its target/non-target label from \texttt{StimulusType} and keeps its \texttt{StimulusCode}, which identifies the flashed row, column or group. Training labels come only from \texttt{StimulusType}; the target channels are used to recover the character boundaries and the scoring references.
+
+Boundaries differ by recording type. In fixed row/column runs, the target of each character is the majority vote over blocks of target-flash \texttt{CurrentTarget} codes, and agreement below 0.9 is flagged. In adaptive runs the number of flashes per character varies with stopping, so boundaries are taken from the nonzero rising pulses of \texttt{SelectedTarget}, each marking one completed selection; this also keeps repeated adjacent characters distinct. A recording is treated as group-flash when its largest stimulus code exceeds the number of rows plus columns. In that case the cells lit by each flash are reconstructed from the grid-cell channels as a membership mask, and the parser checks that the group size is constant and tiles the grid. A Study D row/column sequence comprises 17 flashes and a Study Q group sequence 12 flashes. All 307 Study D files passed a layout integrity check.
+
+\paragraph{Reference labels.} Two references exist for each character of an online feedback run: the \emph{cued target} (\texttt{CurrentTarget}), which the participant was instructed to attend and which the per-flash training labels follow, and the \emph{selection} (\texttt{SelectedTarget}), which is the online speller's decision. They differ whenever the online decoder erred. In the locked evaluators, the scoring reference for adaptive Study D runs and for Study Q runs was the joined selection string; for fixed RC/Train runs it was the cued target. This was identified only after the one-shot evaluations (Section~\ref{sec:posthoc}). The locked definition also mis-indexes characters that follow a multi-letter selection (e.g.\ \texttt{Bs}), because the joined string is indexed letter by letter. We therefore report the locked results as prespecified and add a cued-target re-scoring as a post hoc correction. In this correction, the cued target of a character is the unique cell lit by every one of its target-labelled flashes; on 167 non-manifest adaptive Study D runs this equalled \texttt{CurrentTarget} for all 1,000 characters on which it was defined (2 undefined).
+
+\subsection{Preprocessing and epoching}\label{sec:preprocessing}
+Preprocessing used MNE-Python \citep{gramfort2013mne}. For all locked classifiers, EEG was band-pass filtered at 1--12\,Hz without notch filtering, re-referencing, baseline correction or artifact rejection. Epochs spanned $-0.1$ to 0.8\,s around each flash; the classifier used the 0--0.8\,s window decimated by a factor of two. The same recipe was applied to Study Q, E and G data.
+
+The filter setting was compared with alternatives on the clean Study D pool (83 runs, 84,660 epochs, 498 characters) using one fixed classifier (SWLDA; Section~\ref{sec:classifier}), identical run-grouped three-fold cross-validation and a 3,000-sample fit cap. Three matched probes contrasted band-pass filtering versus none (P7), baseline correction versus none (P8), and 1--12\,Hz versus 0.1--30\,Hz without baseline correction (P9). Each contrast was summarized by a paired run-cluster percentile bootstrap (10,000 replicates). These probes are development evidence for the filter choice and not tests of the final classifier.
+
+\subsection{Partitioning, leakage audit and access control}\label{sec:splits}
+All partitions are made at the level of the run (Study D) or session (Study Q) and are listed in Table~\ref{tab:partitions}. The frozen Study D manifest contains 57 runs from the same 17 subjects as the training pool (19 RC/Train, 20 Dyn and 18 DynBigram), so it tests generalization to unseen runs and conditions of known subjects, not to unseen subjects. Study Q is split by session: SE001 and SE002 training runs form the development pool, and the SE003 Test runs form the held-out set. SE003 training runs are excluded from both, so that no SE003 data inform development.
+
+\begin{table*}[t]
+\centering\small
+\caption{Data partitions.}\label{tab:partitions}
+\begin{tabular}{p{.20\textwidth}p{.20\textwidth}rp{.22\textwidth}p{.19\textwidth}}
+\toprule
+Pool & Runs & Subjects & Epochs / characters & Role\\
+\midrule
+Study D clean training & 83 (RC/Train) & 17 & 84,660 epochs (9,960 target); 498 characters & Classifier fitting, calibration, weight and policy selection\\
+Study D frozen manifest & 57 (19 RC/Train, 20 Dyn, 18 DynBigram) & 17 & 338 (finalist evaluator) / 339 (ablation evaluator); 312 harmonized; 340 against cued targets & One-shot evaluation\\
+Study D historical pool & 102 (19 overlapping the manifest) & 17 & -- & Quarantined\\
+Study Q development & 360 (SE001/SE002) & 36 & 2,592 characters & Classifier fitting, calibration\\
+Study Q SE003 Test & 180 (55/60/65 by condition) & 36 & 1,296 characters & One-shot confirmatory test\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Audit.} The historical Study D classifier pool was compared run by run with the frozen manifest. Nineteen of its 102 runs appeared in both. All results that depended on the historical pool, including held-out estimates and a stopping-threshold sweep tuned on held-out sessions, were quarantined and are not reported as estimates. The 83 non-overlapping runs became the clean development pool.
+
+\paragraph{Access control.} The clean protocol is enforced in code. The SHA-256 hash of each manifest is stored in the method locks and evaluation outputs. Cache builders select only runs absent from the manifest, assert that the selected paths are disjoint from it, and record the manifest hash. Held-out labels are stored separately from the training-visible label registry. Each one-shot evaluator verifies the manifest and lock hashes and refuses to run without an explicit held-out access flag; the Study Q evaluator also writes an exclusive run-once marker before reading any label. Lock files are versioned in git, and each evaluation output records the SHA-256 of the lock it used; all recorded hashes match the committed locks. The Study Q classifier lock was committed with the frozen manifest at 03:23 UTC on 8 October 2026, the final pre-test protocol commit (tag \texttt{q-inner-final}) at 05:57:18 UTC, and the evaluator's run-once marker was written at 05:57:31 UTC, so every Study Q parameter was fixed in version control before any test label was read. The Study D ablation lock was committed before its replay. The first replay attempt stopped on a label-parsing error after reading six manifest files and before computing any metric; the parser was corrected, the event was recorded, and all 57 runs were replayed once. No metric from the interrupted attempt was used.
+
+\paragraph{Recorded exposure.} One deviation is recorded under the clean protocol. During a software check, the first 300 bytes of the processed label registry were displayed. They contained held-out Study D session identifiers and target strings. No held-out EEG was read, and no held-out information was used for tuning or model selection. We report this so that the Study D manifest is not described as having zero metadata exposure; it does not affect Study Q.
+
+\subsection{EEG classification and calibration}\label{sec:classifier}
+
+\paragraph{From flash scores to key posteriors.} A classifier assigns each epoch $f$ a decision score $d_f$, which a scalar temperature $T$ converts to a calibrated logit $\ell_f=d_f/T$ \citep{guo2017calibration}. For row/column flashes, let $\mathcal F_k$ be the flashes that illuminated line $k$. The evidence for line $k$ is $s_k=\sum_{f\in\mathcal F_k}\ell_f$; row and column evidence are normalized by separate softmax functions, and the key posterior is their product,
+\begin{equation}
+p_E(r,c)=\pi^{\mathrm{row}}_r\,\pi^{\mathrm{col}}_c .
+\label{eq:rowcol}
+\end{equation}
+For group flashes the evidence for a key is the sum of the logits of all flashes whose membership mask contains it, followed by a single softmax over keys.
+
+\paragraph{Classifier.} The paper-facing classifier, M0, is a streaming linear classifier with logistic loss trained by stochastic gradient descent \citep{pedregosa2011sklearn} ($L_2$ penalty $10^{-2}$, weight averaging, class weights 1:5 for non-target:target, a partial correction of the roughly 7.5:1 non-target:target ratio of row/column data, in which 2 of every 17 flashes contain the target; five passes; random seed 2000). Its input is the flattened, standardized 0--0.8\,s epoch across all 32 EEG channels. The Study Q classifier uses the same estimator on Study Q data.
+
+\paragraph{Candidates and nested screen.} M0 was compared with shrinkage LDA (M2) \citep{blankertz2011erp}; xDAWN spatial filtering (four filters) followed by shrinkage LDA (M3a) \citep{rivet2009xdawn}; xDAWN covariance features projected to the Riemannian tangent space with logistic regression (M3b) \citep{barachant2012riemann}; and a cross-fitted stack of M2 and M3a. SWLDA (entry $p=.05$, removal $p=.10$, at most 25 features) served as the fixed classifier for the preprocessing probes \citep{krusienski2006comparison}. The screen used three outer and three inner run-grouped folds on the clean pool, with calibration fitted only on inner out-of-fold (OOF) scores inside each outer training set and a 3,000-sample fit cap per fold. Candidates were compared on epoch AUC, row/column sequence negative log-likelihood (NLL) and fused character accuracy. Convolutional models such as EEGNet \citep{lawhern2018eegnet} were outside the scope of this CPU-only study.
+
+\paragraph{Calibration.} Temperatures were fitted by minimizing sequence NLL on OOF scores: within each outer training fold for the nested screen, and on run-grouped OOF scores of the full clean pool for the locked Study D model ($T=4.187$). The Study Q temperature ($T=1.692$) was fitted on SE001/SE002 OOF scores only.
+
+\paragraph{Finalist selection.} Before any held-out evaluation, a finalist lock fixed M0 as the baseline and M3a, the best candidate in development, as the single finalist, together with preprocessing, calibration, fusion weight and stopping policy. The two were then compared once on the frozen manifest. The primary endpoint was fused character accuracy compared per subject.
+
+\subsection{Language prior and fusion}\label{sec:fusion}
+
+\paragraph{Prior.} The language prior is DistilGPT-2 \citep{huggingface_distilgpt2} (revision \texttt{2290a62}), chosen as a small causal model that runs on a CPU at interactive speed. Given the typed context, the predictor separates the completed prefix from the current partial word, renders multi-character key labels (e.g.\ space or backspace) as text, and scores each key by the summed token log-probability of its full continuation given the prefix. Scores are normalized over the keys of the deployed grid, and an empty context gives a uniform prior. This version was used for the Study D ablation and the Study Q test. The Study D finalist comparison and the leakage analysis used an earlier version of the predictor, which scored each single-character key (and space) by the next-token probability mass of tokens consistent with the extended partial word, and gave zero probability to the remaining 25 multi-character keys. Keys with zero prior probability receive a log bias of $-10^{9}$ and are therefore excluded from the fused arm but not from the EEG-only arm; this applies only to that earlier version, since the later one maps every key label to text.
+
+\paragraph{Fusion and placement.} With EEG posterior $p_E$, language prior $p_L$ and weight $\alpha$, the language term enters the sequential decoder once, as an initial log-domain bias. After $n$ valid sequences the log posterior over keys is
+\begin{equation}
+\log\pi_n(c)\;\propto\;\alpha\log p_L(c)+\sum_{j=1}^{n}\log\max\{p^{(j)}_E(c),10^{-9}\},
+\label{eq:bias}
+\end{equation}
+where $p^{(j)}_E$ is the key posterior of sequence $j$ (Eq.~\ref{eq:rowcol}). $\alpha=0$ gives the EEG-only decoder.
+
+\paragraph{Weights.} The Study D finalist lock and the Study Q test use $\alpha=0.1$. This value was adopted as the default fixed weight during early development, before the clean protocol existed, and was carried unchanged into the classifier lock and the Study Q lock, both committed before any held-out evaluation. It was not re-selected under the clean protocol. The exploratory weight sweeps that preceded its adoption ran on the historical, later-quarantined pipeline and did not favour it (accuracy decreased monotonically from $\alpha=0.05$ to 0.5); because those sweeps used that pipeline, we cannot exclude that they influenced the choice of a small weight. The value is in any case conservative: the clean development fit for the ablation selected a much larger weight ($\alpha=0.85$, below). The Study D ablation (Section~\ref{sec:evaluation}) uses $\alpha=0.85$, selected by minimizing sequence NLL over a grid of 0--5 (step 0.05) on a deterministic 20\% split of clean OOF runs (14 runs, 84 characters). The ablation also contains rungs with a confidence-adaptive weight, $\alpha_{\mathrm{eff}}=1.5\,[1-H(p_L)/\log K]$, where $H$ is the entropy of the prior and $K$ the number of keys, so that a confident prior receives more weight.
+
+\paragraph{Context.} In all reported analyses the context is the sequence of preceding \emph{target} symbols (teacher forcing), not the decoder's own output. Study Q starts each run with an empty context and appends the target symbol after each selection. Because the locked references are selections (Section~\ref{sec:data}), the locked Study Q context contains the online speller's errors rather than the intended text. Section~\ref{sec:posthoc} adds analyses with cued-target context and with the decoder's own output as context.
+
+\subsection{Sequential decoding and stopping}\label{sec:decoding}
+The decoder accumulates Eq.~\ref{eq:bias} sequence by sequence and stops when at least $m$ sequences have been observed and the largest posterior probability reaches $\tau$, or when $M$ sequences have been used \citep{throckmorton2013bayesian,schreuder2013stopping}. The Study D policy ($\tau=0.80$, $m=2$, $M=10$) was selected by nested run-grouped OOF on the clean pool and locked before evaluation. It was selected at $\alpha=0.85$ and also applied in the finalist comparison at $\alpha=0.1$; a re-selection at $\alpha=0.1$ on the same OOF data chose $\tau=0.70$ with identical OOF accuracy, and it was not substituted, so that the lock was not altered after it was set. Character time is computed with a nominal 2.0\,s per 17-flash sequence. The recorded stimulus onset asynchrony of 125\,ms gives 2.125\,s, and pauses between sequences and characters are not counted, so the reported times and ITRs are approximate and somewhat optimistic; they are used only to compare arms under the same assumption. Study Q is evaluated at each character's recorded depth, as in the source recordings, so no stopping, flash-count or ITR estimate is made for it.
+
+\subsection{Evaluation designs}\label{sec:evaluation}
+
+\paragraph{Study D finalist comparison.} M3a versus M0 on the frozen manifest at the locked $\alpha$ and stopping policy (Section~\ref{sec:classifier}).
+
+\paragraph{Study D ablation.} A five-rung replay of the locked M0 pipeline on the frozen manifest, run once behind the held-out access flag. Rung 0 is EEG only; Rung 1 adds the fixed prior ($\alpha=0.85$); Rungs 2--4 use the confidence-adaptive weight with a global phrase bank, a subject-only bank and a gated blend (Appendix~\ref{app:extensions}). Only the Rung 1 versus Rung 0 contrast changes a single factor. Rungs 2--4 change the bank, the weighting form and the weight scale together, so they cannot isolate retrieval or personalization.
+
+\paragraph{Study Q confirmatory test.} Fixed fusion ($\alpha=0.1$) versus EEG only, using the M0-family classifier trained on the 360 development runs, scored once on all 1,296 SE003 Test characters at recorded depth. This is the study's confirmatory hypothesis test.
+
+\paragraph{Exploratory transfer audits.} A 16-channel version of M0 (F3, Fz, F4, T7, C3, Cz, C4, T8, CP3, CP4, P3, Pz, P4, PO7, PO8, Oz), trained on the clean Study D pool with the locked recipe and an uncalibrated temperature of 1.0, was applied without any tuning to the Train files of Studies E and G, with accuracy read at sequence depths up to 10. A separate three-seed leave-one-subject-ID-out analysis compared pooled D/E/G training with D-only training. Whether participants overlap across studies is not documented, so these analyses do not establish person-level separation and are reported only as exploratory transfer.
+
+\subsection{External replication on Studies E and G}\label{sec:replication}
+Fixed-weight fusion had a single confirmatory test (Study Q). Studies E and G were never used for any tuning or for fusion. Their Train EEG had been used only in the exploratory transfer audits above, which report uncalibrated EEG-only accuracy; we disclose this because the replication analyses the same recordings. Before any E/G label was read for this analysis, a replication protocol was committed alone (\texttt{splits/eg\_replication\_lock.json}, commit \texttt{305159a}, SHA-256 \texttt{764e2722\ldots}), and the evaluation then ran once behind its own run-once marker.
+
+The population is the Train (calibration) runs of all 8 Study E and 20 Study G participants: a 9$\times$8 checkerboard layout with 12 group flashes per sequence, ten sequences and six characters per run, and no online feedback. Test runs were excluded because the Study G Test runs used an online language-model-informed stopping rule, which would confound a fusion test, and the Study E Test runs were online-feedback runs. The classifier is the locked M0 recipe on all 16 recorded channels (random state 2000), trained within each study by leave-one-subject-out; the temperature is fitted on run-grouped three-fold OOF scores of the training subjects only. The reference is the cued target, the unique cell lit by every target flash, which was checked against \texttt{CurrentTarget} for every character; \texttt{SelectedTarget} is not used. The prior is DistilGPT-2 with the frozen key map and $\alpha=0.1$, unchanged and not tuned, with the context reset at the start of each run. The arms are EEG only; fusion with teacher-forced cued context (primary); fusion with the decoder's own decisions as context; and shrinkage LDA without and with fusion (secondary). All recorded sequences are used. The primary endpoint is the per-subject fused minus EEG-only accuracy, tested with a two-sided paired Wilcoxon test, with a subject bootstrap CI (10,000 replicates, seed 1907) and Holm correction over the two studies; secondary analyses are unadjusted. Before any fused number was computed, the EEG-only pipeline had to reproduce the existing own-study leave-one-subject-out accuracies and AUCs exactly with the same seeds.
+
+\subsection{Metrics and statistical analysis}\label{sec:stats}
+Character accuracy is the fraction of correctly decoded characters. Mean flashes and time per character are averaged over characters. Information transfer rate (ITR) follows \citet{wolpaw2002bci} with $N=72$ classes, accuracy $p$ and mean character time $T$ in seconds:
+\begin{equation}
+\mathrm{ITR}=\frac{60}{T}\left[\log_2N+p\log_2p+(1-p)\log_2\frac{1-p}{N-1}\right].
+\label{eq:itr}
+\end{equation}
+Epoch AUC and sequence NLL are used only in development.
+
+Locked comparisons are summarized per subject and tested with a two-sided paired Wilcoxon signed-rank test \citep{wilcoxon1945}, with a subject-level percentile bootstrap 95\% confidence interval for the mean difference \citep{efron1993bootstrap}. Differences are candidate minus reference. Multiplicity is controlled with the Holm procedure \citep{holm1979} within each declared family: the five planned ablation contrasts (1v0, 2v1, 3v1, 4v1, 4v2), the four Study Q comparisons (overall and each of the three stimulus conditions), and the two primary E/G replication tests. The finalist family admitted at most two comparisons but contained one, so its adjusted and unadjusted $p$-values coincide. In the exploratory pooled-training analysis, the family comprises the three pooled versus D-only comparisons (Studies D, E and G). No correction is applied across studies or to development analyses. Appendix Table~\ref{tab:statistics} lists the settings. A comparison that does not survive correction is reported as not rejecting the null hypothesis; no equivalence tests were performed.
+
+
+\subsection{Post hoc sensitivity analyses}\label{sec:posthoc}
+The following analyses were specified after the one-shot results were known. They reuse held-out data, so they are placed in the post hoc tier, change no locked method and carry no confirmatory weight. Each new evaluator wrote its own run-once marker before reading labels, and each first re-ran the original locked configuration and was accepted only if it reproduced every locked per-character record (Study D finalist 349/349, ablation rungs 0--1 678/678; Study Q 1,296/1,296). Later refactoring had changed the Study D evaluator and language-model predictor, so the Study D analyses ran from the commits that produced the locked results (finalist and leakage analyses at \texttt{e16ed22}, ablation at \texttt{e7b133c}); the Study Q code path was unchanged since its locked run. Statistics follow Section~\ref{sec:stats}.
+\begin{enumerate}
+\item \emph{Leakage magnitude (Study D).} M0 retrained with the identical recipe and seed on the 102-run historical pool, including the 19 overlapping runs (104,040 epochs), with its temperature refitted on run-grouped OOF scores of that pool ($T=3.578$), versus the clean 83-run model, both scored on the same manifest under the finalist settings. Results are reported for all runs, the 19 overlapping runs and the 38 non-overlapping runs. A first attempt with the current evaluator stopped on a zero-coverage character after five runs and before any accuracy was computed; it was recorded and repeated with the pinned code.
+\item \emph{Cued-target re-scoring (Studies D and Q).} The locked classifiers, temperatures, weights and stopping settings were re-scored against cued targets, which replace both the scoring reference and the teacher-forced context. The re-scoring covers the finalist comparison, all five ablation rungs, the leakage analysis and the Study Q test; the ablation's five-contrast Holm family is recomputed with the locked statistical settings.
+\item \emph{Decoded context (Study Q).} The locked Study Q fusion replayed with the decoder's own preceding fused decisions as context, under both reference definitions.
+\item \emph{Denominator harmonization (Study D).} The finalist and ablation evaluators tokenize multi-character key labels differently (e.g.\ \texttt{Pause}, \texttt{Del}, \texttt{Sp}, and a two-letter key that greedy matching confuses with adjacent letters), which explains the 338- versus 339-character denominators. Both artifacts were re-summarized on the 52 runs whose target strings both evaluators parse identically, from the existing per-character records, without new data access.
+\item \emph{Depth profile (Study Q).} Fused and EEG-only accuracy after each sequence, recorded in the one-shot artifact. Because the shortest recorded depth is four sequences, depths 1--4 include all 1,296 characters and are free of the selection bias that affects later depths.
+\item \emph{Classical baseline (Study Q).} Shrinkage LDA (Ledoit--Wolf shrinkage, equal class priors) trained on the same 360 development runs and features as M0, with its temperature fitted on subject-by-session grouped OOF scores of SE001/SE002 only ($T=1.046$), evaluated once on SE003 at recorded depth under both reference definitions.
+\end{enumerate}
+
+\subsection{Implemented, unvalidated modules}\label{sec:extensions}
+Two further modules are implemented end to end but not validated for outcome benefit; their specifications are given in Appendix~\ref{app:extensions}. A retrieval-interpolated prior mixes the language prior with next-key continuations retrieved from a local phrase bank, in the manner of cache language models \citep{kuhn1990cache}. Its intended evaluation on participant-authored text could not be run, because no such text was available. An adaptive flash scheduler selects flash groups from the current posterior. Its locked simulator failed a prespecified fidelity gate (G3), so the scheduler comparison was not run and uniform flashing is used throughout.
+
+% ===========================================================================
+\section{Results}\label{sec:results}
+
+\subsection{Preprocessing probes}\label{sec:results-prepro}
+With SWLDA on the 83 clean Study D runs, P7 (filtered minus unfiltered) gave $+0.24$ AUC points (95\% CI $-0.40$ to $+0.93$) and $-3.01$ accuracy points ($-7.23$ to $+1.20$), and P8 (baseline on minus off) gave $+0.30$ AUC points ($-0.35$ to $+0.98$) and $-2.01$ accuracy points ($-6.63$ to $+2.81$); both intervals include zero. In P9, 1--12\,Hz exceeded 0.1--30\,Hz by 2.49 AUC points (1.94 to 3.06) and 5.02 accuracy points (0.80 to 9.24), supporting the locked filter.
+
+\subsection{Leakage audit}\label{sec:results-audit}
+Nineteen of the 102 historical training runs were in the later 57-run manifest. Excluding them produced the 83-run clean pool, and all historical estimates were quarantined. Retraining M0 with the overlapping runs changed held-out fused accuracy from 78.40\% to 79.59\% (mean subject difference $+0.61$ points, 95\% CI $-1.66$ to $+2.94$, $p=.59$) and EEG-only accuracy from 72.49\% to 72.78\% ($+0.12$, $-1.89$ to $+2.12$). The largest difference was on the 19 overlapping runs themselves (fused 86.84\% to 88.60\%; $+1.79$, $-2.38$ to $+5.95$, $p=.45$), and there was none on the 38 non-overlapping runs ($-0.01$, $-2.62$ to $+2.59$). Against cued targets the fused difference was $+0.41$ points ($-1.48$ to $+2.34$). Every confidence interval for the main contrasts included zero. The single uncorrected exception was a decrease in EEG-only accuracy on the non-overlapping runs under cued targets ($-2.60$, $-5.38$ to $-0.29$, $p=.046$), in the opposite direction to leakage. Mean sequences per character were unchanged (3.82).
+
+\subsection{Classifier comparison}\label{sec:results-classifier}
+In nested development on the clean pool, M3a led M0 in epoch AUC (0.816 versus 0.803) and fused accuracy (+0.44 points, 95\% CI $-3.12$ to $+4.22$; Holm-adjusted $p=1.0$). On the frozen manifest the ranking reversed (Table~\ref{tab:studyd}): M0 reached 78.40\% fused accuracy and M3a 74.26\% (paired difference $-4.20$ points, 95\% CI $-10.25$ to $+1.08$; $p=.266$), and M0 was retained. M3a's fewer sequences per character gave it the higher ITR at lower accuracy. The ranking held on the 312 characters parsed identically by both evaluators (M0 79.17\%, M3a 74.36\%; $-4.22$ points, $p=.278$) and against cued targets.
+
+\input{tables/tab_studyd}
+
+\subsection{Language-prior fusion}\label{sec:results-fusion}
+\paragraph{Study Q confirmatory test.} Fusion raised SE003 Test accuracy from 55.86\% to 59.41\% (paired gain 3.55 points, 95\% CI 2.47 to 4.78; Holm-adjusted $p=3.95\times10^{-5}$; Table~\ref{tab:studyq}a). Of 36 subjects, 25 improved, 11 were unchanged and none declined, and the gain was significant within each stimulus condition after Holm correction. It also remained positive in each recorded-depth bucket (4--6, 7--8 and 9--10 sequences).
+
+\paragraph{Depth profile.} Over the first four sequences, where all 1,296 characters contribute, fusion raised accuracy from 13.12\% to 23.38\% after one sequence, 23.07\% to 35.26\% after two, 32.56\% to 41.98\% after three and 41.51\% to 49.23\% after four (Fig.~\ref{fig:depth}). Fused accuracy after three sequences thus matched EEG-only accuracy after four, a saving of about one 12-flash sequence at this accuracy level. This is a descriptive reading of the one-shot artifact, not a stopping-policy result. Test accuracy was 9.30 points below development OOF accuracy, inside the prespecified 10-point session-shift flag.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig2_depth_curve.pdf}
+\caption{Study Q accuracy versus the number of sequences observed, for the locked one-shot artifact (locked reference, teacher-forced context, $\alpha=0.1$). Solid lines: depths 1--4, which include all 1,296 characters. Dashed lines: depths 5--10, which include only characters whose recorded depth reaches that sequence (grey bars, right axis) and are therefore selection-biased.}\label{fig:depth}
+\end{figure}
+
+\paragraph{Study D ablation.} Fixed fusion raised accuracy from 70.80\% to 75.81\% and reduced mean sequences per character from 4.92 to 3.79 (Table~\ref{tab:ablation}). The paired accuracy difference was $+3.79$ points (95\% CI $-1.29$ to $+9.08$; Holm-adjusted $p=.861$) and did not reject the null hypothesis. On the 312 harmonized characters, the pattern was the same (73.40\% to 78.21\%; 4.94 to 3.79 mean sequences).
+
+\subsection{Post hoc sensitivity analyses}\label{sec:results-posthoc}
+\paragraph{Reference definition.} On SE003, the locked reference equalled the cued target for 73.7\% of the 1,296 characters. In the non-held-out SE001/SE002 feedback runs the agreement was 82.7\% (by subject 47.2--98.6\%), and in 167 non-manifest adaptive Study D runs it was 90.1\%; in Study Q training runs, which had no trained online classifier, it was 5.8\%. Tables~\ref{tab:studyd}--\ref{tab:studyq} report both definitions side by side, and Fig.~\ref{fig:gains} shows the per-subject gains. Against cued targets, the Study Q fusion gain was +7.72 points (95\% CI 6.02 to 9.49; Holm-adjusted $p=3.0\times10^{-6}$; 32 subjects improved, 4 unchanged, none worse) and was significant in every condition. In Study D, the ablation gain of rung 1 over rung 0 rose to +6.17 points (74.41\% to 81.76\%; 1.00 to 11.44; Holm-adjusted $p=.258$), which did not reject the null hypothesis after correction.
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig3_subject_gains.pdf}
+\caption{Per-subject Study Q fusion gains (fused minus EEG-only accuracy, percentage points; 36 subjects, marker by stimulus condition, lines join subjects). Left: locked reference with teacher-forced context (confirmatory). Middle: cued target with teacher-forced context. Right: cued target with the decoder's own decisions as context. Middle and right columns are post hoc. Diamonds: mean with subject-bootstrap 95\% CI.}\label{fig:gains}
+\end{figure}
+
+\paragraph{Decoded context.} With the decoder's own fused decisions as context, the Study Q fusion gain over EEG-only was +3.09 points under the locked reference (2.08 to 4.17; Holm-adjusted $p=5.0\times10^{-5}$; 24 improved, 12 unchanged, none worse) and +4.94 points against cued targets (3.55 to 6.40; Holm-adjusted $p=9.0\times10^{-6}$; 29, 7, 0), and it was significant in every condition under both definitions. Relative to cued-target teacher forcing, decoded context cost 2.78 points (1.85 to 3.86), so correct-context estimates are optimistic by about a third of the gain. Under the locked reference, decoded and teacher-forced context scored almost identically ($-0.46$ points), consistent with the locked context already containing the online speller's errors.
+
+\input{tables/tab_studyq}
+
+\paragraph{Classical baseline.} Shrinkage LDA had a higher development OOF epoch AUC than M0 (0.777 versus 0.746) and exceeded M0 on SE003 in EEG-only accuracy by 4.48 points under the locked reference (Holm-adjusted $p=.0024$) and by 5.32 points against cued targets ($p=.0071$; Table~\ref{tab:studyq}b). Its fused advantage was smaller, and language-model fusion improved LDA as well (+2.62 and +5.40 points; both Holm-adjusted $p<.001$). The Study Q classifier, which inherited the M0 recipe locked in Study D development, is therefore not the strongest available, but the fusion gain does not depend on it.
+
+\subsection{Retrieval rungs}\label{sec:results-rag}
+Rungs 2--4 differed from Rung 1 by at most 1.18 points under either reference, and all comparisons had Holm-adjusted $p=1.000$ (Table~\ref{tab:ablation}). Rungs 2 and 4 differed on only one of 339 characters under the locked reference (both decisions incorrect): the personalized blend expects at least 10 unique subject phrases, whereas every subject bank held 2--6 entries, so Rung 4 behaved almost exactly like the global-bank Rung 2 and the personalization was effectively not exercised. Because these rungs change several factors together, no difference is attributable to retrieval. A public-domain software benchmark is reported in Appendix~\ref{app:extensions}.
+
+\input{tables/tab_ablation}
+
+\subsection{Prespecified external replication (Studies E and G)}\label{sec:results-replication}
+Before any fused number was computed, the EEG-only pipeline reproduced the existing own-study leave-one-subject-out accuracies and AUCs exactly for all 28 subjects, and the cued target equalled \texttt{CurrentTarget} for all 1,008 characters. Fixed fusion improved accuracy in both studies (Table~\ref{tab:transfer}): in Study E from 32.67\% to 37.54\% (+4.87 points, 95\% CI 3.13 to 6.61; Holm-adjusted $p=.018$; 7 subjects improved, 1 unchanged, none declined) and in Study G from 68.67\% to 74.22\% (+5.54 points, 3.32 to 7.78; Holm-adjusted $p=.0024$; 14, 5 and 1). With the decoder's own decisions as context, the gain was smaller: +1.05 points in Study E (unadjusted $p=.078$) and +3.04 points in Study G ($p=.0024$). Shrinkage LDA again exceeded M0 in EEG-only accuracy, by 13.19 and 10.24 points, and fusion improved it as well (+4.21 and +2.50 points; unadjusted $p=.043$ and $p=.0072$). The run stopped once on a code error after the sanity gate and before any fused number was computed, and it resumed under the same marker and lock.
+
+\input{tables/tab_transfer}
+
+Fig.~\ref{fig:forest} brings together the fusion gains from all tests: the three prespecified tests, the post hoc sensitivity analyses and the Study D ablation.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_fusion_forest.pdf}
+\caption{Language-model fusion across all tests. (a) Fusion gain (fused minus EEG-only character accuracy, mean subject-level paired difference in percentage points); error bars are 95\% subject-bootstrap intervals. Left group: the three prespecified tests ($\alpha=0.1$; Study Q against the locked reference, Studies E and G against cued targets). Middle group: post hoc sensitivity analyses on Study Q, E and G (hatched blue: cued targets, teacher-forced context; orange: decoded context; ``LDA'': shrinkage-LDA classifier). Right group: Study D ablation, Rung 1 versus Rung 0 ($\alpha=0.85$), under the locked and cued-target references. (b) EEG-only and fused character accuracy for the prespecified tests, with Study Q also shown against cued targets. Values are read from the result files by \texttt{scripts/figures/fig4\_fusion\_forest.py}.}\label{fig:forest}
+\end{figure*}
+
+\subsection{Exploratory transfer}\label{sec:results-transfer}
+Table~\ref{tab:transfer} collects the EEG-only transfer results. Without tuning, the 16-channel Study D classifier reached 36.93\% accuracy on Study E and 66.30\% on Study G at ten sequences. In the three-seed leave-one-subject-ID-out analysis, pooled D/E/G training exceeded D-only training on E ($+10.67$ points, 95\% CI $+6.64$ to $+14.35$, Holm-adjusted $p=.036$) and on G ($+9.75$ points, $+6.88$ to $+12.69$, Holm-adjusted $p<.001$), but not on D ($+3.46$ points, $-0.49$ to $+7.51$, Holm-adjusted $p=.093$).
+
+\subsection{Scheduler simulator gate}\label{sec:results-sched}
+The simulator met its depth-curve tolerances for Studies D and Q and the known-result check for Q (error 0.029), but failed the known-result check for D (simulated 0.937 versus reference 0.758; error 0.179, tolerance 0.05). The prespecified gate required both checks, so the scheduler comparison was not run.
+
+% ===========================================================================
+\section{Discussion}\label{sec:discussion}
+The central positive result is that fixed DistilGPT-2 fusion improved character accuracy on a prespecified, session-held-out test, with no subject made worse. The effect was consistent across subjects, stimulus conditions and recorded depths, and it was obtained with a small model and a fusion weight fixed before testing. The post hoc analyses bound its size from both sides. The locked estimate (+3.55 points) understates the effect, because it was scored against online selections and its context contained the online speller's errors; against cued targets the gain was +7.72 points with correct context, and +4.94 points when the decoder's own output served as context. The decoded-context figure is the most realistic estimate for free spelling. The gain also held for a shrinkage-LDA classifier, and it shrank there, as expected when the EEG evidence is stronger. In Study D, the same mechanism reduced the number of sequences needed by about a quarter; its accuracy gain did not survive correction under either definition (Holm-adjusted $p=.861$ locked, $p=.258$ against cued targets), although the cued-target bootstrap interval excluded zero. The two studies differ in population, paradigm and evaluation tier and are not pooled. A replication locked before evaluation reproduced the gain in Studies E and G (+4.87 and +5.54 points against cued targets with teacher-forced context); with decoded context it was smaller, and in Study E it was not significant.
+
+The replications also bear on a recent disagreement in the literature. \citet{yang2026antisynergy} found that language priors harmed accuracy when EEG evidence was weak. In Study E, the weakest population here (33\% EEG-only accuracy), fixed fusion still improved accuracy in seven of eight subjects. Several differences could explain the contrast: our prior enters once with a small fixed weight, which bounds how far it can override the EEG evidence; our classifier outputs are temperature-calibrated, and \citet{yang2026antisynergy} found that a calibration step largely removed the harm; and our primary analyses use cued-target context, whereas with decoded context the Study E gain shrank to +1.05 points and was not significant. A small, fixed, calibrated prior therefore appears to be a safe default, but its benefit under weak evidence and decoded context is limited.
+
+The consequence of scoring against recorded selections extends beyond this pipeline. In archived online feedback sessions, the recorded selection is the output of the online decoder, as the dataset documentation states \citep{mainsah2025bigp3bci}, so an offline evaluation scored against it measures agreement with that decoder, not decoding accuracy. In our data the difference was large: 12.8 points of EEG-only accuracy in Study Q. Offline reanalyses of such archives should state which reference they score against.
+
+Table~\ref{tab:sota} places these results in context. The closest comparable quantity is the fixed-fusion gain on the same archive: \citet{gorenshtein2026limits} report +1.93 points of net correct selections for GPT-2 fixed fusion in 47 participants with ALS on a 6$\times$6 grid, whereas the fixed DistilGPT-2 gain here was +3.55 points under the locked reference and +4.94 points against cued targets with decoded context in Study Q, on 9$\times$8 grids and in participants whose clinical status these analyses do not specify, and +4.87 and +5.54 points in Studies E and G. The studies differ in participants, paradigm, decoder, prior and reference definition, and no shared benchmark split exists, so we make no state-of-the-art claim. What distinguishes the present work is the protocol: run- and session-held-out evaluation, methods locked before testing, an audited partition, a prespecified test and a replication on two further studies.
+
+\input{tables/tab_sota}
+
+The leakage audit matters less for the number of overlapping runs than for what it prevented: results tuned on data that later served as the test set would otherwise have entered the paper as held-out estimates. Measuring the overlap's effect afterwards showed that, for this regularized linear classifier, it inflated held-out accuracy by at most about 2 points, with every interval including zero, so the quarantined historical numbers were not grossly optimistic. A higher-capacity model, which can memorize individual epochs more readily, would be expected to show a larger effect; the audit is designed to rule this out rather than to estimate it after the fact. The finalist comparison illustrates the same point from a different angle. M3a led in development and trailed on held-out runs, a reversal compatible with the shift from fixed RC/Train runs to the manifest's dynamic conditions, which only a locked evaluator could reveal.
+
+Several limitations bound these conclusions. The confirmatory analysis used a reference definition that we later found inappropriate; the corrected analyses are post hoc, although they change only the scoring reference and no model, weight or threshold. The Study D evaluator at the current code revision no longer reproduces the locked results, which are reproducible from the pinned commits. The Study D manifest shares subjects with the training pool, and a small amount of held-out metadata was exposed during development, as documented. Study Q results are reported at recorded depth and make no claim about stopping, flash economy or ITR. Evaluation is offline, on archived recordings. Retrieval personalization requires participant-authored text, and the adaptive scheduler requires a simulator that passes its fidelity gate; neither benefit is claimed.
+
+\section{Conclusion}\label{sec:conclusion}
+Under a leakage-audited, tier-separated protocol, a fixed language-model prior improved P300 speller accuracy on a prespecified held-out test, and the gain persisted with decoded context, against cued targets and with a second classifier, and it replicated on two further studies under a protocol locked before evaluation. Separating development from evaluation, at the level of runs and sessions and enforced in code, changed which results could be reported and which classifier was retained, and keeping every locked artifact reproducible made it possible to find and correct a reference-label defect transparently. Future work will evaluate retrieval personalization on consented participant text, validate a corrected scheduler simulator, and test fusion online.
+
+\section*{Declarations}
+\textbf{Ethics:} this study analysed only a public, de-identified dataset \citep{mainsah2025bigp3bci}; no new data were collected. \textbf{Data and code availability:} bigP3BCI is available from PhysioNet \citep{mainsah2025bigp3bci}. Code, locks, manifests and per-character result records are available at \url{https://github.com/shivankbhatia/capstone_project}; the Study D results reproduce from tags \texttt{paper-studyD-finalist} and \texttt{paper-studyD-ablation}, and the Study Q results from tag \texttt{q-inner-final}. \todo{licence}. \textbf{Competing interests, funding, author contributions:} \todo{pending}.
+
+\appendix
+\section{Locked configurations and provenance}\label{app:audit}
+\begin{table*}[t]
+\centering\small
+\caption{Locked configurations.}\label{tab:locks}
+\begin{tabular}{p{.20\textwidth}p{.40\textwidth}p{.28\textwidth}}
+\toprule
+Scope & Configuration & Population\\
+\midrule
+Study D classifier (M0) & Streaming SGD logistic; 1--12\,Hz; no baseline; 0--0.8\,s; decimation 2; all common channels; $T=4.1869360663$ & Clean 83-run pool\\
+Study D finalist comparison & $\alpha=0.1$; $\tau=0.80$, $m=2$, $M=10$ & Frozen 57-run manifest\\
+Study D ablation & M0; Rung 1 $\alpha=0.85$; Rungs 2--4 adaptive scale 1.5, retrieval weights .7/1.0/.7; $\tau=0.80$, $m=2$, $M=10$ & Frozen 57-run manifest\\
+Study Q classifier & Group-flash scoring; $T=1.6921645662$; $\alpha=0.1$; recorded depth & SE003 Test, 1,296 characters\\
+Scheduler & Uniform flashing (alternative modes prototype only) & --\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\caption{Statistical settings for the main analyses. All intervals are percentile intervals for the mean paired difference.}\label{tab:statistics}
+\begin{tabular}{p{.24\textwidth}p{.14\textwidth}rrp{.30\textwidth}}
+\toprule
+Analysis & Resampling unit & Replicates & Seed & Test; multiplicity family\\
+\midrule
+Study D ablation & Subject & 10,000 & 0 & Paired Wilcoxon; Holm over five contrasts\\
+Study D finalist comparison & Subject & 20,000 & 42 & Paired Wilcoxon; single comparison\\
+Study Q SE003 Test & Subject & 10,000 & 1907 & Paired Wilcoxon; Holm over overall and three conditions\\
+Studies E/G replication & Subject & 10,000 & 1907 & Paired Wilcoxon; Holm over E and G\\
+Preprocessing probes P7--P9 & Run & 10,000 & 0 & Descriptive bootstrap only\\
+\bottomrule
+\end{tabular}
+\end{table*}
+An evaluator-parity audit found identical decisions and stopping depths for the manifest-style and inner-fold evaluators on the 498 clean OOF characters at $\alpha=0$, 0.1 and 0.85. The 338- and 339-character denominators arise from target tokenization in five runs (Section~\ref{sec:posthoc}); on the remaining 52 runs both evaluators score the same 312 characters. The finalist and ablation lock hashes recorded in the evaluation outputs (\texttt{46e7c200\ldots}, \texttt{840c12db\ldots}) and the Study Q lock hash (\texttt{f43483c3\ldots}) match the committed lock files. The Study D locked results reproduce exactly from commits \texttt{e16ed22} (finalist) and \texttt{e7b133c} (ablation); the evaluator at later revisions does not. These commits are tagged \texttt{paper-studyD-finalist} and \texttt{paper-studyD-ablation}. The finalist output records lock and manifest hashes but not the scorer hash; the training cache is pinned in the baseline lock (SHA-256 \texttt{8811ec22\ldots}), and a post hoc refit from that cache reproduced the exported M0 coefficients bit for bit and all 349 per-character records.
+
+\section{Retrieval interface and scheduler specifications}\label{app:extensions}
+\paragraph{Retrieval-interpolated prior.} The predictor matches context suffixes at word boundaries against a local phrase bank, aggregates the next-key continuations into $p_{\mathrm{ret}}$, and mixes them with the language prior,
+\begin{equation}
+p_{\mathrm{RAG}}=(1-w)\,p_L+w\,p_{\mathrm{ret}},\quad w\le0.9,
+\label{eq:rag-blend}
+\end{equation}
+subject to confidence and data-sufficiency gates, with subject-bank bigram backoff when no phrase matches. The data-sufficiency gate is a sigmoid of the number of bank tokens (midpoint 15, slope 0.2); backoff requires at least two observed successors and a normalized successor entropy of at most 0.65, with a subject-confidence threshold of 0.2, a personalization bonus of 1.5 and at least 10 unique subject phrases. Retrieval confidence thresholds were 0 (Rungs 2 and 4) and 0.6 (Rung 3). The Study D global bank holds 66 phrases; the 17 subject banks hold 2--6 task-vocabulary entries each, not participant-authored text. On a public-domain benchmark (four authors, chronological splits, 96 held-out character cases), gated retrieval reduced macro NLL from 4.463 to 3.763 nats per character, but the prespecified worst-case bound failed (NLL increase of 0.489 nats for one author; top-1 drop of 0.125). The locked participant protocol requires at least 700 consented participant-authored tokens, a chronological 60/20/20 split, local storage and participant-level paired evaluation.
+
+\paragraph{Scheduler.} The target-blind scheduler selects flash groups from the current posterior and optional priors. The simulator draws target and non-target logits from the pooled training distributions of all other subjects (20 repetitions per held-out subject). Gate G3 required depth-curve mean absolute error $\le0.10$, maximum pointwise error $\le0.15$ and known-result error $\le0.05$. An eight-check interface test passed; it establishes an interface property, not efficacy.
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{references_v2}
+\end{document}

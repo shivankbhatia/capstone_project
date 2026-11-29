@@ -1,0 +1,44 @@
+{
+ "available": [
+  "THANK YOU",
+  "WAIT",
+  "I AM COLD",
+  "TURN OFF THE LIGHT",
+  "I LOVE YOU",
+  "START AGAIN"
+ ],
+ "label": "Quick phrases \u2014 generic AAC set, not personalised; concept feature, not evaluated in the paper.",
+ "plan_rule": "spell the shortest intended prefix that matches only one shown phrase, then select it from the phrase row",
+ "shown": [
+  {
+   "icon": "\ud83d\udca7",
+   "id": "water",
+   "text": "I NEED WATER"
+  },
+  {
+   "icon": "\ud83d\udd14",
+   "id": "nurse",
+   "text": "CALL THE NURSE"
+  },
+  {
+   "icon": "\ud83d\ude23",
+   "id": "pain",
+   "text": "I AM IN PAIN"
+  },
+  {
+   "icon": "\ud83d\udecf",
+   "id": "move",
+   "text": "PLEASE MOVE ME"
+  },
+  {
+   "icon": "\u2714",
+   "id": "yes",
+   "text": "YES"
+  },
+  {
+   "icon": "\u2716",
+   "id": "no",
+   "text": "NO"
+  }
+ ]
+}

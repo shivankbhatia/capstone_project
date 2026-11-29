@@ -3,96 +3,111 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Neural Type P300 Speller Prototype</title>
+    <title>Neural Type — P300 speller demo</title>
     <link rel="stylesheet" href="styles.css" />
-    <style>
-      /* Keep the flash focus layer out of document flow even if an older
-         cached stylesheet is still present in the local prototype server. */
-      #flashFocusOverlay { position: fixed !important; inset: 8vh 0 auto !important; z-index: 9999 !important; width: min(88vw, 1050px); max-width: 88vw; margin: 0 auto; padding: 30px; border: 1px solid #3e6c4d; border-radius: 20px; background: #102017; box-shadow: 0 28px 90px rgba(0,0,0,.55); color: #fff; }
-      #flashFocusOverlay::backdrop { background: rgba(0,0,0,.7); backdrop-filter: blur(5px) brightness(.42); }
-      #flashFocusKeys { display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap: 13px; margin: 20px 0; }
-      #flashFocusKeys .flash-focus-key { min-height: 150px; border: 2px solid #54b56f; border-radius: 14px; background: #278359; color: #fff; display: grid; place-items: center; font: 600 clamp(24px,4vw,52px) var(--mono); }
-      .keyboard-card { position: relative; }.focus-toggle { position: absolute; right: 14px; top: 12px; z-index: 2; }
-      .speed-dial{border-top:1px solid #edf0ec;border-bottom:1px solid #edf0ec;padding:9px 2px;margin:0 0 11px}.speed-dial-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}.speed-dial-label span:last-child{font:9px var(--mono);color:#718078}.speed-dial-options{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.speed-option{border:1px solid #b9dfbf;background:#f3fff4;color:#236442;border-radius:6px;min-height:31px;font:600 10px var(--mono);transition:background .18s,color .18s,transform .18s,box-shadow .18s}.speed-option.flashing{color:#fff;background:var(--dark);border-color:var(--dark);transform:translateY(-1px);box-shadow:0 5px 12px rgba(21,39,30,.2)}.speed-option.detected{background:#fff4d6;border-color:#e5b84d;box-shadow:0 0 0 2px rgba(237,190,85,.2)}
-      .scenario-select select,.target-control select,.target-control input{border:0;background:transparent;color:var(--ink);font:600 12px var(--sans);padding:0;max-width:340px;outline:0}.target-control input{width:300px}.scenario-select select{max-width:175px}.start-button:disabled{cursor:wait;opacity:.65}.connection.offline{color:#9c4c4c}.connection.offline i{background:#d87070;box-shadow:none}.speed-dial-options .chip{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.key.target{outline:2px solid #2f8a57;outline-offset:1px}
-      button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid #1d6a47; outline-offset: 2px; }
-      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }
-    </style>
   </head>
   <body>
-    <main class="app-shell">
-      <header class="topbar">
-        <a class="brand" href="#" aria-label="Neural Type home"><span class="brand-mark">N</span><span>NEURAL TYPE</span></a>
-        <div class="study-title">Study D replay <span>/</span> research prototype</div>
-        <div class="top-actions">
-          <span class="connection" id="connectionState"><i></i> Connecting backend</span>
-          <button id="resetButton" class="icon-button" title="Reset session" aria-label="Reset session">↻</button>
+    <main class="shell" id="shell">
+      <header class="top">
+        <div class="brand"><span class="mark">N</span><span>Neural Type</span></div>
+        <div class="mode">
+          <strong id="modeTitle">Recorded EEG replay</strong>
+          <span id="modeLabel" class="mode-label">Loading…</span>
         </div>
+        <div class="badge" id="badge" data-state="ready"><i></i><span>Ready</span></div>
       </header>
 
-      <section class="command-bar" aria-label="Simulation controls">
-        <label class="scenario-select"><span class="eyebrow">EVIDENCE SOURCE</span><select id="sourceSelect"><option value="replay">Study D held-out replay</option><option value="custom">Custom-text simulation</option><option value="aac">AAC communication preset simulated</option></select></label>
-        <div class="control-divider"></div>
-        <label class="scenario-select"><span class="eyebrow">RESEARCH ARM</span><select id="armSelect"><option value="fixed_lm">Fixed LM fusion α=.85</option><option value="eeg_only">EEG only</option></select></label>
-        <div class="control-divider"></div>
-        <label class="target-control"><span class="eyebrow" id="targetLabel">STUDY D SAMPLE</span><select id="sampleSelect" aria-label="Study D sample"></select><input id="customMessage" maxlength="80" value="PLEASE HELP" aria-label="Custom sentence to simulate" /></label>
-        <div class="control-divider"></div>
-        <label class="speed-control"><span class="eyebrow">SIMULATION</span><select id="speedSelect"><option value="1">Normal</option><option value="1.75">Fast</option><option value="0.55">Slow</option></select></label>
-        <button id="startButton" class="start-button"><span class="play-icon">▶</span> Load backend run</button>
+      <section class="controls" id="controls" aria-label="Playback controls">
+        <label class="field session">
+          <span>Session</span>
+          <select id="sessionSelect" aria-label="Session"></select>
+        </label>
+        <label class="field custom" id="customField" hidden>
+          <span>Text to simulate</span>
+          <input id="customText" maxlength="40" value="HELLO" aria-label="Custom text to simulate" />
+        </label>
+        <div class="buttons">
+          <button id="playButton" class="primary" type="button">▶ Play</button>
+          <button id="restartButton" type="button">↺ Restart</button>
+        </div>
+        <div class="speed" role="group" aria-label="Speed">
+          <button type="button" data-speed="1" class="on">Real time (1×)</button>
+          <button type="button" data-speed="2">2×</button>
+          <button type="button" data-speed="4">4×</button>
+        </div>
       </section>
 
-      <section class="experience-grid">
-        <aside class="intent-panel side-panel">
-          <div class="panel-heading"><span class="section-number">01</span><div><span class="eyebrow">USER INTENT</span><h2>Message to communicate</h2></div></div>
-          <div class="intent-card">
-            <div class="intent-orb"><span></span></div>
-            <p id="targetText">I would like water, please.</p>
-            <div class="intent-meta"><span id="intentLength">—</span><span>•</span><span id="intentSource">Waiting for backend</span></div>
+      <section class="target" aria-label="Intended text">
+        <span class="target-title">Intended text</span>
+        <div id="targetChips" class="chips"></div>
+        <div class="status">
+          <span class="field-pill" id="statusChar">Without LM —</span>
+          <span class="field-pill lm" id="statusSeq">With LM —</span>
+        </div>
+      </section>
+
+      <section class="phrases" id="phrases" aria-label="Quick phrases">
+        <span class="phrase-label" id="phraseLabel">Quick phrases</span>
+        <div class="phrase-chips" id="phraseChips"></div>
+      </section>
+
+      <section class="columns">
+        <article class="col" id="colPlain" data-arm="plain">
+          <header class="col-head">
+            <h2>Without language model</h2>
+            <div class="counters">
+              <span><b data-k="correct">0</b>/<span data-k="total">0</span> correct</span>
+              <span><b data-k="sequences">0</b> sequences</span>
+            </div>
+          </header>
+          <div class="prior-row"><span class="prior-none">Every key starts equally likely.</span></div>
+          <div class="keyboard" data-k="keyboard"></div>
+          <div class="stopwatch"><span>Recording time</span> <b data-k="clock">0:00</b></div>
+          <div class="col-foot">
+            <div class="decoded" data-k="decoded" aria-live="polite"></div>
+            <div class="guess" data-k="guess">—</div>
           </div>
-          <div class="progress-wrap"><div class="progress-label"><span>Selection progress</span><span id="progressText">0 / 28</span></div><div class="progress-track"><span id="progressBar"></span></div></div>
-          <div class="baseline-card"><span class="eyebrow">REPLAY PROVENANCE</span><strong id="replayProvenance">—</strong><p id="scanModeDescription">Uniform full-grid row/column replay; τ=.80, min 2, max 10.</p></div>
-          <p class="quiet-note" id="evidenceNote">Loading evidence provenance from the backend.</p>
-        </aside>
-
-        <section class="center-stage">
-          <div class="stage-heading"><div><span class="eyebrow">02 / ACTIVE SELECTION</span><h1>P300 keyboard replay</h1></div><div class="phase-badge" id="phaseBadge"><span></span> Awaiting start</div></div>
-          <div class="keyboard-card">
-            <button id="focusToggle" class="focus-toggle" type="button" aria-pressed="false">Focus current flash</button>
-            <div class="keyboard-status"><div><span class="status-label">CURRENT DECISION</span><strong id="currentStimulus">—</strong></div><div><span class="status-label">TARGET EVIDENCE</span><strong id="evidenceScore">0.00</strong></div><div><span class="status-label">SEQUENCES</span><strong id="flashCount">0</strong></div></div>
-            <div class="speed-dial"><div class="speed-dial-label"><span class="eyebrow">FIXED LM PRIOR</span><span id="speedDialStatus">Shown only in the fixed-LM arm</span></div><div id="speedDialOptions" class="speed-dial-options"></div></div>
-            <div id="keyboard" class="keyboard" aria-label="P300 character keyboard" aria-live="off"></div>
-            <div class="keyboard-footer"><span><i class="legend-dot priority"></i> LM prior display</span><span><i class="legend-dot detected"></i> EEG evidence</span><span class="scan-copy" id="scanCopy">Ready to begin</span></div>
+        </article>
+        <article class="col lm" id="colLm" data-arm="lm">
+          <header class="col-head">
+            <h2>With language model <small id="alphaLabel"></small></h2>
+            <div class="counters">
+              <span><b data-k="correct">0</b>/<span data-k="total">0</span> correct</span>
+              <span><b data-k="sequences">0</b> sequences</span>
+            </div>
+          </header>
+          <div class="wc-bar" id="wcBar" hidden>
+            <div class="wc-toggle" id="wcToggle" role="group" aria-label="Right keyboard mode">
+              <button type="button" data-wc="lm">Letters only</button>
+              <button type="button" data-wc="lm_wc" class="on">Letters + word suggestions</button>
+            </div>
+            <div class="wc-label" id="wcLabel"></div>
           </div>
-          <div class="signal-card">
-            <div class="signal-header"><div><span class="eyebrow" id="signalLabel">EEG / P300 RESPONSE</span><h2>Classifier evidence</h2></div><div class="signal-stat"><span>posterior</span><strong id="signalValue">0.0</strong></div></div>
-            <div class="wave-wrap"><canvas id="waveCanvas" aria-label="Decoder evidence visualisation"></canvas><div class="wave-marker" id="p300Marker"><span>evidence peak</span></div></div>
-            <div class="signal-axis"><span>0 ms</span><span>300 ms</span><span>600 ms</span><span>900 ms</span></div>
+          <div class="prior-row" data-k="prior" aria-label="Language model's guess for the next key"></div>
+          <div class="keyboard" data-k="keyboard"></div>
+          <div class="stopwatch"><span>Recording time</span> <b data-k="clock">0:00</b></div>
+          <div class="col-foot">
+            <div class="decoded" data-k="decoded" aria-live="polite"></div>
+            <div class="guess" data-k="guess">—</div>
           </div>
-        </section>
-
-        <aside class="output-panel side-panel">
-          <div class="panel-heading"><span class="section-number">03</span><div><span class="eyebrow">DECODER OUTPUT</span><h2>Communicated message</h2></div></div>
-          <div class="output-card"><p id="decodedText" class="decoded-text" aria-live="polite"><span class="cursor"></span></p><div class="output-footer"><span id="decodeState" aria-live="polite">Waiting for EEG evidence</span><span id="confidenceBadge" class="confidence-badge">—</span></div></div>
-          <div class="last-selection"><span class="eyebrow">LAST CONFIRMED</span><div><span id="lastChar" class="last-char">—</span><div><strong id="lastLabel">No selection yet</strong><small id="lastDetail">Confidence will appear here.</small></div></div></div>
-          <div class="event-feed"><div class="feed-title"><span class="eyebrow">ACTIVITY</span><span id="eventCount">LIVE</span></div><div id="eventList" class="event-list" aria-live="polite"></div></div>
-        </aside>
+        </article>
+        <div class="endcard" id="endcard" hidden></div>
+        <div class="titlecard" id="titlecard" hidden></div>
       </section>
 
-      <section class="influence-panel">
-        <div class="influence-intro"><span class="section-number">04</span><div><span class="eyebrow">LANGUAGE MODEL FUSION</span><h2>Fixed LM prior</h2><p>RAG is disabled. The fixed-LM arm uses alpha .85 from the clean-M0 ablation ladder lock.</p></div></div>
-        <div class="context-block"><span class="eyebrow">DECODED CONTEXT</span><p id="contextText">No decoded context yet</p><small id="contextExplanation">A uniform prior will be used until text is selected.</small></div>
-        <div class="prediction-block"><div class="prediction-header"><span class="eyebrow">NEXT-CHARACTER PRIOR</span><span id="priorConfidence">—</span></div><div id="predictionChips" class="prediction-chips"></div></div>
-        <div class="adaptation-block"><span class="eyebrow">FLASHING POLICY</span><div class="adaptation-value"><strong id="priorityTarget">Uniform replay</strong><span id="priorityDescription">Recorded order when available; otherwise fixed row then column.</span></div><div class="adaptation-bars"><span id="barOne"></span><span id="barTwo"></span><span id="barThree"></span><span id="barFour"></span></div></div>
+      <section class="evidence" aria-label="Classifier score per flash">
+        <div class="evidence-text">
+          <strong>Brain-signal score for each flash</strong>
+          <span>Top row: without LM · bottom row: with LM. Taller bar = stronger P300-like response; green = the flash included the intended key.</span>
+        </div>
+        <canvas id="spark" height="56"></canvas>
       </section>
 
-      <section class="influence-panel" aria-labelledby="evidenceTitle">
-        <div class="influence-intro"><span class="section-number">05</span><div><span class="eyebrow">COMMITTED EVIDENCE</span><h2 id="evidenceTitle">Evidence boundary</h2><p>These are committed study records, not live-prototype outcomes.</p></div></div>
-        <div class="context-block"><span class="eyebrow">STUDY D LADDER</span><p>70.80% → 75.81%</p><small>One-shot manifest, 339 covered characters. EEG-only versus fixed LM; not significant after Holm correction (p=.861).</small></div>
-        <div class="prediction-block"><span class="eyebrow">STUDY Q FUSION</span><p>55.86% → 59.41%</p><small>One-shot SE003 Test, 1,296 as-recorded characters. No stopping, flashes, or ITR claim.</small></div>
-        <div class="adaptation-block"><span class="eyebrow">SCHEDULER STATUS</span><div class="adaptation-value"><strong>G3 no-go</strong><span>D LOSO known-result error .179 exceeded the .05 limit. Uniform flashing retained.</span></div></div>
-      </section>
+      <footer class="foot">
+        <span id="footNote">Classifier: M0 (logistic, calibrated) · stops when 80% sure (2–10 sequences) · language model: DistilGPT-2 · timing = recorded flash timing (125 ms per flash); pauses between characters not part of the recording</span>
+      </footer>
     </main>
-    <dialog id="flashFocusOverlay" aria-live="polite"><span class="eyebrow" id="flashFocusLabel">CURRENT FLASH</span><div id="flashFocusKeys" class="flash-focus-keys"></div><span class="flash-focus-hint">Focus mode · press Escape to return to the full keyboard</span></dialog>
-    <script src="app.js?v=ablation-final-1"></script>
+    <script src="logic.js"></script>
+    <script src="app.js"></script>
   </body>
 </html>

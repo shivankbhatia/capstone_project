@@ -1,0 +1,290 @@
+{
+ "caveat": "Offline replay of recorded EEG; not a live user.",
+ "items": {
+  "study_d_m0": {
+   "label": "Study D (17 people, locked held-out runs)",
+   "note": "M0 classifier, alpha = 0.1, dynamic stopping; locked reference.",
+   "paths": {
+    "characters": {
+     "file": "results/tables/classifier_manifest_eval.json",
+     "keys": [
+      "summaries",
+      "M0",
+      "overall",
+      "characters"
+     ],
+     "scale": 1
+    },
+    "eeg_only": {
+     "file": "results/tables/classifier_manifest_eval.json",
+     "keys": [
+      "summaries",
+      "M0",
+      "overall",
+      "eeg_accuracy"
+     ],
+     "scale": 100
+    },
+    "with_lm": {
+     "file": "results/tables/classifier_manifest_eval.json",
+     "keys": [
+      "summaries",
+      "M0",
+      "overall",
+      "fused_accuracy"
+     ],
+     "scale": 100
+    }
+   },
+   "values": {
+    "characters": 338,
+    "eeg_only": 72.49,
+    "with_lm": 78.4
+   }
+  },
+  "study_e": {
+   "label": "Study E (8 people, prespecified replication)",
+   "note": "Fusion gain against cued targets, alpha = 0.1; locked before evaluation.",
+   "paths": {
+    "ci_high": {
+     "file": "results/tables/eg_fusion_replication.json",
+     "keys": [
+      "studies",
+      "E",
+      "primary",
+      "ci95",
+      1
+     ],
+     "scale": 100
+    },
+    "ci_low": {
+     "file": "results/tables/eg_fusion_replication.json",
+     "keys": [
+      "studies",
+      "E",
+      "primary",
+      "ci95",
+      0
+     ],
+     "scale": 100
+    },
+    "eeg_only": {
+     "file": "results/tables/eg_fusion_replication.json",
+     "keys": [
+      "studies",
+      "E",
+      "summary",
+      "arms",
+      "eeg_only",
+      "accuracy_mean_of_subjects"
+     ],
+     "scale": 100
+    },
+    "gain": {
+     "file": "results/tables/eg_fusion_replication.json",
+     "keys": [
+      "studies",
+      "E",
+      "primary",
+      "mean_difference"
+     ],
+     "scale": 100
+    },
+    "subjects": {
+     "file": "results/tables/eg_fusion_replication.json",
+     "keys": [
+      "studies",
+      "E",
+      "summary",
+      "subjects"
+     ],
+     "scale": 1
+    },
+    "with_lm": {
+     "file": "results/tables/eg_fusion_replication.json",
+     "keys": [
+      "studies",
+      "E",
+      "summary",
+      "arms",
+      "fused_tf_cue",
+      "accuracy_mean_of_subjects"
+     ],
+     "scale": 100
+    }
+   },
+   "values": {
+    "ci_high": 6.61,
+    "ci_low": 3.13,
+    "eeg_only": 32.67,
+    "gain": 4.87,
+    "subjects": 8,
+    "with_lm": 37.54
+   }
+  },
+  "study_g": {
+   "label": "Study G (20 people, prespecified replication)",
+   "note": "Fusion gain against cued targets, alpha = 0.1; locked before evaluation.",
+   "paths": {
+    "ci_high": {
+     "file": "results/tables/eg_fusion_replication.json",
+     "keys": [
+      "studies",
+      "G",
+      "primary",
+      "ci95",
+      1
+     ],
+     "scale": 100
+    },
+    "ci_low": {
+     "file": "results/tables/eg_fusion_replication.json",
+     "keys": [
+      "studies",
+      "G",
+      "primary",
+      "ci95",
+      0
+     ],
+     "scale": 100
+    },
+    "eeg_only": {
+     "file": "results/tables/eg_fusion_replication.json",
+     "keys": [
+      "studies",
+      "G",
+      "summary",
+      "arms",
+      "eeg_only",
+      "accuracy_mean_of_subjects"
+     ],
+     "scale": 100
+    },
+    "gain": {
+     "file": "results/tables/eg_fusion_replication.json",
+     "keys": [
+      "studies",
+      "G",
+      "primary",
+      "mean_difference"
+     ],
+     "scale": 100
+    },
+    "subjects": {
+     "file": "results/tables/eg_fusion_replication.json",
+     "keys": [
+      "studies",
+      "G",
+      "summary",
+      "subjects"
+     ],
+     "scale": 1
+    },
+    "with_lm": {
+     "file": "results/tables/eg_fusion_replication.json",
+     "keys": [
+      "studies",
+      "G",
+      "summary",
+      "arms",
+      "fused_tf_cue",
+      "accuracy_mean_of_subjects"
+     ],
+     "scale": 100
+    }
+   },
+   "values": {
+    "ci_high": 7.78,
+    "ci_low": 3.32,
+    "eeg_only": 68.67,
+    "gain": 5.54,
+    "subjects": 20,
+    "with_lm": 74.22
+   }
+  },
+  "study_q": {
+   "label": "Study Q (36 people, prespecified test)",
+   "note": "Fusion gain, locked reference, alpha = 0.1; mean per-person difference with 95% CI.",
+   "paths": {
+    "ci_high": {
+     "file": "results/tables/study_q_test_once.json",
+     "keys": [
+      "metrics",
+      "by_condition_and_overall",
+      "overall",
+      "paired_fused_minus_eeg_subject_bootstrap",
+      "ci95",
+      1
+     ],
+     "scale": 100
+    },
+    "ci_low": {
+     "file": "results/tables/study_q_test_once.json",
+     "keys": [
+      "metrics",
+      "by_condition_and_overall",
+      "overall",
+      "paired_fused_minus_eeg_subject_bootstrap",
+      "ci95",
+      0
+     ],
+     "scale": 100
+    },
+    "eeg_only": {
+     "file": "results/tables/study_q_test_once.json",
+     "keys": [
+      "metrics",
+      "by_condition_and_overall",
+      "overall",
+      "eeg_accuracy"
+     ],
+     "scale": 100
+    },
+    "gain": {
+     "file": "results/tables/study_q_test_once.json",
+     "keys": [
+      "metrics",
+      "by_condition_and_overall",
+      "overall",
+      "paired_fused_minus_eeg_subject_bootstrap",
+      "mean"
+     ],
+     "scale": 100
+    },
+    "subjects": {
+     "file": "results/tables/study_q_test_once.json",
+     "keys": [
+      "metrics",
+      "by_condition_and_overall",
+      "overall",
+      "subjects"
+     ],
+     "scale": 1
+    },
+    "with_lm": {
+     "file": "results/tables/study_q_test_once.json",
+     "keys": [
+      "metrics",
+      "by_condition_and_overall",
+      "overall",
+      "fused_accuracy"
+     ],
+     "scale": 100
+    }
+   },
+   "values": {
+    "ci_high": 4.78,
+    "ci_low": 2.47,
+    "eeg_only": 55.86,
+    "gain": 3.55,
+    "subjects": 36,
+    "with_lm": 59.41
+   }
+  }
+ },
+ "sources": {
+  "results/tables/classifier_manifest_eval.json": "c65eb25143b6e8a9b98f381d2fb0bb993ef9c69879f284fdc39ba00e5818f460",
+  "results/tables/eg_fusion_replication.json": "67f4b42c3a3018bce38cb7989663059d1ca30c523638015b5cc91ede87a69942",
+  "results/tables/study_q_test_once.json": "6bc0787371fff057b724271da8c9e668c5714238d22e0763da9a10736820cc86"
+ }
+}

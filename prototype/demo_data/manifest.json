@@ -1,0 +1,3002 @@
+{
+ "all_session_summaries": {
+  "D_01_SE001_DynBigram_Test03": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 5,
+    "sequences": 14
+   },
+   "lm": {
+    "correct": 6,
+    "sequences": 13
+   },
+   "lm_085": {
+    "correct": 6,
+    "sequences": 13
+   },
+   "zero_coverage": 0
+  },
+  "D_01_SE001_DynBigram_Test04": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 6,
+    "sequences": 13
+   },
+   "lm": {
+    "correct": 6,
+    "sequences": 13
+   },
+   "lm_085": {
+    "correct": 6,
+    "sequences": 13
+   },
+   "zero_coverage": 0
+  },
+  "D_01_SE001_Dyn_Test02": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 5,
+    "sequences": 19
+   },
+   "lm": {
+    "correct": 6,
+    "sequences": 16
+   },
+   "lm_085": {
+    "correct": 6,
+    "sequences": 14
+   },
+   "zero_coverage": 0
+  },
+  "D_01_SE001_RC_Train06": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 6,
+    "sequences": 36
+   },
+   "lm": {
+    "correct": 5,
+    "sequences": 31
+   },
+   "lm_085": {
+    "correct": 5,
+    "sequences": 31
+   },
+   "zero_coverage": 0
+  },
+  "D_02_SE001_DynBigram_Test05": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 4,
+    "sequences": 15
+   },
+   "lm": {
+    "correct": 5,
+    "sequences": 13
+   },
+   "lm_085": {
+    "correct": 5,
+    "sequences": 13
+   },
+   "zero_coverage": 0
+  },
+  "D_02_SE001_Dyn_Test01": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 5,
+    "sequences": 28
+   },
+   "lm": {
+    "correct": 5,
+    "sequences": 22
+   },
+   "lm_085": {
+    "correct": 5,
+    "sequences": 21
+   },
+   "zero_coverage": 0
+  },
+  "D_02_SE001_Dyn_Test06": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 5,
+    "sequences": 15
+   },
+   "lm": {
+    "correct": 5,
+    "sequences": 14
+   },
+   "lm_085": {
+    "correct": 5,
+    "sequences": 15
+   },
+   "zero_coverage": 0
+  },
+  "D_03_SE001_DynBigram_Test03": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 4,
+    "sequences": 24
+   },
+   "lm": {
+    "correct": 5,
+    "sequences": 20
+   },
+   "lm_085": {
+    "correct": 6,
+    "sequences": 21
+   },
+   "zero_coverage": 0
+  },
+  "D_03_SE001_DynBigram_Test08": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 5,
+    "sequences": 21
+   },
+   "lm": {
+    "correct": 4,
+    "sequences": 21
+   },
+   "lm_085": {
+    "correct": 4,
+    "sequences": 21
+   },
+   "zero_coverage": 0
+  },
+  "D_03_SE001_Dyn_Test01": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 5,
+    "sequences": 26
+   },
+   "lm": {
+    "correct": 6,
+    "sequences": 19
+   },
+   "lm_085": {
+    "correct": 5,
+    "sequences": 14
+   },
+   "zero_coverage": 0
+  },
+  "D_03_SE001_Dyn_Test04": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 3,
+    "sequences": 34
+   },
+   "lm": {
+    "correct": 4,
+    "sequences": 27
+   },
+   "lm_085": {
+    "correct": 5,
+    "sequences": 16
+   },
+   "zero_coverage": 0
+  },
+  "D_03_SE001_RC_Train06": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 6,
+    "sequences": 49
+   },
+   "lm": {
+    "correct": 6,
+    "sequences": 46
+   },
+   "lm_085": {
+    "correct": 6,
+    "sequences": 46
+   },
+   "zero_coverage": 0
+  },
+  "D_04_SE001_DynBigram_Test03": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 6,
+    "sequences": 16
+   },
+   "lm": {
+    "correct": 6,
+    "sequences": 15
+   },
+   "lm_085": {
+    "correct": 6,
+    "sequences": 13
+   },
+   "zero_coverage": 0
+  },
+  "D_04_SE001_DynBigram_Test05": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 3,
+    "sequences": 19
+   },
+   "lm": {
+    "correct": 6,
+    "sequences": 19
+   },
+   "lm_085": {
+    "correct": 5,
+    "sequences": 18
+   },
+   "zero_coverage": 0
+  },
+  "D_04_SE001_Dyn_Test07": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 4,
+    "sequences": 24
+   },
+   "lm": {
+    "correct": 5,
+    "sequences": 22
+   },
+   "lm_085": {
+    "correct": 5,
+    "sequences": 22
+   },
+   "zero_coverage": 0
+  },
+  "D_04_SE001_RC_Train04": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 5,
+    "sequences": 43
+   },
+   "lm": {
+    "correct": 6,
+    "sequences": 23
+   },
+   "lm_085": {
+    "correct": 5,
+    "sequences": 17
+   },
+   "zero_coverage": 0
+  },
+  "D_04_SE001_RC_Train06": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 4,
+    "sequences": 46
+   },
+   "lm": {
+    "correct": 3,
+    "sequences": 38
+   },
+   "lm_085": {
+    "correct": 3,
+    "sequences": 41
+   },
+   "zero_coverage": 0
+  },
+  "D_05_SE001_Dyn_Test04": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 5,
+    "sequences": 26
+   },
+   "lm": {
+    "correct": 6,
+    "sequences": 17
+   },
+   "lm_085": {
+    "correct": 6,
+    "sequences": 16
+   },
+   "zero_coverage": 0
+  },
+  "D_05_SE001_Dyn_Test05": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 4,
+    "sequences": 23
+   },
+   "lm": {
+    "correct": 6,
+    "sequences": 20
+   },
+   "lm_085": {
+    "correct": 6,
+    "sequences": 16
+   },
+   "zero_coverage": 0
+  },
+  "D_05_SE001_RC_Train03": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 5,
+    "sequences": 38
+   },
+   "lm": {
+    "correct": 5,
+    "sequences": 23
+   },
+   "lm_085": {
+    "correct": 5,
+    "sequences": 21
+   },
+   "zero_coverage": 0
+  },
+  "D_05_SE001_RC_Train04": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 6,
+    "sequences": 35
+   },
+   "lm": {
+    "correct": 6,
+    "sequences": 19
+   },
+   "lm_085": {
+    "correct": 6,
+    "sequences": 18
+   },
+   "zero_coverage": 0
+  },
+  "D_06_SE001_DynBigram_Test04": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 3,
+    "sequences": 22
+   },
+   "lm": {
+    "correct": 4,
+    "sequences": 15
+   },
+   "lm_085": {
+    "correct": 4,
+    "sequences": 13
+   },
+   "zero_coverage": 0
+  },
+  "D_06_SE001_Dyn_Test02": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 3,
+    "sequences": 24
+   },
+   "lm": {
+    "correct": 3,
+    "sequences": 17
+   },
+   "lm_085": {
+    "correct": 4,
+    "sequences": 15
+   },
+   "zero_coverage": 0
+  },
+  "D_06_SE001_RC_Train03": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 5,
+    "sequences": 35
+   },
+   "lm": {
+    "correct": 6,
+    "sequences": 24
+   },
+   "lm_085": {
+    "correct": 6,
+    "sequences": 20
+   },
+   "zero_coverage": 0
+  },
+  "D_07_SE001_Dyn_Test02": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 4,
+    "sequences": 37
+   },
+   "lm": {
+    "correct": 5,
+    "sequences": 27
+   },
+   "lm_085": {
+    "correct": 5,
+    "sequences": 21
+   },
+   "zero_coverage": 0
+  },
+  "D_07_SE001_RC_Train05": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 4,
+    "sequences": 49
+   },
+   "lm": {
+    "correct": 5,
+    "sequences": 26
+   },
+   "lm_085": {
+    "correct": 6,
+    "sequences": 21
+   },
+   "zero_coverage": 0
+  },
+  "D_08_SE001_DynBigram_Test02": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 5,
+    "sequences": 17
+   },
+   "lm": {
+    "correct": 6,
+    "sequences": 12
+   },
+   "lm_085": {
+    "correct": 6,
+    "sequences": 12
+   },
+   "zero_coverage": 0
+  },
+  "D_08_SE001_DynBigram_Test06": {
+   "characters": 5,
+   "eeg_only": {
+    "correct": 5,
+    "sequences": 12
+   },
+   "lm": {
+    "correct": 4,
+    "sequences": 12
+   },
+   "lm_085": {
+    "correct": 4,
+    "sequences": 12
+   },
+   "zero_coverage": 1
+  },
+  "D_08_SE001_Dyn_Test07": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 5,
+    "sequences": 28
+   },
+   "lm": {
+    "correct": 5,
+    "sequences": 26
+   },
+   "lm_085": {
+    "correct": 4,
+    "sequences": 26
+   },
+   "zero_coverage": 0
+  },
+  "D_08_SE001_RC_Train02": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 4,
+    "sequences": 34
+   },
+   "lm": {
+    "correct": 5,
+    "sequences": 22
+   },
+   "lm_085": {
+    "correct": 6,
+    "sequences": 19
+   },
+   "zero_coverage": 0
+  },
+  "D_08_SE001_RC_Train03": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 6,
+    "sequences": 31
+   },
+   "lm": {
+    "correct": 6,
+    "sequences": 16
+   },
+   "lm_085": {
+    "correct": 6,
+    "sequences": 14
+   },
+   "zero_coverage": 0
+  },
+  "D_09_SE001_DynBigram_Test05": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 2,
+    "sequences": 16
+   },
+   "lm": {
+    "correct": 3,
+    "sequences": 16
+   },
+   "lm_085": {
+    "correct": 4,
+    "sequences": 16
+   },
+   "zero_coverage": 0
+  },
+  "D_09_SE001_RC_Train04": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 5,
+    "sequences": 44
+   },
+   "lm": {
+    "correct": 6,
+    "sequences": 20
+   },
+   "lm_085": {
+    "correct": 6,
+    "sequences": 15
+   },
+   "zero_coverage": 0
+  },
+  "D_10_SE001_Dyn_Test01": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 6,
+    "sequences": 17
+   },
+   "lm": {
+    "correct": 6,
+    "sequences": 12
+   },
+   "lm_085": {
+    "correct": 6,
+    "sequences": 12
+   },
+   "zero_coverage": 0
+  },
+  "D_10_SE001_Dyn_Test03": {
+   "characters": 5,
+   "eeg_only": {
+    "correct": 4,
+    "sequences": 13
+   },
+   "lm": {
+    "correct": 3,
+    "sequences": 11
+   },
+   "lm_085": {
+    "correct": 3,
+    "sequences": 13
+   },
+   "zero_coverage": 1
+  },
+  "D_10_SE001_Dyn_Test04": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 5,
+    "sequences": 17
+   },
+   "lm": {
+    "correct": 5,
+    "sequences": 13
+   },
+   "lm_085": {
+    "correct": 6,
+    "sequences": 13
+   },
+   "zero_coverage": 0
+  },
+  "D_10_SE001_Dyn_Test05": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 5,
+    "sequences": 14
+   },
+   "lm": {
+    "correct": 5,
+    "sequences": 12
+   },
+   "lm_085": {
+    "correct": 6,
+    "sequences": 12
+   },
+   "zero_coverage": 0
+  },
+  "D_10_SE001_RC_Train01": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 6,
+    "sequences": 24
+   },
+   "lm": {
+    "correct": 5,
+    "sequences": 16
+   },
+   "lm_085": {
+    "correct": 6,
+    "sequences": 14
+   },
+   "zero_coverage": 0
+  },
+  "D_10_SE001_RC_Train05": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 4,
+    "sequences": 24
+   },
+   "lm": {
+    "correct": 5,
+    "sequences": 17
+   },
+   "lm_085": {
+    "correct": 5,
+    "sequences": 15
+   },
+   "zero_coverage": 0
+  },
+  "D_11_SE001_DynBigram_Test05": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 3,
+    "sequences": 42
+   },
+   "lm": {
+    "correct": 3,
+    "sequences": 31
+   },
+   "lm_085": {
+    "correct": 3,
+    "sequences": 31
+   },
+   "zero_coverage": 0
+  },
+  "D_11_SE001_Dyn_Test03": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 0,
+    "sequences": 46
+   },
+   "lm": {
+    "correct": 3,
+    "sequences": 45
+   },
+   "lm_085": {
+    "correct": 4,
+    "sequences": 25
+   },
+   "zero_coverage": 0
+  },
+  "D_11_SE001_RC_Train02": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 3,
+    "sequences": 54
+   },
+   "lm": {
+    "correct": 4,
+    "sequences": 33
+   },
+   "lm_085": {
+    "correct": 5,
+    "sequences": 25
+   },
+   "zero_coverage": 0
+  },
+  "D_11_SE001_RC_Train03": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 2,
+    "sequences": 47
+   },
+   "lm": {
+    "correct": 4,
+    "sequences": 30
+   },
+   "lm_085": {
+    "correct": 4,
+    "sequences": 24
+   },
+   "zero_coverage": 0
+  },
+  "D_12_SE001_DynBigram_Test01": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 6,
+    "sequences": 12
+   },
+   "lm": {
+    "correct": 6,
+    "sequences": 12
+   },
+   "lm_085": {
+    "correct": 5,
+    "sequences": 12
+   },
+   "zero_coverage": 0
+  },
+  "D_12_SE001_Dyn_Test03": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 3,
+    "sequences": 12
+   },
+   "lm": {
+    "correct": 5,
+    "sequences": 12
+   },
+   "lm_085": {
+    "correct": 6,
+    "sequences": 12
+   },
+   "zero_coverage": 0
+  },
+  "D_13_SE001_DynBigram_Test03": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 4,
+    "sequences": 35
+   },
+   "lm": {
+    "correct": 6,
+    "sequences": 31
+   },
+   "lm_085": {
+    "correct": 5,
+    "sequences": 29
+   },
+   "zero_coverage": 0
+  },
+  "D_13_SE001_DynBigram_Test05": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 3,
+    "sequences": 51
+   },
+   "lm": {
+    "correct": 4,
+    "sequences": 36
+   },
+   "lm_085": {
+    "correct": 4,
+    "sequences": 27
+   },
+   "zero_coverage": 0
+  },
+  "D_13_SE001_DynBigram_Test06": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 1,
+    "sequences": 54
+   },
+   "lm": {
+    "correct": 2,
+    "sequences": 51
+   },
+   "lm_085": {
+    "correct": 2,
+    "sequences": 54
+   },
+   "zero_coverage": 0
+  },
+  "D_13_SE001_Dyn_Test05": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 3,
+    "sequences": 44
+   },
+   "lm": {
+    "correct": 4,
+    "sequences": 25
+   },
+   "lm_085": {
+    "correct": 4,
+    "sequences": 19
+   },
+   "zero_coverage": 0
+  },
+  "D_13_SE001_RC_Train01": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 4,
+    "sequences": 60
+   },
+   "lm": {
+    "correct": 5,
+    "sequences": 53
+   },
+   "lm_085": {
+    "correct": 5,
+    "sequences": 36
+   },
+   "zero_coverage": 0
+  },
+  "D_14_SE001_Dyn_Test04": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 6,
+    "sequences": 24
+   },
+   "lm": {
+    "correct": 6,
+    "sequences": 17
+   },
+   "lm_085": {
+    "correct": 6,
+    "sequences": 14
+   },
+   "zero_coverage": 0
+  },
+  "D_14_SE001_RC_Train02": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 4,
+    "sequences": 41
+   },
+   "lm": {
+    "correct": 5,
+    "sequences": 25
+   },
+   "lm_085": {
+    "correct": 6,
+    "sequences": 19
+   },
+   "zero_coverage": 0
+  },
+  "D_15_SE001_RC_Train06": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 6,
+    "sequences": 52
+   },
+   "lm": {
+    "correct": 6,
+    "sequences": 43
+   },
+   "lm_085": {
+    "correct": 6,
+    "sequences": 43
+   },
+   "zero_coverage": 0
+  },
+  "D_16_SE001_RC_Train04": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 6,
+    "sequences": 32
+   },
+   "lm": {
+    "correct": 6,
+    "sequences": 21
+   },
+   "lm_085": {
+    "correct": 6,
+    "sequences": 18
+   },
+   "zero_coverage": 0
+  },
+  "D_17_SE001_DynBigram_Test01": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 6,
+    "sequences": 21
+   },
+   "lm": {
+    "correct": 6,
+    "sequences": 18
+   },
+   "lm_085": {
+    "correct": 6,
+    "sequences": 16
+   },
+   "zero_coverage": 0
+  },
+  "D_17_SE001_DynBigram_Test06": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 6,
+    "sequences": 28
+   },
+   "lm": {
+    "correct": 6,
+    "sequences": 22
+   },
+   "lm_085": {
+    "correct": 6,
+    "sequences": 22
+   },
+   "zero_coverage": 0
+  },
+  "D_17_SE001_Dyn_Test05": {
+   "characters": 6,
+   "eeg_only": {
+    "correct": 6,
+    "sequences": 17
+   },
+   "lm": {
+    "correct": 6,
+    "sequences": 13
+   },
+   "lm_085": {
+    "correct": 6,
+    "sequences": 12
+   },
+   "zero_coverage": 0
+  }
+ },
+ "grid": {
+  "columns": 8,
+  "keys": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "H",
+   "I",
+   "J",
+   "K",
+   "L",
+   "M",
+   "N",
+   "O",
+   "P",
+   "Q",
+   "R",
+   "S",
+   "T",
+   "U",
+   "V",
+   "W",
+   "X",
+   "Y",
+   "Z",
+   "Sp",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "0",
+   "Prd",
+   "Ret",
+   "Bs",
+   "?",
+   ",",
+   ";",
+   "\\",
+   "/",
+   "+",
+   "-",
+   "Alt",
+   "Ctrl",
+   "=",
+   "Del",
+   "Home",
+   "UpAw",
+   "End",
+   "PgUp",
+   "Shft",
+   "Save",
+   "'",
+   "F2",
+   "LfAw",
+   "DnAw",
+   "RtAw",
+   "PgDn",
+   "Pause",
+   "Caps",
+   "F5",
+   "Tab",
+   "EC",
+   "Esc",
+   "email",
+   "!",
+   "Sleep"
+  ],
+  "rows": 9,
+  "source": "data/processed/grid_layout.json (StudyD), row-major"
+ },
+ "library": [
+  {
+   "condition": "DynBigram",
+   "file": "library/D_01_SE001_DynBigram_Test03.json",
+   "run_id": "D_01_SE001_DynBigram_Test03",
+   "subject": "D_01",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 5,
+     "sequences": 14
+    },
+    "lm": {
+     "correct": 6,
+     "sequences": 13
+    }
+   },
+   "word": "LISTEN"
+  },
+  {
+   "condition": "DynBigram",
+   "file": "library/D_01_SE001_DynBigram_Test04.json",
+   "run_id": "D_01_SE001_DynBigram_Test04",
+   "subject": "D_01",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 6,
+     "sequences": 13
+    },
+    "lm": {
+     "correct": 6,
+     "sequences": 13
+    }
+   },
+   "word": "NATURE"
+  },
+  {
+   "condition": "Dyn",
+   "file": "library/D_01_SE001_Dyn_Test02.json",
+   "run_id": "D_01_SE001_Dyn_Test02",
+   "subject": "D_01",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 5,
+     "sequences": 19
+    },
+    "lm": {
+     "correct": 6,
+     "sequences": 16
+    }
+   },
+   "word": "RIGHTS"
+  },
+  {
+   "condition": "RC/Train",
+   "file": "library/D_01_SE001_RC_Train06.json",
+   "run_id": "D_01_SE001_RC_Train06",
+   "subject": "D_01",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 6,
+     "sequences": 36
+    },
+    "lm": {
+     "correct": 5,
+     "sequences": 31
+    }
+   },
+   "word": "971499"
+  },
+  {
+   "condition": "DynBigram",
+   "file": "library/D_02_SE001_DynBigram_Test05.json",
+   "run_id": "D_02_SE001_DynBigram_Test05",
+   "subject": "D_02",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 4,
+     "sequences": 15
+    },
+    "lm": {
+     "correct": 5,
+     "sequences": 13
+    }
+   },
+   "word": "ALLOWS"
+  },
+  {
+   "condition": "Dyn",
+   "file": "library/D_02_SE001_Dyn_Test01.json",
+   "run_id": "D_02_SE001_Dyn_Test01",
+   "subject": "D_02",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 5,
+     "sequences": 28
+    },
+    "lm": {
+     "correct": 5,
+     "sequences": 22
+    }
+   },
+   "word": "PIECES"
+  },
+  {
+   "condition": "Dyn",
+   "file": "library/D_02_SE001_Dyn_Test06.json",
+   "run_id": "D_02_SE001_Dyn_Test06",
+   "subject": "D_02",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 5,
+     "sequences": 15
+    },
+    "lm": {
+     "correct": 5,
+     "sequences": 14
+    }
+   },
+   "word": "598524"
+  },
+  {
+   "condition": "DynBigram",
+   "file": "library/D_03_SE001_DynBigram_Test03.json",
+   "run_id": "D_03_SE001_DynBigram_Test03",
+   "subject": "D_03",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 4,
+     "sequences": 24
+    },
+    "lm": {
+     "correct": 5,
+     "sequences": 20
+    }
+   },
+   "word": "FAIRLY"
+  },
+  {
+   "condition": "DynBigram",
+   "file": "library/D_03_SE001_DynBigram_Test08.json",
+   "run_id": "D_03_SE001_DynBigram_Test08",
+   "subject": "D_03",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 5,
+     "sequences": 21
+    },
+    "lm": {
+     "correct": 4,
+     "sequences": 21
+    }
+   },
+   "word": "764070"
+  },
+  {
+   "condition": "Dyn",
+   "file": "library/D_03_SE001_Dyn_Test01.json",
+   "run_id": "D_03_SE001_Dyn_Test01",
+   "subject": "D_03",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 5,
+     "sequences": 26
+    },
+    "lm": {
+     "correct": 6,
+     "sequences": 19
+    }
+   },
+   "word": "DRIVES"
+  },
+  {
+   "condition": "Dyn",
+   "file": "library/D_03_SE001_Dyn_Test04.json",
+   "run_id": "D_03_SE001_Dyn_Test04",
+   "subject": "D_03",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 3,
+     "sequences": 34
+    },
+    "lm": {
+     "correct": 4,
+     "sequences": 27
+    }
+   },
+   "word": "DRIVER"
+  },
+  {
+   "condition": "RC/Train",
+   "file": "library/D_03_SE001_RC_Train06.json",
+   "run_id": "D_03_SE001_RC_Train06",
+   "subject": "D_03",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 6,
+     "sequences": 49
+    },
+    "lm": {
+     "correct": 6,
+     "sequences": 46
+    }
+   },
+   "word": "387745"
+  },
+  {
+   "condition": "DynBigram",
+   "file": "library/D_04_SE001_DynBigram_Test03.json",
+   "run_id": "D_04_SE001_DynBigram_Test03",
+   "subject": "D_04",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 6,
+     "sequences": 16
+    },
+    "lm": {
+     "correct": 6,
+     "sequences": 15
+    }
+   },
+   "word": "DRIVER"
+  },
+  {
+   "condition": "DynBigram",
+   "file": "library/D_04_SE001_DynBigram_Test05.json",
+   "run_id": "D_04_SE001_DynBigram_Test05",
+   "subject": "D_04",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 3,
+     "sequences": 19
+    },
+    "lm": {
+     "correct": 6,
+     "sequences": 19
+    }
+   },
+   "word": "COUPLE"
+  },
+  {
+   "condition": "Dyn",
+   "file": "library/D_04_SE001_Dyn_Test07.json",
+   "run_id": "D_04_SE001_Dyn_Test07",
+   "subject": "D_04",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 4,
+     "sequences": 24
+    },
+    "lm": {
+     "correct": 5,
+     "sequences": 22
+    }
+   },
+   "word": "703422"
+  },
+  {
+   "condition": "RC/Train",
+   "file": "library/D_04_SE001_RC_Train04.json",
+   "run_id": "D_04_SE001_RC_Train04",
+   "subject": "D_04",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 5,
+     "sequences": 43
+    },
+    "lm": {
+     "correct": 6,
+     "sequences": 23
+    }
+   },
+   "word": "ALWAYS"
+  },
+  {
+   "condition": "RC/Train",
+   "file": "library/D_04_SE001_RC_Train06.json",
+   "run_id": "D_04_SE001_RC_Train06",
+   "subject": "D_04",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 4,
+     "sequences": 46
+    },
+    "lm": {
+     "correct": 3,
+     "sequences": 38
+    }
+   },
+   "word": "976292"
+  },
+  {
+   "condition": "Dyn",
+   "file": "library/D_05_SE001_Dyn_Test04.json",
+   "run_id": "D_05_SE001_Dyn_Test04",
+   "subject": "D_05",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 5,
+     "sequences": 26
+    },
+    "lm": {
+     "correct": 6,
+     "sequences": 17
+    }
+   },
+   "word": "SILVER"
+  },
+  {
+   "condition": "Dyn",
+   "file": "library/D_05_SE001_Dyn_Test05.json",
+   "run_id": "D_05_SE001_Dyn_Test05",
+   "subject": "D_05",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 4,
+     "sequences": 23
+    },
+    "lm": {
+     "correct": 6,
+     "sequences": 20
+    }
+   },
+   "word": "ALLOWS"
+  },
+  {
+   "condition": "RC/Train",
+   "file": "library/D_05_SE001_RC_Train03.json",
+   "run_id": "D_05_SE001_RC_Train03",
+   "subject": "D_05",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 5,
+     "sequences": 38
+    },
+    "lm": {
+     "correct": 5,
+     "sequences": 23
+    }
+   },
+   "word": "GOPHER"
+  },
+  {
+   "condition": "RC/Train",
+   "file": "library/D_05_SE001_RC_Train04.json",
+   "run_id": "D_05_SE001_RC_Train04",
+   "subject": "D_05",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 6,
+     "sequences": 35
+    },
+    "lm": {
+     "correct": 6,
+     "sequences": 19
+    }
+   },
+   "word": "SPREAD"
+  },
+  {
+   "condition": "DynBigram",
+   "file": "library/D_06_SE001_DynBigram_Test04.json",
+   "run_id": "D_06_SE001_DynBigram_Test04",
+   "subject": "D_06",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 3,
+     "sequences": 22
+    },
+    "lm": {
+     "correct": 4,
+     "sequences": 15
+    }
+   },
+   "word": "OPTION"
+  },
+  {
+   "condition": "Dyn",
+   "file": "library/D_06_SE001_Dyn_Test02.json",
+   "run_id": "D_06_SE001_Dyn_Test02",
+   "subject": "D_06",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 3,
+     "sequences": 24
+    },
+    "lm": {
+     "correct": 3,
+     "sequences": 17
+    }
+   },
+   "word": "GROWTH"
+  },
+  {
+   "condition": "RC/Train",
+   "file": "library/D_06_SE001_RC_Train03.json",
+   "run_id": "D_06_SE001_RC_Train03",
+   "subject": "D_06",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 5,
+     "sequences": 35
+    },
+    "lm": {
+     "correct": 6,
+     "sequences": 24
+    }
+   },
+   "word": "LENGTH"
+  },
+  {
+   "condition": "Dyn",
+   "file": "library/D_07_SE001_Dyn_Test02.json",
+   "run_id": "D_07_SE001_Dyn_Test02",
+   "subject": "D_07",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 4,
+     "sequences": 37
+    },
+    "lm": {
+     "correct": 5,
+     "sequences": 27
+    }
+   },
+   "word": "THINKS"
+  },
+  {
+   "condition": "RC/Train",
+   "file": "library/D_07_SE001_RC_Train05.json",
+   "run_id": "D_07_SE001_RC_Train05",
+   "subject": "D_07",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 4,
+     "sequences": 49
+    },
+    "lm": {
+     "correct": 5,
+     "sequences": 26
+    }
+   },
+   "word": "DEGREE"
+  },
+  {
+   "condition": "DynBigram",
+   "file": "library/D_08_SE001_DynBigram_Test02.json",
+   "run_id": "D_08_SE001_DynBigram_Test02",
+   "subject": "D_08",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 5,
+     "sequences": 17
+    },
+    "lm": {
+     "correct": 6,
+     "sequences": 12
+    }
+   },
+   "word": "REDUCE"
+  },
+  {
+   "condition": "Dyn",
+   "file": "library/D_08_SE001_Dyn_Test07.json",
+   "run_id": "D_08_SE001_Dyn_Test07",
+   "subject": "D_08",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 5,
+     "sequences": 28
+    },
+    "lm": {
+     "correct": 5,
+     "sequences": 26
+    }
+   },
+   "word": "191746"
+  },
+  {
+   "condition": "RC/Train",
+   "file": "library/D_08_SE001_RC_Train02.json",
+   "run_id": "D_08_SE001_RC_Train02",
+   "subject": "D_08",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 4,
+     "sequences": 34
+    },
+    "lm": {
+     "correct": 5,
+     "sequences": 22
+    }
+   },
+   "word": "RIGHTS"
+  },
+  {
+   "condition": "RC/Train",
+   "file": "library/D_08_SE001_RC_Train03.json",
+   "run_id": "D_08_SE001_RC_Train03",
+   "subject": "D_08",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 6,
+     "sequences": 31
+    },
+    "lm": {
+     "correct": 6,
+     "sequences": 16
+    }
+   },
+   "word": "AFFORD"
+  },
+  {
+   "condition": "DynBigram",
+   "file": "library/D_09_SE001_DynBigram_Test05.json",
+   "run_id": "D_09_SE001_DynBigram_Test05",
+   "subject": "D_09",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 2,
+     "sequences": 16
+    },
+    "lm": {
+     "correct": 3,
+     "sequences": 16
+    }
+   },
+   "word": "SEEMED"
+  },
+  {
+   "condition": "RC/Train",
+   "file": "library/D_09_SE001_RC_Train04.json",
+   "run_id": "D_09_SE001_RC_Train04",
+   "subject": "D_09",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 5,
+     "sequences": 44
+    },
+    "lm": {
+     "correct": 6,
+     "sequences": 20
+    }
+   },
+   "word": "COURSE"
+  },
+  {
+   "condition": "Dyn",
+   "file": "library/D_10_SE001_Dyn_Test01.json",
+   "run_id": "D_10_SE001_Dyn_Test01",
+   "subject": "D_10",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 6,
+     "sequences": 17
+    },
+    "lm": {
+     "correct": 6,
+     "sequences": 12
+    }
+   },
+   "word": "POSTER"
+  },
+  {
+   "condition": "Dyn",
+   "file": "library/D_10_SE001_Dyn_Test04.json",
+   "run_id": "D_10_SE001_Dyn_Test04",
+   "subject": "D_10",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 5,
+     "sequences": 17
+    },
+    "lm": {
+     "correct": 5,
+     "sequences": 13
+    }
+   },
+   "word": "MOTHER"
+  },
+  {
+   "condition": "Dyn",
+   "file": "library/D_10_SE001_Dyn_Test05.json",
+   "run_id": "D_10_SE001_Dyn_Test05",
+   "subject": "D_10",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 5,
+     "sequences": 14
+    },
+    "lm": {
+     "correct": 5,
+     "sequences": 12
+    }
+   },
+   "word": "MODELS"
+  },
+  {
+   "condition": "RC/Train",
+   "file": "library/D_10_SE001_RC_Train01.json",
+   "run_id": "D_10_SE001_RC_Train01",
+   "subject": "D_10",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 6,
+     "sequences": 24
+    },
+    "lm": {
+     "correct": 5,
+     "sequences": 16
+    }
+   },
+   "word": "RAISED"
+  },
+  {
+   "condition": "RC/Train",
+   "file": "library/D_10_SE001_RC_Train05.json",
+   "run_id": "D_10_SE001_RC_Train05",
+   "subject": "D_10",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 4,
+     "sequences": 24
+    },
+    "lm": {
+     "correct": 5,
+     "sequences": 17
+    }
+   },
+   "word": "STRING"
+  },
+  {
+   "condition": "DynBigram",
+   "file": "library/D_11_SE001_DynBigram_Test05.json",
+   "run_id": "D_11_SE001_DynBigram_Test05",
+   "subject": "D_11",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 3,
+     "sequences": 42
+    },
+    "lm": {
+     "correct": 3,
+     "sequences": 31
+    }
+   },
+   "word": "SALARY"
+  },
+  {
+   "condition": "Dyn",
+   "file": "library/D_11_SE001_Dyn_Test03.json",
+   "run_id": "D_11_SE001_Dyn_Test03",
+   "subject": "D_11",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 0,
+     "sequences": 46
+    },
+    "lm": {
+     "correct": 3,
+     "sequences": 45
+    }
+   },
+   "word": "PLAYER"
+  },
+  {
+   "condition": "RC/Train",
+   "file": "library/D_11_SE001_RC_Train02.json",
+   "run_id": "D_11_SE001_RC_Train02",
+   "subject": "D_11",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 3,
+     "sequences": 54
+    },
+    "lm": {
+     "correct": 4,
+     "sequences": 33
+    }
+   },
+   "word": "WARNED"
+  },
+  {
+   "condition": "RC/Train",
+   "file": "library/D_11_SE001_RC_Train03.json",
+   "run_id": "D_11_SE001_RC_Train03",
+   "subject": "D_11",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 2,
+     "sequences": 47
+    },
+    "lm": {
+     "correct": 4,
+     "sequences": 30
+    }
+   },
+   "word": "COUNTY"
+  },
+  {
+   "condition": "DynBigram",
+   "file": "library/D_12_SE001_DynBigram_Test01.json",
+   "run_id": "D_12_SE001_DynBigram_Test01",
+   "subject": "D_12",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 6,
+     "sequences": 12
+    },
+    "lm": {
+     "correct": 6,
+     "sequences": 12
+    }
+   },
+   "word": "FRIEND"
+  },
+  {
+   "condition": "Dyn",
+   "file": "library/D_12_SE001_Dyn_Test03.json",
+   "run_id": "D_12_SE001_Dyn_Test03",
+   "subject": "D_12",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 3,
+     "sequences": 12
+    },
+    "lm": {
+     "correct": 5,
+     "sequences": 12
+    }
+   },
+   "word": "CHECKS"
+  },
+  {
+   "condition": "DynBigram",
+   "file": "library/D_13_SE001_DynBigram_Test03.json",
+   "run_id": "D_13_SE001_DynBigram_Test03",
+   "subject": "D_13",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 4,
+     "sequences": 35
+    },
+    "lm": {
+     "correct": 6,
+     "sequences": 31
+    }
+   },
+   "word": "DEFINE"
+  },
+  {
+   "condition": "DynBigram",
+   "file": "library/D_13_SE001_DynBigram_Test05.json",
+   "run_id": "D_13_SE001_DynBigram_Test05",
+   "subject": "D_13",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 3,
+     "sequences": 51
+    },
+    "lm": {
+     "correct": 4,
+     "sequences": 36
+    }
+   },
+   "word": "BEHIND"
+  },
+  {
+   "condition": "DynBigram",
+   "file": "library/D_13_SE001_DynBigram_Test06.json",
+   "run_id": "D_13_SE001_DynBigram_Test06",
+   "subject": "D_13",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 1,
+     "sequences": 54
+    },
+    "lm": {
+     "correct": 2,
+     "sequences": 51
+    }
+   },
+   "word": "221901"
+  },
+  {
+   "condition": "Dyn",
+   "file": "library/D_13_SE001_Dyn_Test05.json",
+   "run_id": "D_13_SE001_Dyn_Test05",
+   "subject": "D_13",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 3,
+     "sequences": 44
+    },
+    "lm": {
+     "correct": 4,
+     "sequences": 25
+    }
+   },
+   "word": "TAUGHT"
+  },
+  {
+   "condition": "RC/Train",
+   "file": "library/D_13_SE001_RC_Train01.json",
+   "run_id": "D_13_SE001_RC_Train01",
+   "subject": "D_13",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 4,
+     "sequences": 60
+    },
+    "lm": {
+     "correct": 5,
+     "sequences": 53
+    }
+   },
+   "word": "INSIDE"
+  },
+  {
+   "condition": "Dyn",
+   "file": "library/D_14_SE001_Dyn_Test04.json",
+   "run_id": "D_14_SE001_Dyn_Test04",
+   "subject": "D_14",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 6,
+     "sequences": 24
+    },
+    "lm": {
+     "correct": 6,
+     "sequences": 17
+    }
+   },
+   "word": "THREAT"
+  },
+  {
+   "condition": "RC/Train",
+   "file": "library/D_14_SE001_RC_Train02.json",
+   "run_id": "D_14_SE001_RC_Train02",
+   "subject": "D_14",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 4,
+     "sequences": 41
+    },
+    "lm": {
+     "correct": 5,
+     "sequences": 25
+    }
+   },
+   "word": "BOUGHT"
+  },
+  {
+   "condition": "RC/Train",
+   "file": "library/D_15_SE001_RC_Train06.json",
+   "run_id": "D_15_SE001_RC_Train06",
+   "subject": "D_15",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 6,
+     "sequences": 52
+    },
+    "lm": {
+     "correct": 6,
+     "sequences": 43
+    }
+   },
+   "word": "132252"
+  },
+  {
+   "condition": "RC/Train",
+   "file": "library/D_16_SE001_RC_Train04.json",
+   "run_id": "D_16_SE001_RC_Train04",
+   "subject": "D_16",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 6,
+     "sequences": 32
+    },
+    "lm": {
+     "correct": 6,
+     "sequences": 21
+    }
+   },
+   "word": "BRIDGE"
+  },
+  {
+   "condition": "DynBigram",
+   "file": "library/D_17_SE001_DynBigram_Test01.json",
+   "run_id": "D_17_SE001_DynBigram_Test01",
+   "subject": "D_17",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 6,
+     "sequences": 21
+    },
+    "lm": {
+     "correct": 6,
+     "sequences": 18
+    }
+   },
+   "word": "EXPECT"
+  },
+  {
+   "condition": "DynBigram",
+   "file": "library/D_17_SE001_DynBigram_Test06.json",
+   "run_id": "D_17_SE001_DynBigram_Test06",
+   "subject": "D_17",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 6,
+     "sequences": 28
+    },
+    "lm": {
+     "correct": 6,
+     "sequences": 22
+    }
+   },
+   "word": "484042"
+  },
+  {
+   "condition": "Dyn",
+   "file": "library/D_17_SE001_Dyn_Test05.json",
+   "run_id": "D_17_SE001_Dyn_Test05",
+   "subject": "D_17",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 6,
+     "sequences": 17
+    },
+    "lm": {
+     "correct": 6,
+     "sequences": 13
+    }
+   },
+   "word": "RATHER"
+  }
+ ],
+ "library_rule": "every eligible manifest run (every cued key a single character, every character cued), no outcome filter; sorted by run_id (participant, then run)",
+ "parity_gate": {
+  "examples": [],
+  "locked_path_vs_reference": 0,
+  "passed_current_predictor": false,
+  "passed_locked_predictor": true,
+  "records": 342,
+  "reference_records": 342,
+  "trace_current_prior_vs_reference_alpha_0p1": 153,
+  "trace_locked_prior_vs_reference": 0
+ },
+ "provenance": {
+  "alphas": {
+   "eeg_only": 0.0,
+   "lm": 0.1,
+   "lm_085": 0.85
+  },
+  "clean_cache_sha256": "7615c89e80b266d70403180d9f3880611d8201dd3c7e78384c912212b4f3093e",
+  "code_git_hash": "e16ed2236e41480a7eb494a233d7a1e18c94ef16",
+  "cue_reference_sha256": "fd86e748ef302bd0a459f1989fe77982ad5df32c8cf2aafb5ffa697438fa4dc5",
+  "current_predictor_sha256": "64af518795552a381cd36eda25099cec38459c5b8817c4fc13394c4050232dfa",
+  "finalist_lock_sha256": "46e7c2008f89c772158e3f11aedb4af799e09b1fbc30a0c628df6c079731509a",
+  "m0_fit_seed": 2000,
+  "m0_temperature": 4.1869360663,
+  "main_git_hash": "305159abf03754291ecb3b33f26a7490169ad401",
+  "manifest_sha256": "de2fd72215e6f2766cc66c629ebd08fd9a1c55b6dab40c63a2e7890a0a8bac7b",
+  "special_key_map_sha256": "eb1eadd6e21ab4c290611a97284a4745e9bd329ec1a9c85c2f3f70d19397088e",
+  "stopping": {
+   "accuracy": 0.8714859438,
+   "inner_oof_characters": 498,
+   "max_sequences": 10,
+   "mean_sequences": 4.5120481928,
+   "min_sequences": 2,
+   "selection_rule": "fewest mean sequences with no pooled fused-accuracy loss versus default tau=0.8/min=2/max=10",
+   "tau": 0.8
+  }
+ },
+ "quick_phrase_sanity": {
+  "results": {
+   "CALL THE NURSE": {
+    "eeg_only": "41/50 seeds all selections correct",
+    "lm": "42/50 seeds all selections correct"
+   },
+   "I AM IN PAIN": {
+    "eeg_only": "37/50 seeds all selections correct",
+    "lm": "35/50 seeds all selections correct"
+   },
+   "I NEED WATER": {
+    "eeg_only": "39/50 seeds all selections correct",
+    "lm": "40/50 seeds all selections correct"
+   },
+   "NO": {
+    "eeg_only": "40/50 seeds all selections correct",
+    "lm": "40/50 seeds all selections correct"
+   },
+   "PLEASE MOVE ME": {
+    "eeg_only": "44/50 seeds all selections correct",
+    "lm": "43/50 seeds all selections correct"
+   },
+   "YES": {
+    "eeg_only": "43/50 seeds all selections correct",
+    "lm": "43/50 seeds all selections correct"
+   }
+  },
+  "seeds": [
+   1,
+   50
+  ]
+ },
+ "quick_phrase_sims": [
+  {
+   "file": "phrase_1.json",
+   "icon": "\ud83d\udca7",
+   "message": "I NEED WATER",
+   "selections_with_phrase": 4,
+   "summary": {
+    "characters": 4,
+    "eeg_only": {
+     "correct": 4,
+     "sequences": 24
+    },
+    "lm": {
+     "correct": 4,
+     "sequences": 25
+    },
+    "lm_085": {
+     "correct": 3,
+     "sequences": 25
+    },
+    "zero_coverage": 0
+   }
+  },
+  {
+   "file": "phrase_2.json",
+   "icon": "\ud83d\udd14",
+   "message": "CALL THE NURSE",
+   "selections_with_phrase": 2,
+   "summary": {
+    "characters": 2,
+    "eeg_only": {
+     "correct": 2,
+     "sequences": 17
+    },
+    "lm": {
+     "correct": 2,
+     "sequences": 17
+    },
+    "lm_085": {
+     "correct": 2,
+     "sequences": 17
+    },
+    "zero_coverage": 0
+   }
+  },
+  {
+   "file": "phrase_3.json",
+   "icon": "\ud83d\ude23",
+   "message": "I AM IN PAIN",
+   "selections_with_phrase": 4,
+   "summary": {
+    "characters": 4,
+    "eeg_only": {
+     "correct": 3,
+     "sequences": 32
+    },
+    "lm": {
+     "correct": 4,
+     "sequences": 33
+    },
+    "lm_085": {
+     "correct": 3,
+     "sequences": 31
+    },
+    "zero_coverage": 0
+   }
+  },
+  {
+   "file": "phrase_4.json",
+   "icon": "\ud83d\udecf",
+   "message": "PLEASE MOVE ME",
+   "selections_with_phrase": 2,
+   "summary": {
+    "characters": 2,
+    "eeg_only": {
+     "correct": 2,
+     "sequences": 13
+    },
+    "lm": {
+     "correct": 2,
+     "sequences": 12
+    },
+    "lm_085": {
+     "correct": 2,
+     "sequences": 12
+    },
+    "zero_coverage": 0
+   }
+  },
+  {
+   "file": "phrase_5.json",
+   "icon": "\u2714",
+   "message": "YES",
+   "selections_with_phrase": 2,
+   "summary": {
+    "characters": 2,
+    "eeg_only": {
+     "correct": 1,
+     "sequences": 15
+    },
+    "lm": {
+     "correct": 1,
+     "sequences": 15
+    },
+    "lm_085": {
+     "correct": 1,
+     "sequences": 15
+    },
+    "zero_coverage": 0
+   }
+  },
+  {
+   "file": "phrase_6.json",
+   "icon": "\u2716",
+   "message": "NO",
+   "selections_with_phrase": 2,
+   "summary": {
+    "characters": 2,
+    "eeg_only": {
+     "correct": 1,
+     "sequences": 13
+    },
+    "lm": {
+     "correct": 1,
+     "sequences": 13
+    },
+    "lm_085": {
+     "correct": 1,
+     "sequences": 13
+    },
+    "zero_coverage": 0
+   }
+  }
+ ],
+ "replays": [
+  {
+   "condition": "RC/Train",
+   "file": "replay_1.json",
+   "role": "typical RC/Train",
+   "run_id": "D_09_SE001_RC_Train04",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 5,
+     "sequences": 44
+    },
+    "lm": {
+     "correct": 6,
+     "sequences": 20
+    },
+    "lm_085": {
+     "correct": 6,
+     "sequences": 15
+    },
+    "zero_coverage": 0
+   }
+  },
+  {
+   "condition": "Dyn",
+   "file": "replay_2.json",
+   "role": "typical Dyn",
+   "run_id": "D_13_SE001_Dyn_Test05",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 3,
+     "sequences": 44
+    },
+    "lm": {
+     "correct": 4,
+     "sequences": 25
+    },
+    "lm_085": {
+     "correct": 4,
+     "sequences": 19
+    },
+    "zero_coverage": 0
+   }
+  },
+  {
+   "condition": "RC/Train",
+   "file": "replay_3.json",
+   "role": "typical (any condition)",
+   "run_id": "D_07_SE001_RC_Train05",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 4,
+     "sequences": 49
+    },
+    "lm": {
+     "correct": 5,
+     "sequences": 26
+    },
+    "lm_085": {
+     "correct": 6,
+     "sequences": 21
+    },
+    "zero_coverage": 0
+   }
+  },
+  {
+   "condition": "DynBigram",
+   "file": "replay_4.json",
+   "role": "honest: fusion no help",
+   "run_id": "D_03_SE001_DynBigram_Test08",
+   "summary": {
+    "characters": 6,
+    "eeg_only": {
+     "correct": 5,
+     "sequences": 21
+    },
+    "lm": {
+     "correct": 4,
+     "sequences": 21
+    },
+    "lm_085": {
+     "correct": 4,
+     "sequences": 21
+    },
+    "zero_coverage": 0
+   }
+  }
+ ],
+ "selection_detail": {
+  "eligible_runs": 55,
+  "roles": [
+   "typical RC/Train",
+   "typical Dyn",
+   "typical (any condition)",
+   "honest: fusion no help"
+  ],
+  "target_gain_points": 9.411764705882353
+ },
+ "selection_rule": "Eligible: every cued key is a single character and every character has a cue. gain = 100*(fused(alpha .1) correct - EEG-only correct)/characters. Sessions 1-3 need gain >= 0 and are ranked by |gain - 9.41| (the pooled cued Study D M0 gain from posthoc_studyd_cue_rescore_partA_finalist_t1.json, so the replays are typical rather than best cases), then sequences saved (EEG-only - fused) descending, then run_id. Session 1 = top RC/Train run; session 2 = top Dyn/DynBigram run; session 3 = top remaining run. Session 4 (last, optional) = the eligible run where fusion helps least (lowest gain, must be <= 0), ties by fewest sequences saved, then run_id.",
+ "simulation_sampler": {
+  "field": "M0_calibrated",
+  "label": "Simulated EEG (scores sampled from recorded Study D distributions)",
+  "label_cache": "data/cache/classifier_epochs.h5",
+  "n_nontarget": 74700,
+  "n_target": 9960,
+  "policy": {
+   "max_sequences": 10,
+   "min_sequences": 2,
+   "tau": 0.8
+  },
+  "presets_seed": 0,
+  "scores_file": "results/tables/classifier_nested_calibration_scores.npz",
+  "scores_sha256": "d99a52854c4f267d9fee9de6641ac30fb417d9a38d32969d7195c6d51f6daf42",
+  "seed_rule": "sha256('seed|message|char|sequence')"
+ },
+ "simulation_sanity": {
+  "note": "reported as computed; sampler not tuned",
+  "results": {
+   "CALL MY NURSE": {
+    "eeg_only": {
+     "accuracy_mean": 90.77,
+     "sequences_per_char_mean": 6.814
+    },
+    "lm": {
+     "accuracy_mean": 91.85,
+     "sequences_per_char_mean": 6.458
+    },
+    "seeds_fused_better_tied_worse": [
+     9,
+     38,
+     3
+    ]
+   },
+   "GOOD MORNING": {
+    "eeg_only": {
+     "accuracy_mean": 91.83,
+     "sequences_per_char_mean": 6.92
+    },
+    "lm": {
+     "accuracy_mean": 94.17,
+     "sequences_per_char_mean": 6.535
+    },
+    "seeds_fused_better_tied_worse": [
+     13,
+     37,
+     0
+    ]
+   },
+   "I AM IN PAIN": {
+    "eeg_only": {
+     "accuracy_mean": 90.67,
+     "sequences_per_char_mean": 6.845
+    },
+    "lm": {
+     "accuracy_mean": 91.67,
+     "sequences_per_char_mean": 6.593
+    },
+    "seeds_fused_better_tied_worse": [
+     7,
+     40,
+     3
+    ]
+   },
+   "I NEED WATER": {
+    "eeg_only": {
+     "accuracy_mean": 94.33,
+     "sequences_per_char_mean": 6.978
+    },
+    "lm": {
+     "accuracy_mean": 95.0,
+     "sequences_per_char_mean": 6.595
+    },
+    "seeds_fused_better_tied_worse": [
+     6,
+     41,
+     3
+    ]
+   },
+   "PLEASE HELP": {
+    "eeg_only": {
+     "accuracy_mean": 92.18,
+     "sequences_per_char_mean": 6.764
+    },
+    "lm": {
+     "accuracy_mean": 93.64,
+     "sequences_per_char_mean": 6.18
+    },
+    "seeds_fused_better_tied_worse": [
+     9,
+     39,
+     2
+    ]
+   },
+   "THANK YOU": {
+    "eeg_only": {
+     "accuracy_mean": 92.0,
+     "sequences_per_char_mean": 6.853
+    },
+    "lm": {
+     "accuracy_mean": 94.67,
+     "sequences_per_char_mean": 6.489
+    },
+    "seeds_fused_better_tied_worse": [
+     12,
+     37,
+     1
+    ]
+   },
+   "TURN OFF THE LIGHT": {
+    "eeg_only": {
+     "accuracy_mean": 92.22,
+     "sequences_per_char_mean": 6.978
+    },
+    "lm": {
+     "accuracy_mean": 94.11,
+     "sequences_per_char_mean": 6.547
+    },
+    "seeds_fused_better_tied_worse": [
+     17,
+     31,
+     2
+    ]
+   },
+   "YES": {
+    "eeg_only": {
+     "accuracy_mean": 92.0,
+     "sequences_per_char_mean": 6.78
+    },
+    "lm": {
+     "accuracy_mean": 95.33,
+     "sequences_per_char_mean": 6.44
+    },
+    "seeds_fused_better_tied_worse": [
+     5,
+     45,
+     0
+    ]
+   },
+   "pooled_over_presets": {
+    "eeg_only": {
+     "accuracy_mean": 92.0,
+     "sequences_per_char_mean": 6.867
+    },
+    "lm": {
+     "accuracy_mean": 93.8,
+     "sequences_per_char_mean": 6.48
+    }
+   }
+  },
+  "seeds": [
+   1,
+   50
+  ]
+ },
+ "simulations": [
+  {
+   "file": "sim_1.json",
+   "message": "I NEED WATER",
+   "summary": {
+    "characters": 12,
+    "eeg_only": {
+     "correct": 11,
+     "sequences": 86
+    },
+    "lm": {
+     "correct": 11,
+     "sequences": 79
+    },
+    "lm_085": {
+     "correct": 10,
+     "sequences": 53
+    },
+    "zero_coverage": 0
+   },
+   "title": "AAC phrase"
+  },
+  {
+   "file": "sim_2.json",
+   "message": "PLEASE HELP",
+   "summary": {
+    "characters": 11,
+    "eeg_only": {
+     "correct": 10,
+     "sequences": 83
+    },
+    "lm": {
+     "correct": 10,
+     "sequences": 76
+    },
+    "lm_085": {
+     "correct": 8,
+     "sequences": 39
+    },
+    "zero_coverage": 0
+   },
+   "title": "Request"
+  },
+  {
+   "file": "sim_3.json",
+   "message": "THANK YOU",
+   "summary": {
+    "characters": 9,
+    "eeg_only": {
+     "correct": 8,
+     "sequences": 64
+    },
+    "lm": {
+     "correct": 8,
+     "sequences": 58
+    },
+    "lm_085": {
+     "correct": 4,
+     "sequences": 29
+    },
+    "zero_coverage": 0
+   },
+   "title": "Courtesy"
+  },
+  {
+   "file": "sim_4.json",
+   "message": "CALL MY NURSE",
+   "summary": {
+    "characters": 13,
+    "eeg_only": {
+     "correct": 13,
+     "sequences": 83
+    },
+    "lm": {
+     "correct": 13,
+     "sequences": 76
+    },
+    "lm_085": {
+     "correct": 11,
+     "sequences": 65
+    },
+    "zero_coverage": 0
+   },
+   "title": "Request"
+  },
+  {
+   "file": "sim_5.json",
+   "message": "I AM IN PAIN",
+   "summary": {
+    "characters": 12,
+    "eeg_only": {
+     "correct": 12,
+     "sequences": 93
+    },
+    "lm": {
+     "correct": 12,
+     "sequences": 93
+    },
+    "lm_085": {
+     "correct": 7,
+     "sequences": 66
+    },
+    "zero_coverage": 0
+   },
+   "title": "AAC phrase"
+  },
+  {
+   "file": "sim_6.json",
+   "message": "TURN OFF THE LIGHT",
+   "summary": {
+    "characters": 18,
+    "eeg_only": {
+     "correct": 15,
+     "sequences": 134
+    },
+    "lm": {
+     "correct": 15,
+     "sequences": 120
+    },
+    "lm_085": {
+     "correct": 13,
+     "sequences": 93
+    },
+    "zero_coverage": 0
+   },
+   "title": "Request"
+  },
+  {
+   "file": "sim_7.json",
+   "message": "GOOD MORNING",
+   "summary": {
+    "characters": 12,
+    "eeg_only": {
+     "correct": 11,
+     "sequences": 88
+    },
+    "lm": {
+     "correct": 10,
+     "sequences": 82
+    },
+    "lm_085": {
+     "correct": 7,
+     "sequences": 55
+    },
+    "zero_coverage": 0
+   },
+   "title": "Greeting"
+  },
+  {
+   "file": "sim_8.json",
+   "message": "YES",
+   "summary": {
+    "characters": 3,
+    "eeg_only": {
+     "correct": 3,
+     "sequences": 22
+    },
+    "lm": {
+     "correct": 3,
+     "sequences": 21
+    },
+    "lm_085": {
+     "correct": 3,
+     "sequences": 16
+    },
+    "zero_coverage": 0
+   },
+   "title": "Answer"
+  }
+ ],
+ "word_completion_present": {
+  "estimated_total_seconds": 208.6,
+  "index": 7,
+  "message": "GOOD MORNING",
+  "rule": "among word-completion presets whose suggestion-column playback at 2x keeps the whole presentation <= 210 s, the highest seed-0 keystroke savings, then the longer message, then the lower index",
+  "step_seconds_at_2x": 29.31
+ },
+ "word_completion_sanity": {
+  "file": "word_completion_sanity.json",
+  "seeds": [
+   1,
+   50
+  ]
+ },
+ "word_completion_sims": [
+  {
+   "file": "sim_wc_1.json",
+   "message": "I NEED WATER",
+   "metrics": {
+    "eeg_only": {
+     "char_accuracy": 91.67,
+     "chars_per_min": 3.94,
+     "final_text": "I NEED WATE,",
+     "itr_bits_per_min": 20.66,
+     "keystroke_savings": 0.0,
+     "recording_ms": 182750,
+     "selections": 12,
+     "sequences": 86
+    },
+    "lm": {
+     "char_accuracy": 91.67,
+     "chars_per_min": 4.29,
+     "final_text": "I NEED WATE,",
+     "itr_bits_per_min": 22.49,
+     "keystroke_savings": 0.0,
+     "recording_ms": 167875,
+     "selections": 12,
+     "sequences": 79
+    },
+    "lm_wc": {
+     "char_accuracy": 100.0,
+     "chars_per_min": 8.9,
+     "final_text": "I NEED WATER",
+     "itr_bits_per_min": 27.64,
+     "keystroke_savings": 0.5,
+     "recording_ms": 80875,
+     "selections": 6,
+     "sequences": 37
+    }
+   },
+   "title": "AAC phrase"
+  },
+  {
+   "file": "sim_wc_2.json",
+   "message": "PLEASE HELP",
+   "metrics": {
+    "eeg_only": {
+     "char_accuracy": 90.91,
+     "chars_per_min": 3.74,
+     "final_text": "PLEASE HE9P",
+     "itr_bits_per_min": 19.35,
+     "keystroke_savings": 0.0,
+     "recording_ms": 176375,
+     "selections": 11,
+     "sequences": 83
+    },
+    "lm": {
+     "char_accuracy": 90.91,
+     "chars_per_min": 3.98,
+     "final_text": "PLEASE HE9P",
+     "itr_bits_per_min": 20.59,
+     "keystroke_savings": 0.0,
+     "recording_ms": 165750,
+     "selections": 11,
+     "sequences": 78
+    },
+    "lm_wc": {
+     "char_accuracy": 100.0,
+     "chars_per_min": 9.03,
+     "final_text": "PLEASE HELP",
+     "itr_bits_per_min": 30.63,
+     "keystroke_savings": 0.4545,
+     "recording_ms": 73125,
+     "selections": 6,
+     "sequences": 33
+    }
+   },
+   "title": "Request"
+  },
+  {
+   "file": "sim_wc_3.json",
+   "message": "THANK YOU",
+   "metrics": {
+    "eeg_only": {
+     "char_accuracy": 88.89,
+     "chars_per_min": 3.97,
+     "final_text": "XHANK YOU",
+     "itr_bits_per_min": 19.79,
+     "keystroke_savings": 0.0,
+     "recording_ms": 136000,
+     "selections": 9,
+     "sequences": 64
+    },
+    "lm": {
+     "char_accuracy": 88.89,
+     "chars_per_min": 4.38,
+     "final_text": "XHANK YOU",
+     "itr_bits_per_min": 21.83,
+     "keystroke_savings": 0.0,
+     "recording_ms": 123250,
+     "selections": 9,
+     "sequences": 58
+    },
+    "lm_wc": {
+     "char_accuracy": 88.89,
+     "chars_per_min": 5.12,
+     "final_text": "XHANK YOU",
+     "itr_bits_per_min": 22.18,
+     "keystroke_savings": 0.1111,
+     "recording_ms": 105500,
+     "selections": 8,
+     "sequences": 49
+    }
+   },
+   "title": "Courtesy"
+  },
+  {
+   "file": "sim_wc_4.json",
+   "message": "CALL MY NURSE",
+   "metrics": {
+    "eeg_only": {
+     "char_accuracy": 100.0,
+     "chars_per_min": 4.42,
+     "final_text": "CALL MY NURSE",
+     "itr_bits_per_min": 27.29,
+     "keystroke_savings": 0.0,
+     "recording_ms": 176375,
+     "selections": 13,
+     "sequences": 83
+    },
+    "lm": {
+     "char_accuracy": 100.0,
+     "chars_per_min": 4.83,
+     "final_text": "CALL MY NURSE",
+     "itr_bits_per_min": 29.8,
+     "keystroke_savings": 0.0,
+     "recording_ms": 161500,
+     "selections": 13,
+     "sequences": 76
+    },
+    "lm_wc": {
+     "char_accuracy": 100.0,
+     "chars_per_min": 8.64,
+     "final_text": "CALL MY NURSE",
+     "itr_bits_per_min": 28.92,
+     "keystroke_savings": 0.4615,
+     "recording_ms": 90250,
+     "selections": 7,
+     "sequences": 41
+    }
+   },
+   "title": "Request"
+  },
+  {
+   "file": "sim_wc_5.json",
+   "message": "I AM IN PAIN",
+   "metrics": {
+    "eeg_only": {
+     "char_accuracy": 100.0,
+     "chars_per_min": 3.64,
+     "final_text": "I AM IN PAIN",
+     "itr_bits_per_min": 22.48,
+     "keystroke_savings": 0.0,
+     "recording_ms": 197625,
+     "selections": 12,
+     "sequences": 93
+    },
+    "lm": {
+     "char_accuracy": 100.0,
+     "chars_per_min": 3.64,
+     "final_text": "I AM IN PAIN",
+     "itr_bits_per_min": 22.48,
+     "keystroke_savings": 0.0,
+     "recording_ms": 197625,
+     "selections": 12,
+     "sequences": 93
+    },
+    "lm_wc": {
+     "char_accuracy": 100.0,
+     "chars_per_min": 7.17,
+     "final_text": "I AM IN PAIN",
+     "itr_bits_per_min": 29.69,
+     "keystroke_savings": 0.3333,
+     "recording_ms": 100375,
+     "selections": 8,
+     "sequences": 46
+    }
+   },
+   "title": "AAC phrase"
+  },
+  {
+   "file": "sim_wc_6.json",
+   "message": "TURN OFF THE LIGHT",
+   "metrics": {
+    "eeg_only": {
+     "char_accuracy": 83.33,
+     "chars_per_min": 3.79,
+     "final_text": "TURN MEF THE LIGET",
+     "itr_bits_per_min": 17.05,
+     "keystroke_savings": 0.0,
+     "recording_ms": 284750,
+     "selections": 18,
+     "sequences": 134
+    },
+    "lm": {
+     "char_accuracy": 83.33,
+     "chars_per_min": 4.07,
+     "final_text": "TURN MEF THE LIGET",
+     "itr_bits_per_min": 18.28,
+     "keystroke_savings": 0.0,
+     "recording_ms": 265625,
+     "selections": 18,
+     "sequences": 125
+    },
+    "lm_wc": {
+     "char_accuracy": 100.0,
+     "chars_per_min": 8.07,
+     "final_text": "TURN OFF THE LIGHT",
+     "itr_bits_per_min": 25.06,
+     "keystroke_savings": 0.5,
+     "recording_ms": 133875,
+     "selections": 9,
+     "sequences": 61
+    }
+   },
+   "title": "Request"
+  },
+  {
+   "file": "sim_wc_7.json",
+   "message": "GOOD MORNING",
+   "metrics": {
+    "eeg_only": {
+     "char_accuracy": 91.67,
+     "chars_per_min": 3.85,
+     "final_text": "GOOD MORNILG",
+     "itr_bits_per_min": 20.19,
+     "keystroke_savings": 0.0,
+     "recording_ms": 187000,
+     "selections": 12,
+     "sequences": 88
+    },
+    "lm": {
+     "char_accuracy": 83.33,
+     "chars_per_min": 4.08,
+     "final_text": "GOOD MPRNIIG",
+     "itr_bits_per_min": 18.35,
+     "keystroke_savings": 0.0,
+     "recording_ms": 176375,
+     "selections": 12,
+     "sequences": 83
+    },
+    "lm_wc": {
+     "char_accuracy": 100.0,
+     "chars_per_min": 13.3,
+     "final_text": "GOOD MORNING",
+     "itr_bits_per_min": 27.53,
+     "keystroke_savings": 0.6667,
+     "recording_ms": 54125,
+     "selections": 4,
+     "sequences": 25
+    }
+   },
+   "title": "Greeting"
+  },
+  {
+   "file": "sim_wc_8.json",
+   "message": "YES",
+   "metrics": {
+    "eeg_only": {
+     "char_accuracy": 100.0,
+     "chars_per_min": 3.85,
+     "final_text": "YES",
+     "itr_bits_per_min": 23.76,
+     "keystroke_savings": 0.0,
+     "recording_ms": 46750,
+     "selections": 3,
+     "sequences": 22
+    },
+    "lm": {
+     "char_accuracy": 100.0,
+     "chars_per_min": 4.03,
+     "final_text": "YES",
+     "itr_bits_per_min": 24.89,
+     "keystroke_savings": 0.0,
+     "recording_ms": 44625,
+     "selections": 3,
+     "sequences": 21
+    },
+    "lm_wc": {
+     "char_accuracy": 100.0,
+     "chars_per_min": 3.72,
+     "final_text": "YES",
+     "itr_bits_per_min": 23.15,
+     "keystroke_savings": 0.0,
+     "recording_ms": 48375,
+     "selections": 3,
+     "sequences": 22
+    }
+   },
+   "title": "Answer"
+  },
+  {
+   "file": "sim_wc_9.json",
+   "message": "PLEASE CALL MY DAUGHTER",
+   "metrics": {
+    "eeg_only": {
+     "char_accuracy": 91.3,
+     "chars_per_min": 4.16,
+     "final_text": "PL/ASE CALL MY DDUGHTER",
+     "itr_bits_per_min": 21.68,
+     "keystroke_savings": 0.0,
+     "recording_ms": 331500,
+     "selections": 23,
+     "sequences": 156
+    },
+    "lm": {
+     "char_accuracy": 95.65,
+     "chars_per_min": 4.42,
+     "final_text": "PLEASE CALL MY DDUGHTER",
+     "itr_bits_per_min": 24.94,
+     "keystroke_savings": 0.0,
+     "recording_ms": 312375,
+     "selections": 23,
+     "sequences": 147
+    },
+    "lm_wc": {
+     "char_accuracy": 91.3,
+     "chars_per_min": 5.89,
+     "final_text": "PN/ASE CALL MY DAUGHTER",
+     "itr_bits_per_min": 18.49,
+     "keystroke_savings": 0.3478,
+     "recording_ms": 234375,
+     "selections": 15,
+     "sequences": 107
+    }
+   },
+   "title": "Longer request"
+  },
+  {
+   "file": "sim_wc_10.json",
+   "message": "I WOULD LIKE SOME WATER",
+   "metrics": {
+    "eeg_only": {
+     "char_accuracy": 95.65,
+     "chars_per_min": 3.94,
+     "final_text": "I WOULD LIKE COME WATER",
+     "itr_bits_per_min": 22.22,
+     "keystroke_savings": 0.0,
+     "recording_ms": 350625,
+     "selections": 23,
+     "sequences": 165
+    },
+    "lm": {
+     "char_accuracy": 95.65,
+     "chars_per_min": 4.22,
+     "final_text": "I WOULD LIKE COME WATER",
+     "itr_bits_per_min": 23.8,
+     "keystroke_savings": 0.0,
+     "recording_ms": 327250,
+     "selections": 23,
+     "sequences": 154
+    },
+    "lm_wc": {
+     "char_accuracy": 100.0,
+     "chars_per_min": 8.01,
+     "final_text": "I WOULD LIKE SOME WATER",
+     "itr_bits_per_min": 23.79,
+     "keystroke_savings": 0.5217,
+     "recording_ms": 172375,
+     "selections": 11,
+     "sequences": 79
+    }
+   },
+   "title": "Longer request"
+  }
+ ]
+}

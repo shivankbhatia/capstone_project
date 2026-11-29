@@ -1,0 +1,86 @@
+{
+  "_note": "Literature values for tab:sota, each verified against the cited source on 2026-11-29 (quotes <= 20 words). Values differing from the task brief are flagged in 'brief_discrepancy'.",
+  "rows": [
+    {
+      "key": "gorenshtein2026limits",
+      "study": "Gorenshtein et al. (2026)",
+      "data": "bigP3BCI studies B, F, L, N; 47 participants with ALS; 3,373 online selections",
+      "paradigm": "6$\\times$6 (36 symbols)",
+      "setting": "Offline reanalysis of online sessions",
+      "split": "Per-session decoders from each session's calibration phase; reliability models 5-fold grouped by participant",
+      "prior": "22 priors incl.\\ GPT-2; fixed vs adaptive weight",
+      "result": "EEG argmax 71.8\\%; GPT-2 fixed fusion +1.93 points net correct; adaptive $-$ fixed $-$0.68 points (naive $\\beta=1$)",
+      "source": "https://www.medrxiv.org/content/10.64898/2026.08.30.26361777v1.full",
+      "quotes": ["The neural posterior's own argmax was correct in 71.8% of selections",
+                 "mean net correct gain was 0.0193 for fixed and 0.0125 for adaptive",
+                 "a difference of 0.0068 (95% CI, -0.0128 to -0.0012), favoring fixed weighting",
+                 "fit from each session's calibration phase only", "5-fold, grouped by participant"],
+      "brief_discrepancy": "brief gave the split as '5-fold out-of-fold grouped by participant'; that CV is for the reliability estimators, the EEG decoders are per-session calibration fits"
+    },
+    {
+      "key": "hong2026chatbci",
+      "study": "Hong et al. (2026), ChatBCI",
+      "data": "7 healthy volunteers",
+      "paradigm": "5$\\times$8 GUI with GPT-3.5 word suggestions",
+      "setting": "Online",
+      "split": "Online sessions after calibration",
+      "prior": "GPT-3.5 (API) word completion/prediction",
+      "result": "Task 2: ITR$^{*}$-1 64.76, ITR$^{*}$-2 83.46 bits/min (assume $P=1$; selections can yield several characters; not comparable to character-accuracy ITR)",
+      "source": "https://arxiv.org/pdf/2411.15395",
+      "quotes": ["Seven healthy and right-handed volunteers", "we assumed the P in (4) to be 1",
+                 "When considering N = 28 (ITR*-1, the lower bound)", "average information transfer rate of 83.46 bits/min",
+                 "40 classes corresponding to the 5 x8 grid"],
+      "brief_discrepancy": "brief said ITR* uses success rate; the paper sets P = 1 for Task 2"
+    },
+    {
+      "key": "parthasarathy2024evaluation",
+      "study": "Parthasarathy et al. (2024)",
+      "data": "Randomly sampled EEG from subjects (dataset not named)",
+      "paradigm": "P300 character grid",
+      "setting": "Simulation",
+      "split": "Cross-subject training in simulation",
+      "prior": "GPT-2 multi-word prediction",
+      "result": "Typing-speed gain $\\approx$10\\% (character-level optimizations), $\\approx$40\\% (GPT-2 multi-word prediction)",
+      "source": "https://arxiv.org/abs/2410.15161",
+      "quotes": ["approximately 10%", "provides gains of around 40%",
+                 "extensive simulations based on randomly sampled EEG data from subjects"]
+    },
+    {
+      "key": "parthasarathy2026nearoptimal",
+      "study": "Parthasarathy et al. (2026)",
+      "data": "78 healthy adults",
+      "paradigm": "P300 speller",
+      "setting": "Offline simulation (typing a 7,892-character text)",
+      "split": "Within- and across-subject simulation",
+      "prior": "14 open-weight LLMs and an oracle bound",
+      "result": "Several models within 5\\% of the theoretical bound; GPT-2 75.3 vs 51.9 bits/min random baseline (within-subject)",
+      "source": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0349281",
+      "quotes": ["operate within 5% of the theoretical performance bound", "within 4% of the word performance limit"]
+    },
+    {
+      "key": "hong2025spellerssl",
+      "study": "Hong et al. (2025), SpellerSSL",
+      "data": "BCI Competition II-B (public)",
+      "paradigm": "Row/column speller",
+      "setting": "Offline",
+      "split": "Competition train/test",
+      "prior": "None reported (EEG decoding only)",
+      "result": "94\\% character recognition at 7 repetitions; 21.86 bits/min",
+      "source": "https://arxiv.org/abs/2509.19401",
+      "quotes": ["state-of-the-art character recognition rate of 94% with only 7 repetitions", "21.86 bits/min"]
+    },
+    {
+      "key": "speier2017comparison",
+      "study": "Speier et al. (2017)",
+      "data": "25 healthy volunteers (15 preliminary, 10 main)",
+      "paradigm": "6$\\times$6 row/column; three stimulus types",
+      "setting": "Offline (3-fold CV) and online",
+      "split": "Offline: 3-fold CV on training data",
+      "prior": "Particle filter with corpus-based language model",
+      "result": "Offline, famous-faces stimuli: 9.78 (SWLDA) to 11.97 characters/min (particle filter)",
+      "source": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0175382",
+      "values_seen_paraphrased": ["offline famous faces: 9.78 characters/min with SWLDA", "11.97 characters/min with the particle filter"],
+      "brief_discrepancy": "brief gave 5.87 to 8.70 characters/min; the paper cites those from an earlier offline particle-filter study, so its own result is used"
+    }
+  ]
+}
