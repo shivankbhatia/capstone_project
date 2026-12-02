@@ -1,0 +1,100 @@
+%==============================================================
+% Capstone Project Report -- TIET format (revised Dec 2025 template, aligned 2 Dec 2026)
+% Project: Language-model-assisted P300 EEG speller (bigP3BCI) + "Neural Type" demonstrator
+% Compile: pdflatex capstone_report.tex   (run twice so page references resolve)
+% Needs: tiet_logo.png (optional), figures/*.pdf, figures/ss*.png
+% Items highlighted in yellow (\fillin) must be completed by the team before submission.
+% Magenta [TODO: ...] notes (\todo) mark parts needing review; set \showtodosfalse for the final build.
+% Full checklist: report/REPORT_TODO.md
+% Boxes marked "HAND-DRAWN DIAGRAM" must be replaced by scans of diagrams drawn by hand.
+%==============================================================
+\documentclass[12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[scaled=0.92]{helvet}
+\usepackage[letterpaper,left=95pt,right=67pt,top=72pt,bottom=72pt]{geometry}
+\usepackage{graphicx,xcolor,array,tabularx,multirow,colortbl,tikz,amssymb,amsmath,longtable,etoolbox,catchfile}
+\usepackage{needspace}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\usepackage[none]{hyphenat}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.04}
+\renewcommand{\arraystretch}{1.0}
+\definecolor{red}{RGB}{255,0,0}
+\newcommand{\R}[1]{\textcolor{red}{#1}}
+\newcommand{\B}[1]{\textbf{#1}}
+\sloppy
+
+% ---- Right-aligned bold heading + thick black rule (front-matter & chapter pages)
+\newcommand{\pghead}[1]{%
+  \vspace*{0pt}%
+  {\raggedleft\fontsize{16}{18}\selectfont\bfseries #1\par}%
+  \vspace{5pt}\noindent\hspace*{-\ruleoff}\rule{482pt}{3pt}\par\vspace{\aftergap}}
+\newlength{\ruleoff}\setlength{\ruleoff}{8pt}
+\newlength{\aftergap}\setlength{\aftergap}{24pt}
+% ---- Centered bold section heading (as on the template's Introduction page)
+\newcommand{\sech}[1]{\vspace{12pt}{\centering\fontsize{14}{16}\selectfont\bfseries #1\par}\vspace{6pt}}
+% ---- Sub-section headings (same weight family as the template)
+\newcommand{\subh}[1]{\par\vspace{8pt}{\noindent\fontsize{12}{14}\selectfont\bfseries #1\par}\vspace{4pt}}
+\newcommand{\subsubh}[1]{\par\vspace{6pt}{\noindent\fontsize{12}{14}\selectfont\bfseries\itshape #1\par}\vspace{3pt}}
+
+% ---- TOC line with dot leader
+\newcommand{\tocl}[3]{\noindent\hspace*{\dimexpr#1-6pt}#2\dotfill #3\par}
+\newcommand{\tl}[2]{\noindent\hspace*{\dimexpr#1-6pt}\raggedright #2\par}
+
+% ---- Template caption style: "TABLE n: ..." above tables, "FIGURE n: ..." below figures
+\newcounter{tabc}\newcounter{figc}\newcounter{algc}
+\newcommand{\tcap}[2]{\par\needspace{7\baselineskip}\vspace{10pt}\refstepcounter{tabc}\label{#1}\addtocontents{xlt}{\protect\lotrow{#1}}%
+  {\centering\fontsize{10}{12}\selectfont TABLE \thetabc: #2\par}\vspace{4pt}}
+\newcommand{\fcap}[2]{\refstepcounter{figc}\label{#1}\addtocontents{xlf}{\protect\lofrow{#1}}%
+  {\centering\fontsize{10}{12}\selectfont FIGURE \thefigc: #2\par}}
+\newcommand{\fig}[4]{% label, file, width, caption
+  \par\vspace{10pt}\noindent\begin{minipage}{\linewidth}\centering
+  \includegraphics[width=#3]{#2}\par\vspace{3pt}\fcap{#1}{#4}\end{minipage}\par\vspace{8pt}}
+% ---- Placeholder for diagrams that must be drawn by hand (project rule: no AI-drawn diagrams)
+\newcommand{\handfig}[4]{% label, height, caption, blueprint
+  \par\vspace{10pt}\noindent\begin{minipage}{\linewidth}\centering
+  \fbox{\parbox[c][#2][c]{0.94\linewidth}{\centering\small\B{HAND-DRAWN DIAGRAM -- to be inserted}\par\vspace{4pt}
+  \raggedright\footnotesize Blueprint: #4}}\par\vspace{3pt}\fcap{#1}{#3}\end{minipage}\par\vspace{8pt}}
+% ---- Review notes (hidden when \showtodosfalse)
+\newif\ifshowtodos\showtodostrue
+\newcommand{\todo}[1]{\ifshowtodos{\color{magenta}\small\textbf{[TODO:} #1\textbf{]}}\fi}
+% ---- Fill-in marker for facts only the team can supply
+\newcommand{\fillin}[1]{\colorbox{yellow!45}{\strut #1}}
+% ---- Numbered references (Appendix A) cited as [n]
+\newcounter{refc}
+\newcommand{\rfitem}[1]{\rfsep\ref{ref:#1}\def\rfsep{, }}
+\newcommand{\rf}[1]{[\def\rfsep{}\forcsvlist{\rfitem}{#1}]}
+\newcommand{\refrow}[2]{\refstepcounter{refc}\label{ref:#1}[\therefc] & #2\\ \hline}
+% ---- small table text
+\newcommand{\st}{\fontsize{10}{11.5}\selectfont}
+
+% ---- List of Tables / List of Figures, generated from \tcap / \fcap (order and page numbers automatic)
+% Each table/figure needs a short caption for the lists: \shortcap{label}{text}. Missing ones show "??" in red.
+\newcommand{\shortcap}[2]{\expandafter\gdef\csname sc@#1\endcsname{#2}}
+\newcommand{\capfor}[1]{\ifcsname sc@#1\endcsname\csname sc@#1\endcsname\else\R{??}\fi}
+\newcommand{\lotrow}[1]{Table \ref{#1} & \capfor{#1} & \pageref{#1}\\ \hline}
+\newcommand{\lofrow}[1]{Figure \ref{#1} & \capfor{#1} & \pageref{#1}\\ \hline}
+\makeatletter
+\newcommand{\readlist}[2]{% #1 = extension, #2 = macro to hold rows
+  \IfFileExists{\jobname.#1}{\CatchFileDef{#2}{\jobname.#1}{}}{\def#2{}}%
+  \begingroup\let\lotrow\@gobble\let\lofrow\@gobble\setbox0\vbox{\@starttoc{#1}}\endgroup}
+\makeatother
+\input{parts/shortcaps}
+\AtBeginDocument{\readlist{xlt}{\lotrows}\readlist{xlf}{\lofrows}}
+
+\pagestyle{plain}
+
+\begin{document}
+\input{parts/00_front}
+\input{parts/01_intro}
+\input{parts/02_requirements}
+\input{parts/03_methodology}
+\input{parts/04_design}
+\input{parts/05_implementation}
+\input{parts/06_conclusions}
+\input{parts/07_metrics}
+\input{parts/08_appendix}
+\end{document}

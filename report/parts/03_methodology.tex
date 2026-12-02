@@ -1,0 +1,74 @@
+%================== CHAPTER 3 : METHODOLOGY ADOPTED ==================
+\pghead{METHODOLOGY ADOPTED}\label{s:3}
+\vspace{-14pt}
+\sech{3.1 Investigative Techniques}\label{s:3.1}
+\B{Investigative Technique Involved: EXPERIMENTAL.}
+
+This project is an experimental investigation. It tests a stated hypothesis -- that adding a fixed DistilGPT-2 prior with weight $\alpha=0.1$ to a calibrated EEG decoder increases per-subject character accuracy on data never used for development -- by manipulating one independent variable while holding everything else fixed, and by measuring the outcome against a control group. The independent variable is the fusion weight ($\alpha=0.1$ versus $\alpha=0$); the control group is the EEG-only decoder applied to exactly the same flashes, characters and subjects, so every comparison is paired; the dependent variables are character accuracy (primary) and sequences, flashes and ITR (secondary). Controlled variables -- preprocessing, classifier, temperature, stopping policy, context rule and reference -- were fixed in committed lock files before the experiment, and the experiment was replicated on independent populations. These are the defining features of the experimental technique.
+
+\B{Hypothesis and units.} The confirmatory null hypothesis was a zero median per-subject accuracy difference between fused and EEG-only decoders on Study Q SE003. Subjects are the units of analysis; runs (Study D) or sessions (Study Q) are the units of splitting. Each comparison uses a two-sided paired Wilcoxon test, a subject-level bootstrap 95\% CI and Holm correction within its declared family.
+
+\B{Development before experiment.} Development used only clean pools, with nested run-grouped cross-validation so that even calibration was fitted on inner out-of-fold scores. Every parameter was then committed in a lock; the evaluator verified lock and manifest hashes, required an explicit access flag and wrote an exclusive run-once marker before reading any label. For Study Q the classifier lock was committed at 03:23 UTC on 8 October 2026, the final protocol commit at 05:57:18 UTC and the run-once marker at 05:57:31 UTC.
+
+\B{Replication and sensitivity.} The same treatment was replicated on Studies E and G under a protocol committed alone before any of their labels was read. After the one-shot results, post hoc experiments varied one controlled variable at a time -- training pool, reference label, context and classifier -- each first reproducing the locked per-character records exactly (Study D 349/349 and 678/678; Study Q 1,296/1,296). Two planned experiments were gated and not run: retrieval personalization (no participant-authored text) and the adaptive scheduler (simulator error 0.179 against a 0.05 tolerance on Study D).
+
+\sech{3.2 Proposed Solution}\label{s:3.2}
+\B{Data, partitions and evidence tiers.} All recordings come from bigP3BCI \rf{mainsah2025bigp3bci}: 72-key grids, 256\,Hz, 32 channels, 125\,ms between flashes. Study D (17 subjects) uses row/column flashing with fixed training runs and two adaptive test conditions; Study Q (36 subjects, three sessions), E (8) and G (20) use checkerboard flashing. Each pool has one evidentiary role (Table~\ref{t:partitions}); numbers from different tiers are never combined, and later sensitivity analyses form a separate \emph{post hoc} tier.
+
+\tcap{t:partitions}{Data partitions and evidence tiers}
+\st\noindent\begin{longtable}{|>{\raggedright\arraybackslash}p{95pt}|>{\raggedright\arraybackslash}p{120pt}|>{\raggedright\arraybackslash}p{80pt}|>{\raggedright\arraybackslash}p{100pt}|}
+\hline
+\B{Pool} & \B{Runs / subjects} & \B{Size} & \B{Tier and role}\\ \hline \endhead
+Study D clean training & 83 RC/Train runs, 17 & 84,660 epochs; 498 characters & Development (nested OOF)\\ \hline
+Study D frozen manifest & 57 runs (19 RC/Train, 20 Dyn, 18 DynBigram), 17 & 338--340 characters & Locked one-shot evaluation\\ \hline
+Study D historical pool & 102 runs (19 overlapping) & -- & Quarantined\\ \hline
+Study Q SE001/SE002 & 360 runs, 36 & 2,592 characters & Development\\ \hline
+Study Q SE003 Test & 180 runs, 36 & 1,296 characters & Prespecified confirmatory test\\ \hline
+Studies E / G Train & all calibration runs, 8 / 20 & 1,008 characters & Locked external replication (LOSO)\\ \hline
+\end{longtable}\normalsize
+
+\B{Event reconstruction and preprocessing.} Onsets are rising edges of \texttt{StimulusBegin}; labels come from \texttt{StimulusType}; the grid is read from the file. In group-flash recordings the keys lit by each flash form a membership mask that must tile the grid. The \emph{cued target} of a character is the unique key lit by every target-labelled flash. EEG is band-passed at 1--12\,Hz (which beat 0.1--30\,Hz by 2.49 AUC points, CI 1.94 to 3.06, in development) and epoched at 0--0.8\,s with decimation by two.
+
+\B{Classification and calibration.} Each epoch's score $d_f$ becomes a calibrated logit $\ell_f=d_f/T$ \rf{guo2017calibration}. For row/column flashes, line evidence $s_k=\sum_{f\in\mathcal F_k}\ell_f$ is normalised by separate row and column softmax functions and
+\begin{equation}
+p_E(r,c)=\pi^{\mathrm{row}}_r\,\pi^{\mathrm{col}}_c ;
+\label{eq:rowcol}
+\end{equation}
+for group flashes a key's evidence is the sum of logits of the flashes containing it, followed by one softmax. M0 is an SGD logistic classifier \rf{pedregosa2011sklearn} ($L_2=10^{-2}$, averaging, class weights 1:5, seed 2000) on standardised epochs of all 32 channels, screened against shrinkage LDA \rf{blankertz2011erp}, xDAWN-LDA (M3a) \rf{rivet2009xdawn}, a Riemannian model \rf{barachant2012riemann} and a stack. Temperatures minimise sequence NLL on OOF scores ($T=4.187$ for Study D, 1.692 for Study Q).
+
+\B{Language prior, fusion and stopping.} DistilGPT-2 \rf{huggingface_distilgpt2} (revision 2290a62) scores each key by the log-probability of its text continuation given the context, normalised over the 72 keys. The prior enters once, as an initial log-domain bias; after $n$ sequences
+\begin{equation}
+\log\pi_n(c)\;\propto\;\alpha\log p_L(c)+\sum_{j=1}^{n}\log\max\{p^{(j)}_E(c),10^{-9}\}.
+\label{eq:bias}
+\end{equation}
+The prespecified tests use $\alpha=0.1$, a conservative value fixed before the clean protocol and carried unchanged into every lock. Decoding stops when at least 2 sequences are seen and $\max_c\pi_n(c)\ge0.80$, or after 10 \rf{throckmorton2013bayesian}; Study Q is scored at recorded depth. ITR follows Wolpaw \rf{wolpaw2002bci}:
+\begin{equation}
+\mathrm{ITR}=\frac{60}{T}\left[\log_2N+p\log_2p+(1-p)\log_2\frac{1-p}{N-1}\right].
+\label{eq:itr}
+\end{equation}
+
+\B{Evaluation designs.} (1) Study D finalist comparison, M3a versus M0, once on the manifest. (2) Study D five-rung ablation (EEG-only; fixed LM $\alpha=0.85$; adaptive LM with global, subject-only and personalized retrieval), replayed once. (3) Study Q confirmatory test, $\alpha=0.1$ versus EEG-only on 1,296 characters. (4) Studies E/G replication: within-study LOSO, per-fold temperature, $\alpha=0.1$, cued target (lock commit \texttt{305159a}). (5) Post hoc analyses: leakage magnitude, cued-target re-scoring, decoded context, shrinkage-LDA baseline. Holm families: five ablation contrasts, four Study Q comparisons, two replication tests.
+
+\B{Demonstrator.} Replays are built by running the locked M0 scorer from the tagged commit on all 57 manifest runs against cued targets and are accepted only if every decision equals the post hoc records. Simulations draw flash scores from the 9,960 target and 74,700 non-target calibrated OOF scores of the clean Study D pool, seeded by message, character and sequence.
+
+\sech{3.3 Work Breakdown Structure}\label{s:3.3}
+The work packages are listed in Table~\ref{t:wbs}.
+
+\tcap{t:wbs}{Work breakdown structure}
+\st\noindent\begin{longtable}{|c|>{\raggedright\arraybackslash}p{110pt}|>{\raggedright\arraybackslash}p{270pt}|}
+\hline
+\B{WBS} & \B{Work package} & \B{Tasks}\\ \hline \endhead
+1 & Data and pipeline & Inventory bigP3BCI; EDF parsing; integrity checks; preprocessing; decoder and stopping.\\ \hline
+2 & Early experiments & SWLDA baseline; CNN; retrieval ablation ladder; Focus Scan and stopping sweeps (retired).\\ \hline
+3 & Audit and protocol & Run-level audit; quarantine; clean pools and label vault; locks, hashes, run-once markers; tiers.\\ \hline
+4 & Clean development & Preprocessing probes; nested classifier screen; calibration; finalist and ablation replays.\\ \hline
+5 & Study Q test & Session split; group-flash scoring; inner development; lock; one-shot test; close-out.\\ \hline
+6 & Extensions and gates & Retrieval personalization and text protocol; adaptive scheduler and simulator gate.\\ \hline
+7 & Sensitivity, replication & Leakage magnitude; cued re-scoring; decoded context; LDA baseline; E/G replication.\\ \hline
+8 & Demonstrator & Parity-gated replays; simulation; UI and real-time playback; library; quick phrases; word suggestions; presentation mode; checks.\\ \hline
+9 & Documentation & Component documents; generated tables and figures; paper; report; hand-drawn diagrams; presentation.\\ \hline
+\end{longtable}\normalsize
+
+\sech{3.4 Tools and Technologies Used}\label{s:3.4}
+Python 3.11, NumPy, SciPy and MNE-Python \rf{gramfort2013mne} for data and signal processing; scikit-learn \rf{pedregosa2011sklearn} for classifiers; PyTorch and Hugging Face Transformers for DistilGPT-2 \rf{huggingface_distilgpt2}; SciPy and seeded custom code for statistics; matplotlib for figures; a Python standard-library HTTP server with HTML, CSS and vanilla JavaScript for the demonstrator; pytest, headless Chrome and JavaScriptCore for testing; git and GitHub with tagged commits; LaTeX and Markdown for documentation; and a CPU-only laptop (16\,GB RAM). Reasons are given in Table~\ref{t:tools}.
+\clearpage

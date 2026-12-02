@@ -1,0 +1,290 @@
+\pagenumbering{gobble}
+%================== COVER PAGE ==================
+\thispagestyle{empty}
+\newgeometry{letterpaper,margin=1in}
+\begin{tikzpicture}[remember picture,overlay,shift={(current page.north west)}]
+ \def\cx{306pt}
+ \node[font=\bfseries\fontsize{17}{21}\selectfont,align=center,text width=440pt] at (\cx,-115pt) {LANGUAGE-MODEL-ASSISTED P300 EEG SPELLER:\\ A LEAKAGE-AUDITED EVALUATION ON bigP3BCI\\ AND THE ``NEURAL TYPE'' DEMONSTRATOR};
+ \node[font=\bfseries\fontsize{15}{17}\selectfont] at (\cx,-178pt) {Capstone Project Report};
+ \node[font=\bfseries\fontsize{15}{17}\selectfont] at (\cx,-203pt) {End-Semester Evaluation};
+ \node[font=\bfseries\fontsize{14}{16}\selectfont] at (\cx,-245pt) {Submitted by:};
+ \node[font=\bfseries\fontsize{12}{14}\selectfont] at (\cx,-270pt) {(102303971) FAREEN GARG};
+ \node[font=\bfseries\fontsize{12}{14}\selectfont] at (\cx,-293pt) {(102315187) GUNIN MAHAJAN};
+ \node[font=\bfseries\fontsize{12}{14}\selectfont] at (\cx,-316pt) {(102303651) RAVISH SHARMA};
+ \node[font=\bfseries\fontsize{12}{14}\selectfont] at (\cx,-339pt) {(102303655) SHIVANK BHATIA};
+ \node[font=\bfseries\fontsize{12}{14}\selectfont] at (\cx,-362pt) {(102303661) SHUBHKARMAN SINGH};
+ \node[font=\bfseries\fontsize{14}{16}\selectfont] at (\cx,-392pt) {BE Third Year-BE CoE/CSE};
+ \node[font=\bfseries\fontsize{14}{16}\selectfont] at (\cx,-419pt) {CPG 2026-\fillin{\hspace{0.5cm}}};
+ \node[font=\fontsize{14}{16}\selectfont] at (\cx,-446pt) {Under the Mentorship of};
+ \node[font=\fontsize{14}{16}\selectfont] at (\cx,-473pt) {Dr. Jinee Goyal};
+ \node[font=\fontsize{14}{16}\selectfont] at (\cx,-500pt) {Assistant Professor};
+ \node[font=\fontsize{14}{16}\selectfont] at (\cx,-527pt) {Dr. Ashima Khosla};
+ \node[font=\fontsize{14}{16}\selectfont] at (\cx,-554pt) {Assistant Professor};
+ \node at (\cx,-614pt) {\IfFileExists{tiet_logo.png}{\includegraphics[width=135pt,height=65pt]{tiet_logo.png}}{\fbox{\parbox[c][65pt][c]{135pt}{\centering\footnotesize tiet logo}}}};
+ \node[font=\bfseries\fontsize{13}{15}\selectfont,align=center] at (\cx,-682pt)
+   {Computer Science and Engineering Department\\Thapar Institute of Engineering and Technology\\December 2026};
+\end{tikzpicture}
+\restoregeometry
+\clearpage
+
+%================== ABSTRACT (i) ==================
+\pagenumbering{roman}
+\newgeometry{letterpaper,left=72pt,right=72pt,top=60pt,bottom=72pt}
+\pghead{ABSTRACT}\label{pg:abstract}
+People with severe motor impairment, such as late-stage amyotrophic lateral sclerosis (ALS), can lose every muscular channel of communication. The P300 speller is a non-invasive electroencephalography (EEG) brain--computer interface that lets a user select characters by attending to flashing keys, but each character needs several repeated flash sequences, so typing is slow and error-prone. Language-model (LM) priors are a long-standing remedy, revived by large language models, yet published gains are inconsistent and offline studies rarely audit whether tuning and test data overlap.
+
+\vspace{6pt}
+This project built a complete P300 spelling pipeline -- event reconstruction from EDF recordings, 1--12\,Hz preprocessing, a temperature-calibrated streaming logistic classifier (M0), a grid-aligned DistilGPT-2 prior fused as a fixed log-domain bias ($\alpha=0.1$), and sequential Bayesian decoding with dynamic stopping -- and evaluated it on the public bigP3BCI archive under an evidence-tiered, leakage-audited protocol. A run-level audit found that 19 of 102 historical Study D training runs overlapped the held-out manifest; all dependent results were quarantined and development was rebuilt on 83 clean runs, with hash-pinned manifests, separated label storage and run-once evaluators enforced in code. On a prespecified, session-held-out Study Q test (36 subjects, 1,296 characters) fixed LM fusion raised character accuracy from 55.86\% to 59.41\% (+3.55 points, 95\% CI 2.47 to 4.78, Holm-adjusted $p=3.95\times10^{-5}$) with no subject declining, and a replication protocol locked before evaluation reproduced the gain on Studies E (+4.87 points) and G (+5.54 points). A post hoc analysis showed that the archive's recorded selections are the online decoder's outputs rather than cued targets; against cued targets the Study Q gain was +7.72 points, and +4.94 points with the decoder's own output as context.
+
+\vspace{6pt}
+The results are delivered through ``Neural Type'', a deterministic browser demonstrator that replays recorded held-out EEG side by side with and without the LM (parity-checked against the locked results, 342/342 records), together with labelled simulations of quick phrases and LM word suggestions; in a 50-seed simulation, word suggestions cut selections by 35.6\% and raised typing rate from 4.35 to 7.18 characters per minute. Retrieval personalization and adaptive flash scheduling were implemented but are reported as unvalidated.
+
+\vspace{6pt}
+\B{Keywords:} P300 speller, brain--computer interface, language model, data leakage, evaluation protocol, Bayesian fusion, assistive communication.
+\clearpage
+
+%================== DECLARATION (ii) ==================
+\pghead{DECLARATION}\label{pg:declaration}
+\noindent We hereby declare that the design principles and working prototype model of the project entitled
+``Language-Model-Assisted P300 EEG Speller: A Leakage-Audited Evaluation on bigP3BCI and the `Neural Type' Demonstrator'' is an authentic record of our own work carried out in the Computer Science
+and Engineering Department, TIET, Patiala, under the guidance of Dr. Jinee Goyal and Dr. Ashima Khosla during \fillin{5th}
+semester (2026).
+
+\vspace{30pt}
+Date:
+
+\vspace{30pt}
+\noindent{\renewcommand{\arraystretch}{0.95}\begin{tabular}{|>{\centering\arraybackslash}p{150pt}|>{\raggedright\arraybackslash}p{150pt}|>{\centering\arraybackslash}p{150pt}|}
+\hline
+\B{Roll No.} & \centering\B{Name} & \B{Signature}\\ \hline
+102303971 & Fareen Garg & ----\\ \hline
+102315187 & Gunin Mahajan & ----\\ \hline
+102303651 & Ravish Sharma & ----\\ \hline
+102303655 & Shivank Bhatia & ----\\ \hline
+102303661 & Shubhkarman Singh & ----\\ \hline
+\end{tabular}}
+
+\vspace{40pt}
+{\itshape Counter Signed By:}
+
+\vspace{14pt}
+\noindent\begin{tabular}{@{}p{3.1in}l@{}}
+Mentor: & Co-Mentor:\\[26pt]
+Dr. Jinee Goyal & Dr. Ashima Khosla\\[8pt]
+Designation: Assistant Professor & Designation: Assistant Professor\\
+Computer Science \& Engineering Department & Computer Science \& Engineering Department\\
+TIET, Patiala & TIET, Patiala\\
+\end{tabular}
+\clearpage
+
+%================== ACKNOWLEDGEMENT (iii) ==================
+\pghead{ACKNOWLEDGEMENT}\label{pg:ack}
+\noindent We would like to express our thanks to our mentors Dr. Jinee Goyal and Dr. Ashima Khosla. They have been of great
+help in our venture, and an indispensable resource of technical knowledge. They are truly amazing mentors to have.
+
+\vspace{10pt}
+\noindent We are also thankful to \fillin{Name of the Department Head}, Head, Computer Science and
+Engineering Department, entire faculty and staff of Computer Science and Engineering
+Department, and also our friends who devoted their valuable time and helped us in all possible
+ways towards successful completion of this project. We thank the creators of the bigP3BCI archive and the participants who contributed their recordings, and all those who have contributed
+either directly or indirectly towards this project.
+
+\vspace{10pt}
+\noindent Lastly, we would also like to thank our families for their unyielding love and encouragement.
+They always wanted the best for us and we admire their determination and sacrifice.
+
+\vspace{30pt}
+Date:
+
+\vspace{22pt}
+\noindent{\renewcommand{\arraystretch}{0.95}\begin{tabular}{|>{\centering\arraybackslash}p{150pt}|>{\raggedright\arraybackslash}p{150pt}|>{\centering\arraybackslash}p{150pt}|}
+\hline
+\B{Roll No.} & \centering\B{Name} & \B{Signature}\\ \hline
+102303971 & Fareen Garg & ----\\ \hline
+102315187 & Gunin Mahajan & ----\\ \hline
+102303651 & Ravish Sharma & ----\\ \hline
+102303655 & Shivank Bhatia & ----\\ \hline
+102303661 & Shubhkarman Singh & ----\\ \hline
+\end{tabular}}
+\clearpage
+
+%================== TABLE OF CONTENTS ==================
+\pghead{TABLE OF CONTENTS}\vspace{-7pt}
+\fontsize{11}{13.0}\selectfont
+\B{\tocl{0pt}{ABSTRACT}{\pageref{pg:abstract}}}
+\B{\tocl{0pt}{DECLARATION}{\pageref{pg:declaration}}}
+\B{\tocl{0pt}{ACKNOWLEDGEMENT}{\pageref{pg:ack}}}
+\B{\tocl{0pt}{LIST OF FIGURES}{\pageref{pg:lof}}}
+\B{\tocl{0pt}{LIST OF TABLES}{\pageref{pg:lot}}}
+\B{\tocl{0pt}{LIST OF ABBREVIATIONS}{\pageref{pg:abbr}}}
+\vspace{8pt}
+
+\B{\tocl{0pt}{CHAPTER}{Page No.}}
+\vspace{8pt}
+
+\tocl{4pt}{\B{1- INTRODUCTION}}{\pageref{s:1}}
+\tocl{18pt}{1.1 Project Overview}{\pageref{s:1.1}}
+\tocl{32pt}{1.1.1 Technical terminology}{\pageref{s:1.1.1}}
+\tocl{32pt}{1.1.2 Problem statement}{\pageref{s:1.1.2}}
+\tocl{32pt}{1.1.3 Goal}{\pageref{s:1.1.3}}
+\tocl{32pt}{1.1.4 Solution}{\pageref{s:1.1.4}}
+\tocl{18pt}{1.2 Need Analysis}{\pageref{s:1.2}}
+\tocl{18pt}{1.3 Research Gaps}{\pageref{s:1.3}}
+\tocl{18pt}{1.4 Problem Definition and Scope}{\pageref{s:1.4}}
+\tocl{18pt}{1.5 Assumptions and Constraints}{\pageref{s:1.5}}
+\tocl{18pt}{1.6 Standards}{\pageref{s:1.6}}
+\tocl{18pt}{1.7 Objectives}{\pageref{s:1.7}}
+\tocl{18pt}{1.8 Methodology Used}{\pageref{s:1.8}}
+\tocl{18pt}{1.9 Project Outcomes and Deliverables}{\pageref{s:1.9}}
+\tocl{18pt}{1.10 Novelty of Work}{\pageref{s:1.10}}
+\tocl{4pt}{\B{2 - REQUIREMENT ANALYSIS}}{\pageref{s:2}}
+\tocl{18pt}{2.1 Literature Survey}{\pageref{s:2.1}}
+\tocl{32pt}{2.1.1 Related Work}{\pageref{s:2.1.1}}
+\tocl{32pt}{2.1.2 Research Gaps of Existing Literature}{\pageref{s:2.1.2}}
+\tocl{32pt}{2.1.3 Detailed Problem Analysis}{\pageref{s:2.1.3}}
+\tocl{32pt}{2.1.4 Survey of Tools and Technologies Used}{\pageref{s:2.1.4}}
+\tocl{32pt}{2.1.5 Summary}{\pageref{s:2.1.5}}
+\tocl{18pt}{2.3 Software Requirements Specification}{\pageref{s:2.3}}
+\tocl{32pt}{2.3.1 Introduction}{\pageref{s:2.3.1}}
+\tocl{46pt}{2.3.1.1 Purpose}{\pageref{s:2.3.1.1}}
+\tocl{46pt}{2.3.1.2 Intended Audience and Reading Suggestions}{\pageref{s:2.3.1.2}}
+\tocl{46pt}{2.3.1.3 Project Scope}{\pageref{s:2.3.1.3}}
+\tocl{32pt}{2.3.2 Overall Description}{\pageref{s:2.3.2}}
+\tocl{46pt}{2.3.2.1 Product Perspective}{\pageref{s:2.3.2.1}}
+\tocl{46pt}{2.3.2.2 Product Features}{\pageref{s:2.3.2.2}}
+\tocl{32pt}{2.3.3 External Interface Requirements}{\pageref{s:2.3.3}}
+\tocl{46pt}{2.3.3.1 User Interfaces}{\pageref{s:2.3.3.1}}
+\tocl{46pt}{2.3.3.2 Hardware Interfaces}{\pageref{s:2.3.3.2}}
+\tocl{46pt}{2.3.3.3 Software Interfaces}{\pageref{s:2.3.3.3}}
+\clearpage
+\fontsize{11}{12.6}\selectfont
+\tocl{32pt}{2.3.4 Other Non-functional Requirements}{\pageref{s:2.3.4}}
+\tocl{46pt}{2.3.4.1 Performance Requirements}{\pageref{s:2.3.4.1}}
+\tocl{46pt}{2.3.4.2 Safety Requirements}{\pageref{s:2.3.4.2}}
+\tocl{46pt}{2.3.4.3 Security Requirements}{\pageref{s:2.3.4.3}}
+\tocl{18pt}{2.4 Cost Analysis}{\pageref{s:2.4}}
+\tocl{18pt}{2.5 Risk Analysis}{\pageref{s:2.5}}
+\tocl{4pt}{\B{3 -METHODOLOGY ADOPTED}}{\pageref{s:3}}
+\tocl{18pt}{3.1 Investigative Techniques}{\pageref{s:3.1}}
+\tocl{18pt}{3.2 Proposed Solution}{\pageref{s:3.2}}
+\tocl{18pt}{3.3 Work Breakdown Structure}{\pageref{s:3.3}}
+\tocl{18pt}{3.4 Tools and Technologies Used}{\pageref{s:3.4}}
+\tocl{4pt}{\B{4 -DESIGN SPECIFICATIONS}}{\pageref{s:4}}
+\tocl{18pt}{4.1 System Architecture}{\pageref{s:4.1}}
+\tocl{18pt}{4.2 Design Level Diagrams}{\pageref{s:4.2}}
+\tocl{18pt}{4.3 User Interface Diagrams}{\pageref{s:4.3}}
+\tocl{4pt}{\B{5 -IMPLEMENTATION AND EXPERIMENTAL RESULTS}}{\pageref{s:5}}
+\tocl{18pt}{5.1 Experimental Setup}{\pageref{s:5.1}}
+\tocl{18pt}{5.2 Experimental Analysis}{\pageref{s:5.2}}
+\tocl{32pt}{5.2.1 Data}{\pageref{s:5.2.1}}
+\tocl{32pt}{5.2.2 Performance Parameters}{\pageref{s:5.2.2}}
+\tocl{18pt}{5.3 Working of the project}{\pageref{s:5.3}}
+\tocl{32pt}{5.3.1 Procedural Workflow}{\pageref{s:5.3.1}}
+\tocl{32pt}{5.3.2 Algorithmic Approaches Used}{\pageref{s:5.3.2}}
+\tocl{32pt}{5.3.3 Project Deployment}{\pageref{s:5.3.3}}
+\tocl{32pt}{5.3.4 System Screenshots}{\pageref{s:5.3.4}}
+\tocl{18pt}{5.4 Testing Process}{\pageref{s:5.4}}
+\tocl{32pt}{5.4.1 Test Plan}{\pageref{s:5.4.1}}
+\tocl{32pt}{5.4.2 Features to be tested}{\pageref{s:5.4.2}}
+\tocl{32pt}{5.4.3 Test Strategy}{\pageref{s:5.4.3}}
+\tocl{32pt}{5.4.4 Test Techniques}{\pageref{s:5.4.4}}
+\tocl{32pt}{5.4.5 Test Cases}{\pageref{s:5.4.5}}
+\tocl{32pt}{5.4.6 Test Results}{\pageref{s:5.4.6}}
+\tocl{18pt}{5.5 Results and Discussions}{\pageref{s:5.5}}
+\tocl{18pt}{5.6 Inferences Drawn}{\pageref{s:5.6}}
+\tocl{18pt}{5.7 Validation of Objectives}{\pageref{s:5.7}}
+\tocl{4pt}{\B{6 -CONCLUSIONS AND FUTURE DIRECTIONS}}{\pageref{s:6}}
+\tocl{18pt}{6.1 Conclusions}{\pageref{s:6.1}}
+\tocl{18pt}{6.2 Environmental, Economic and Societal Benefits}{\pageref{s:6.2}}
+\tocl{18pt}{6.3 Reflections}{\pageref{s:6.3}}
+\tocl{18pt}{6.4 Future Work}{\pageref{s:6.4}}
+\tocl{4pt}{\B{7 -PROJECT METRICS}}{\pageref{s:7}}
+\tocl{18pt}{7.1 Challenges Faced}{\pageref{s:7.1}}
+\tocl{18pt}{7.2 Relevant Subjects}{\pageref{s:7.2}}
+\tocl{18pt}{7.3 Interdisciplinary Knowledge Sharing}{\pageref{s:7.3}}
+\tocl{18pt}{7.4 Peer Assessment Matrix}{\pageref{s:7.4}}
+\tocl{18pt}{7.5 Role Playing and Work Schedule}{\pageref{s:7.5}}
+\tocl{18pt}{7.6 Student Outcomes Description and Performance Indicators (A-K Mapping)}{\pageref{s:7.6}}
+\tocl{18pt}{\B{7.7} Brief Analytical Assessment}{\pageref{s:7.7}}
+
+\vspace{8pt}
+\tocl{4pt}{\B{APPENDIX A: REFERENCES}}{\pageref{s:appA}}
+\tocl{4pt}{\B{APPENDIX B: PLAGIARISM REPORT}}{\pageref{s:appB}}
+\normalsize
+\clearpage
+
+%================== LIST OF TABLES ==================
+\pghead{LIST OF TABLES}\label{pg:lot}\vspace{6pt}\renewcommand{\arraystretch}{1.2}
+\fontsize{11}{13}\selectfont
+\noindent\begin{longtable}{>{\raggedright\arraybackslash}p{0.95in}>{\raggedright\arraybackslash}p{3.9in}>{\raggedleft\arraybackslash}p{0.7in}}
+\hline
+\B{Table No.} & \centering\B{Caption} & \B{Page No.}\\ \hline
+\endhead
+Table \ref{t:terms} & Technical terminology & \pageref{t:terms}\\ \hline
+Table \ref{t:assume} & Assumptions & \pageref{t:assume}\\ \hline
+Table \ref{t:constr} & Constraints & \pageref{t:constr}\\ \hline
+Table \ref{t:standards} & Standards and conventions followed & \pageref{t:standards}\\ \hline
+Table \ref{t:objectives} & Project objectives & \pageref{t:objectives}\\ \hline
+Table \ref{t:litsurvey} & Literature survey & \pageref{t:litsurvey}\\ \hline
+Table \ref{t:tools} & Survey of tools and technologies & \pageref{t:tools}\\ \hline
+Table \ref{t:features} & Product features & \pageref{t:features}\\ \hline
+Table \ref{t:cost} & Cost analysis & \pageref{t:cost}\\ \hline
+Table \ref{t:risk} & Risk analysis & \pageref{t:risk}\\ \hline
+Table \ref{t:partitions} & Data partitions and evidence tiers & \pageref{t:partitions}\\ \hline
+Table \ref{t:wbs} & Work breakdown structure & \pageref{t:wbs}\\ \hline
+Table \ref{t:params} & Performance parameters & \pageref{t:params}\\ \hline
+Table \ref{t:testcases} & Test cases and results & \pageref{t:testcases}\\ \hline
+Table \ref{t:studyd} & Study D finalist comparison on the held-out manifest & \pageref{t:studyd}\\ \hline
+Table \ref{t:studyq} & Study Q SE003 confirmatory test and sensitivity analyses & \pageref{t:studyq}\\ \hline
+Table \ref{t:eg} & External replication on Studies E and G & \pageref{t:eg}\\ \hline
+Table \ref{t:ablation} & Study D ablation ladder & \pageref{t:ablation}\\ \hline
+Table \ref{t:wc} & Demonstrator replay and word-suggestion simulation results & \pageref{t:wc}\\ \hline
+Table \ref{t:sota} & Comparison with related work & \pageref{t:sota}\\ \hline
+Table \ref{t:validation} & Validation of objectives & \pageref{t:validation}\\ \hline
+Table \ref{t:peer} & Peer assessment matrix & \pageref{t:peer}\\ \hline
+Table \ref{t:schedule} & Roles and work schedule & \pageref{t:schedule}\\ \hline
+Table \ref{t:so} & SO1--SO7 mapping for the course `UCS794- Capstone Project' & \pageref{t:so}\\ \hline
+\end{longtable}
+\normalsize
+\clearpage
+
+%================== LIST OF FIGURES ==================
+\pghead{LIST OF FIGURES}\label{pg:lof}\vspace{6pt}\renewcommand{\arraystretch}{1.2}
+\fontsize{11}{13}\selectfont
+\noindent\begin{longtable}{>{\raggedright\arraybackslash}p{0.95in}>{\raggedright\arraybackslash}p{3.9in}>{\raggedleft\arraybackslash}p{0.7in}}
+\hline
+\B{Figure No.} & \centering\B{Caption} & \B{Page No.}\\ \hline
+\endhead
+Figure \ref{f:arch} & System architecture: baseline, components and final pipeline & \pageref{f:arch}\\ \hline
+Figure \ref{f:dfd} & Level-1 data-flow diagram & \pageref{f:dfd}\\ \hline
+Figure \ref{f:ui} & User-interface layout of the Neural Type demonstrator & \pageref{f:ui}\\ \hline
+Figure \ref{f:workflow} & Procedural workflow of the project & \pageref{f:workflow}\\ \hline
+Figure \ref{f:deploy} & Component and deployment diagram & \pageref{f:deploy}\\ \hline
+Figure \ref{f:ss1} & Screenshot: recorded replay in progress & \pageref{f:ss1}\\ \hline
+Figure \ref{f:ss2} & Screenshot: word-suggestion simulation & \pageref{f:ss2}\\ \hline
+Figure \ref{f:leakage} & Leakage magnitude in Study D & \pageref{f:leakage}\\ \hline
+Figure \ref{f:depth} & Study Q accuracy versus number of sequences & \pageref{f:depth}\\ \hline
+Figure \ref{f:gains} & Per-subject Study Q fusion gains & \pageref{f:gains}\\ \hline
+Figure \ref{f:forest} & Language-model fusion gains across all tests & \pageref{f:forest}\\ \hline
+Figure \ref{f:wc} & Word-suggestion simulation: typing rate and keystroke savings & \pageref{f:wc}\\ \hline
+\end{longtable}
+
+\normalsize
+\clearpage
+\pghead{LIST OF ABBREVIATIONS}\label{pg:abbr}\vspace{6pt}\renewcommand{\arraystretch}{1.3}
+\noindent\begin{longtable}{@{}p{0.75in}p{2.0in}p{0.75in}p{2.1in}}
+\hline
+\B{AAC} & Augmentative and Alternative Communication & \B{LDA} & Linear Discriminant Analysis\\ \hline
+\B{ALS} & Amyotrophic Lateral Sclerosis & \B{LLM} & Large Language Model\\ \hline
+\B{AUC} & Area Under the ROC Curve & \B{LM} & Language Model\\ \hline
+\B{BCI} & Brain--Computer Interface & \B{LOSO} & Leave-One-Subject-Out\\ \hline
+\B{CB} & Checkerboard paradigm & \B{M0} & Locked SGD logistic classifier\\ \hline
+\B{CI} & Confidence Interval & \B{NLL} & Negative Log-Likelihood\\ \hline
+\B{EDF} & European Data Format & \B{OOF} & Out-Of-Fold\\ \hline
+\B{EEG} & Electroencephalography & \B{RAG} & Retrieval-Augmented Generation\\ \hline
+\B{ERP} & Event-Related Potential & \B{RC} & Row/Column paradigm\\ \hline
+\B{ITR} & Information Transfer Rate & \B{SOA} & Stimulus Onset Asynchrony\\ \hline
+\B{JSON} & JavaScript Object Notation & \B{SRS} & Software Requirements Specification\\ \hline
+\end{longtable}
+\normalsize
+\clearpage

@@ -1,0 +1,74 @@
+%================== CHAPTER 7 : PROJECT METRICS ==================
+\pghead{PROJECT METRICS}\label{s:7}
+\vspace{-14pt}
+\sech{7.1 Challenges Faced}\label{s:7.1}
+\B{Leakage in our own pipeline:} 19 training runs overlapped the held-out manifest and a stopping threshold had been tuned on held-out sessions, so results were quarantined, earlier headline numbers withdrawn and development restarted. \B{Dead ends:} a CNN reached only 0.638 balanced accuracy and was dropped; a two-stage ``Focus Scan'' cut flashes by 75\% but lost 8.3 accuracy points; an apparent stopping gain proved to be noise; retrieval personalization gave a null result. \B{Ambiguous ground truth:} the cued target had to be re-derived from flash labels and every locked analysis re-scored without changing any model. \B{Code drift:} later revisions no longer reproduced Study D results, so post hoc work ran from tagged commits. \B{Parsing:} multi-character keys, partial final sequences and group-flash masks each caused errors fixed without touching held-out labels.
+
+\sech{7.2 Relevant Subjects}\label{s:7.2}
+Machine Learning (classifiers, cross-validation, calibration, leakage); Probability and Statistics (Bayesian fusion, Wilcoxon tests, bootstrap, multiple-testing correction); Signals and Systems / DSP (filtering, epoching, event-related potentials); Natural Language Processing and Deep Learning (causal language models, word completion); Data Structures and Algorithms (event reconstruction, sequential decoding); Software Engineering (SRS, testing, version control); Computer Networks / Web Technologies (HTTP server, browser front end); Information Security (access control, hashing); and Human--Computer Interaction (assistive interface design) \fillin{course codes}.
+
+\sech{7.3 Interdisciplinary Knowledge Sharing}\label{s:7.3}
+The project joins computer science with neuroscience (P300 physiology, BCI2000 conventions), NLP (character and word probabilities from a causal model), statistics (paired tests, resampling, prespecified hypotheses), metascience (leakage, reproducibility) and assistive communication; knowledge was shared through component documents, cross-review of analyses before locks were committed, and discussions with the mentors.
+
+\sech{7.4 Peer Assessment Matrix}\label{s:7.4}
+Table~\ref{t:peer} rates the contribution of each member from 1 (min) to 5 (max).
+
+\tcap{t:peer}{Peer assessment matrix}
+\begin{center}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\cline{3-7}
+\multicolumn{2}{c|}{} & \multicolumn{5}{c|}{Evaluation of}\\ \cline{3-7}
+\multicolumn{2}{c|}{} & S1 & S2 & S3 & S4 & S5\\ \hline
+\multirow{5}{*}{\begin{tabular}{@{}c@{}}Evaluation\\By\end{tabular}} & S1 & \fillin{~} & \fillin{~} & \fillin{~} & \fillin{~} & \fillin{~}\\ \cline{2-7}
+ & S2 & \fillin{~} & \fillin{~} & \fillin{~} & \fillin{~} & \fillin{~}\\ \cline{2-7}
+ & S3 & \fillin{~} & \fillin{~} & \fillin{~} & \fillin{~} & \fillin{~}\\ \cline{2-7}
+ & S4 & \fillin{~} & \fillin{~} & \fillin{~} & \fillin{~} & \fillin{~}\\ \cline{2-7}
+ & S5 & \fillin{~} & \fillin{~} & \fillin{~} & \fillin{~} & \fillin{~}\\ \hline
+\end{tabular}
+\end{center}
+\todo{each member fills the matrix; template asks for the ratings in RED (use \texttt{\textbackslash R\{4\}})}\par Here: S1 -- Fareen Garg; S2 -- Gunin Mahajan; S3 -- Ravish Sharma; S4 -- Shivank Bhatia; S5 -- Shubhkarman Singh.
+
+\sech{7.5 Role Playing and Work Schedule}\label{s:7.5}
+\todo{fill who did what; check the periods}\par Table~\ref{t:schedule} shows the schedule of the work packages of Table~\ref{t:wbs}.
+
+\tcap{t:schedule}{Roles and work schedule}
+\st\noindent\begin{longtable}{|>{\raggedright\arraybackslash}p{160pt}|>{\raggedright\arraybackslash}p{95pt}|>{\raggedright\arraybackslash}p{140pt}|}
+\hline
+\B{Work package} & \B{Period (2026)} & \B{Responsible}\\ \hline \endhead
+1 Data and pipeline & Aug -- Sep & \fillin{members}\\ \hline
+2 Early experiments & Sep -- early Oct & \fillin{members}\\ \hline
+3 Audit and protocol & Oct & \fillin{members}\\ \hline
+4--5 Clean development; Study Q test & Oct & \fillin{members}\\ \hline
+6 Extensions and gates & Oct & \fillin{members}\\ \hline
+7 Sensitivity and replication & Nov & \fillin{members}\\ \hline
+8 Demonstrator & Nov & \fillin{members}\\ \hline
+9 Documentation & late Oct -- Dec & All members\\ \hline
+\end{longtable}\normalsize
+
+\sech{7.6 Student Outcomes Description and Performance Indicators (A-K Mapping)}\label{s:7.6}
+Table~\ref{t:so} maps the student outcomes achieved. \todo{template: keep only the SOs your project achieves; review each outcome with the team}
+
+\tcap{t:so}{SO1--SO7 mapping for the course `UCS794- Capstone Project'}
+\fontsize{9.5}{10.8}\selectfont
+\setlength{\tabcolsep}{4pt}\noindent\begin{longtable}{|>{\centering\arraybackslash}p{26pt}|>{\raggedright\arraybackslash}p{180pt}|>{\raggedright\arraybackslash}p{200pt}|}
+\hline
+\rowcolor{yellow}\B{SO} & \B{SO Description} & \centering\B{Outcome}\tabularnewline \hline \endhead
+1.1 & Ability to identify and formulate problems related to computational domain & Identified that language-model gains in P300 spellers are rarely measured on held-out data; formulated a prespecified paired test.\\ \hline
+1.2 & Apply engineering, science, and mathematics body of knowledge to obtain analytical, numerical, and statistical solutions to solve engineering problems. & Used filtering, Bayesian fusion, calibration, the Wolpaw ITR, Wilcoxon tests, bootstrap and Holm correction.\\ \hline
+2.1 & Design computing system(s) to address needs in different problem domains and build prototypes, simulations, proof of concepts, wherever necessary, that meet design and implementation specifications. & Built the pipeline, locked evaluators and the Neural Type demonstrator, verified by 89 tests and 766 checks.\\ \hline
+2.2 & Ability to analyze the economic trade-offs in computing systems. & Chose a local small model and linear classifiers on a CPU over paid APIs and GPUs: zero incremental cost.\\ \hline
+3.1 & Prepare and present variety of documents such as project or laboratory reports according to computing standards and protocols. & Wrote an SRS after ISO/IEC/IEEE 29148, component documents, a manuscript and this report.\\ \hline
+3.3 & Able to communicate effectively with peers in well organized and logical manner using adequate technical knowledge to solve computational domain problems and issues. & Communicated results to experts (paper) and non-experts (demonstrator).\\ \hline
+4.1 & Aware of ethical and professional responsibilities while designing and implementing computing solutions and innovations. & Used de-identified public data, disclosed every deviation, quarantined leaked results, labelled simulations.\\ \hline
+4.3 & Evaluate computational engineering solutions considering environmental, societal, and economic contexts. & Assessed benefits for locked-in users (SDG 3), low-cost infrastructure (SDG 9) and low energy use.\\ \hline
+5.1 & Participate in the development and selection of ideas to meet established objective and goals. & Selected the protocol-first approach and gated extensions after reviewing alternatives.\\ \hline
+5.2 & Able to plan, share and execute task responsibilities to function effectively by creating collaborative and inclusive environment in a team. & Planned work packages with phase gates and shared documentation across five members.\\ \hline
+6.1 & Ability to perform experimentations and further analyze the obtained results. & Ran the locked Study D, Q and E/G experiments and sensitivity analyses.\\ \hline
+6.2 & Ability to analyze and interpret data, make necessary judgement(s) and draw conclusion(s). & Interpreted the reference-label effect, context cost and classifier reversal; drew bounded conclusions.\\ \hline
+7.1 & Able to explore and utilize resources to enhance self-learning. & Learned EEG processing, BCI conventions, LLM inference and reproducibility practice.\\ \hline
+\end{longtable}\normalsize
+
+\sech{7.7 Brief Analytical Assessment}\label{s:7.7}
+\B{Core problem and outcome.} Whether, and by how much, a language prior improves a P300 speller when every choice is fixed before testing; three prespecified tests found gains of +3.55 to +5.54 points. \B{Strength of evidence.} Strong for what it claims -- a timestamped lock, one run on 36 subjects and 1,296 characters, and a second locked replication -- and bounded where noted: the confirmatory reference was later corrected post hoc, Study D's manifest shares subjects with training, and all evaluation is offline on archived data. \B{Value beyond the course.} A reusable protocol for evaluating decoders on archived data, a quantified warning about reference labels, an outreach demonstrator and a manuscript prepared for submission.
+\clearpage

@@ -72,34 +72,37 @@ def main():
         ]),
     ]
 
-    fig, (ax, bx) = plt.subplots(1, 2, figsize=(S.DOUBLE_COL_IN, 3.4),
-                                 gridspec_kw={"width_ratios": [1.9, 1], "wspace": 0.38})
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(S.DOUBLE_COL_IN, 3.65),
+                                 gridspec_kw={"width_ratios": [1.75, 1], "wspace": 0.90})
 
     # (a) forest plot
     y, ticks, labels = 0, [], []
     for gi, (gname, rows) in enumerate(groups):
-        ax.text(-0.02, y, gname, fontsize=6.8, fontweight="bold", va="center", ha="right",
+        ax.text(-0.02, y, gname, fontsize=7, fontweight="bold", color="#34424c", va="center", ha="right",
                 transform=blended_transform_factory(ax.transAxes, ax.transData))
         y -= 1
         for label, m, lo, hi, note in rows:
-            c = S.DECODED if "decoded" in label else (S.EEG if gi == 2 else S.FUSED)
-            ax.plot([lo, hi], [y, y], color=c, lw=1.2, solid_capstyle="butt")
-            ax.plot(m, y, "o" if gi == 0 else ("s" if gi == 1 else "D"), color=c, ms=4.2, zorder=3)
-            ax.text(12.6, y, f"{m:+.2f} [{lo:+.2f}, {hi:+.2f}]", fontsize=6, va="center", ha="left")
+            c = "#d97706" if "decoded" in label else ("#78838b" if gi == 2 else "#2878b7")
+            ax.plot([lo, hi], [y, y], color=c, lw=1.7, solid_capstyle="round")
+            ax.plot(m, y, "o" if gi == 0 else ("s" if gi == 1 else "D"), color=c, ms=5.0, zorder=3)
+            ax.text(1.03, y, f"{m:+.2f}  [{lo:.2f}, {hi:.2f}]", fontsize=5.9, va="center", ha="left",
+                    transform=blended_transform_factory(ax.transAxes, ax.transData))
             ticks.append(y)
             labels.append(f"{label}  ({note})")
             y -= 1
         y -= 0.4
-    ax.axvline(0, color=S.INK, lw=0.6, ls=(0, (3, 2)))
+    ax.axvline(0, color="#65727a", lw=0.75, ls=(0, (3, 2)))
     ax.set_yticks(ticks)
     ax.set_yticklabels(labels, fontsize=6.3)
-    ax.set_xlim(-1.5, 19.5)
+    ax.set_xlim(-1.5, 12.8)
     ax.set_xticks([0, 2.5, 5, 7.5, 10, 12.5])
     ax.set_ylim(y + 0.4, 0.8)
-    ax.set_xlabel("Fusion gain, fused − EEG-only (percentage points, 95% CI)")
+    ax.set_xlabel("Fusion gain (percentage points; 95% CI)")
     ax.spines["left"].set_visible(False)
     ax.tick_params(axis="y", length=0)
     ax.text(-0.75, 1.02, "(a)", transform=ax.transAxes, fontweight="bold", va="bottom")
+    ax.text(1.03, 1.015, "Estimate [95% CI]", transform=ax.transAxes, fontsize=6.2,
+            fontweight="bold", color="#34424c", ha="left", va="bottom")
 
     # (b) accuracy levels for the three prespecified tests (and Study Q against cued targets)
     lv = [
@@ -111,16 +114,16 @@ def main():
          100 * eg["G"]["summary"]["arms"]["fused_tf_cue"]["accuracy_mean_of_subjects"]),
     ]
     for i, (name, e, f) in enumerate(lv):
-        bx.plot([e, f], [i, i], color=S.LIGHT, lw=3, solid_capstyle="round", zorder=1)
-        bx.plot(e, i, "o", color=S.EEG, ms=5, zorder=2, label="EEG only" if i == 0 else None)
-        bx.plot(f, i, "o", color=S.FUSED, ms=5, zorder=3, label="With language model" if i == 0 else None)
-        bx.text(max(e, f) + 2, i, f"{e:.1f} → {f:.1f}", fontsize=6, va="center")
+        bx.plot([e, f], [i, i], color="#c8d2d8", lw=3.2, solid_capstyle="round", zorder=1)
+        bx.plot(e, i, "o", color="#7b858c", ms=6.2, zorder=2, label="EEG only" if i == 0 else None)
+        bx.plot(f, i, "o", color="#2878b7", ms=6.2, zorder=3, label="With language model" if i == 0 else None)
+        bx.text(max(e, f) + 2, i, f"{e:.1f} to {f:.1f}", fontsize=6, va="center")
     bx.set_yticks(range(len(lv)))
     bx.set_yticklabels([n for n, *_ in lv], fontsize=7)
     bx.set_xlim(25, 100)
     bx.set_ylim(len(lv) - 0.4, -0.9)
     bx.set_xlabel("Character accuracy (%)")
-    bx.legend(loc="upper center", bbox_to_anchor=(0.5, 1.02), ncol=2, frameon=False, fontsize=6.3, handletextpad=0.3, columnspacing=1.0)
+    bx.legend(loc="upper center", bbox_to_anchor=(0.5, 1.04), ncol=2, frameon=False, fontsize=6.3, handletextpad=0.3, columnspacing=1.0)
     bx.tick_params(axis="y", length=0)
     bx.spines["left"].set_visible(False)
     bx.text(-0.22, 1.02, "(b)", transform=bx.transAxes, fontweight="bold", va="bottom")

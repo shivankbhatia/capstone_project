@@ -1,0 +1,30 @@
+%================== CHAPTER 4 : DESIGN SPECIFICATIONS ==================
+\pghead{DESIGN SPECIFICATIONS}\label{s:4}
+\vspace{-14pt}
+\sech{4.1 System Architecture}\label{s:4.1}
+Fig.~\ref{f:arch} shows the architecture in three panels: (a) the standard P300 speller loop we started from, (b) the components and arms we built and evaluated, grouped by pipeline stage, and (c) the final pipeline with our additions. In software, the system has four layers -- data, decoding, evaluation and presentation. Data flow through the decoding layer; the evaluation layer surrounds it and controls which data may enter; the presentation layer only reads finished results.
+
+\begin{figure}[p]
+\centering
+\makebox[\textwidth][c]{\begin{minipage}{500pt}\centering
+\includegraphics[width=\linewidth]{figures/architecture.png}\par\vspace{6pt}
+\fcap{f:arch}{System architecture: (a) standard P300 speller; (b) components and arms evaluated (dashed: tried, not adopted); (c) final pipeline with our additions ($\star$: core contribution)}
+\end{minipage}}
+\end{figure}
+
+\B{Data layer.} Each EDF file is read for EEG, trigger channels (\texttt{StimulusBegin}, \texttt{StimulusType}, \texttt{StimulusCode}, \texttt{CurrentTarget}, \texttt{SelectedTarget}) and grid-cell channels, and turned into flashes (onset, label, membership mask) and characters (boundaries, cued target, recorded selection); the layout is read from the file and checked. \B{Decoding layer.} The classifier scores each epoch, the temperature calibrates it, the posterior component sums logits per key (Eq.~\ref{eq:rowcol}), and the decoder adds the language prior once (Eq.~\ref{eq:bias}) and accumulates evidence until stopping. Because the prior term does not grow with the number of sequences, its influence is bounded. \B{Evaluation layer.} Cache builders select only runs absent from the manifest and assert disjointness; locks fix every parameter; manifest hashes are stored in locks and outputs; held-out labels sit in a vault readable only by an armed, run-once evaluator; statistics are written with the hashes used. \B{Presentation layer.} The demonstrator never runs the classifier on held-out data at presentation time: a build script reproduces the locked decisions once, checks parity, and stores per-character traces that the server returns byte for byte.
+
+\sech{4.2 Design Level Diagrams}\label{s:4.2}
+\todo{draw the DFD by hand (draw.io) from the blueprint in the box, export as figures/dfd.png and swap \texttt{\textbackslash handfig} for \texttt{\textbackslash fig}}\par Fig.~\ref{f:dfd} shows the level-1 data flow, with external entities, numbered processes and data stores.
+
+\handfig{f:dfd}{165pt}{Level-1 data-flow diagram}{Entities: ``bigP3BCI archive'', ``Researcher''. Processes: 1.0 Reconstruct events; 2.0 Preprocess; 3.0 Train and calibrate; 4.0 LM prior; 5.0 Decode and stop; 6.0 Evaluate (one-shot); 7.0 Statistics. Stores: D1 Epoch cache (clean runs only), D2 Locks (git), D3 Label vault, D4 Results. Flows: archive $\rightarrow$ 1.0 $\rightarrow$ 2.0 $\rightarrow$ D1 $\rightarrow$ 3.0 $\rightarrow$ D2; 2.0 $\rightarrow$ 5.0 (held-out epochs); 4.0 $\leftrightarrow$ 5.0 (prior / context); D2 $\rightarrow$ 6.0 (lock + hash); Researcher $\rightarrow$ 6.0 (access flag); D3 $\rightarrow$ 6.0 (labels, after run-once marker); 5.0 $\rightarrow$ 6.0 $\rightarrow$ 7.0 $\rightarrow$ D4 $\rightarrow$ Researcher.}
+
+Process 2.0 writes only non-manifest runs to the training cache D1, from which 3.0 trains and calibrates and writes the model and temperature into the lock store D2. At evaluation, 6.0 reads the lock and its hash, receives the access flag, writes its run-once marker and only then reads labels from D3; it drives 5.0, which exchanges context and prior with 4.0, and 7.0 writes paired statistics with hashes to D4. Held-out labels thus have exactly one guarded path into the system. Within one character, 5.0 initialises the log posterior with $\alpha\log p_L$, requests sequences one at a time, adds each sequence's log posterior and returns the decision and depth when the stopping rule fires (Algorithm~\ref{alg:decode}).
+
+\sech{4.3 User Interface Diagrams}\label{s:4.3}
+Fig.~\ref{f:ui} shows the demonstrator layout as rendered by the system before playback.
+
+\fig{f:ui}{figures/ss1_initial.png}{0.86\linewidth}{User-interface layout of the Neural Type demonstrator (recorded replay 1, initial state)}
+
+From top to bottom: (1) a \B{header} naming the mode (``Recorded EEG replay'' or ``Simulated EEG'') with provenance (participant, run, ``not a live user'') and a status badge; (2) a \B{control bar} with the session selector (featured replays, a library of all eligible manifest runs, and letter, quick-phrase and word-suggestion simulations), Play/Pause, Restart and speeds (real time, 2$\times$, 4$\times$); (3) the \B{intended text} as key chips; (4) a \B{quick-phrase strip}, passive in replays and selectable in phrase simulations, labelled as a concept feature; (5) two \B{keyboard panels}, ``Without language model'' and ``With language model (weight 0.1)'', playing the same flashes on independent timelines, each with characters correct, sequences, a recording-time stopwatch (flashes $\times$ 125\,ms) and decoded text as chips, plus a top-3 next-key bar list in the LM panel; (6) a \B{flash-score strip}; and (7) a \B{footer} stating classifier, stopping rule, model and timing. The column that needs fewer flashes finishes first and reports ``Finished -- N s sooner''; an end card then summarises the session and the paper's prespecified gains.
+\clearpage

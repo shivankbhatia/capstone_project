@@ -1,0 +1,386 @@
+%================== CHAPTER 5 : IMPLEMENTATION AND EXPERIMENTAL RESULTS ==================
+\pghead{IMPLEMENTATION AND EXPERIMENTAL RESULTS}\label{s:5}
+\vspace{-14pt}
+\sech{5.1 Experimental Setup}\label{s:5.1}
+All experiments ran offline on a CPU-only laptop (Apple M-series, 16\,GB RAM) with Python 3.11, MNE-Python, scikit-learn, PyTorch and Transformers; DistilGPT-2 (revision 2290a62) was loaded from local files, so every run is deterministic. Seeds were fixed (classifier 2000; bootstrap 0, 42 or 1907; simulation seeds by SHA-256 of message, character and sequence). Every locked result is reproducible from a tagged commit (\texttt{paper-studyD-finalist} = \texttt{e16ed22}, \texttt{paper-studyD-ablation} = \texttt{e7b133c}, \texttt{q-inner-final} = \texttt{f5010b0}; E/G lock \texttt{305159a}). The demonstrator was tested in headless Chrome at $1280\times800$, $1440\times900$ and $1920\times1080$.
+
+\sech{5.2 Experimental Analysis}\label{s:5.2}
+\subh{5.2.1 Data (Data Sources / Data Cleaning / Data Pruning / Feature Extraction Workflow)}\label{s:5.2.1}
+\B{Sources.} bigP3BCI \rf{mainsah2025bigp3bci}: 307 Study D and 1,080 Study Q files (256\,Hz, 32 channels, 125\,ms SOA) and the Train files of Studies E and G, recorded while participants copy-spelled cued words and numbers. \B{Cleaning.} Layout integrity on all 307 Study D files; majority-vote targets in fixed runs (agreement below 0.9 flagged); membership masks checked to tile the grid; reconstructed cued targets compared with \texttt{CurrentTarget} (1,000/1,000 Study D and 1,008/1,008 E/G characters); partial final sequences of online-stopped runs handled by recorded flash count. \B{Pruning.} The 19 overlapping runs were removed and dependent results quarantined; SE003 training runs were excluded from both Study Q pools; E/G Test runs were excluded (LM-informed online stopping in G, online feedback in E); the 2 manifest characters with no recorded sequence are reported separately. \B{Features.} Each flash yields 32 channels $\times$ about 103 samples (0--0.8\,s, 1--12\,Hz, decimated), flattened and standardised; the clean Study D pool has 84,660 epochs (9,960 target, about 7.5:1, hence class weights 1:5). The decoder receives calibrated logits and the 72 key log-probabilities of the prior.
+
+\subh{5.2.2 Performance Parameters}\label{s:5.2.2}
+Table~\ref{t:params} lists the parameters used.
+
+\tcap{t:params}{Performance parameters}
+\st\noindent\begin{longtable}{|>{\raggedright\arraybackslash}p{110pt}|>{\raggedright\arraybackslash}p{285pt}|}
+\hline
+\B{Parameter} & \B{Definition and use}\\ \hline \endhead
+Character accuracy & Correct decisions / scored characters (reference stated each time); primary endpoint.\\ \hline
+Paired gain $\Delta$ & Mean per-subject fused $-$ EEG-only difference with bootstrap 95\% CI, Wilcoxon and Holm $p$; subjects improved/tied/worse.\\ \hline
+Sequences, flashes, ITR & Mean stopping depth, flashes per character and bits/min (Eq.~\ref{eq:itr}, $N=72$); Study D speed.\\ \hline
+AUC, sequence NLL & Discrimination and calibration of flash scores; development only.\\ \hline
+Recording time, chars/min, keystroke savings & Flashes $\times$ 125\,ms; final characters per recording minute; $1-$ selections/characters; demonstrator.\\ \hline
+Latency & Server start to first frame; playback schedule error; suggester time per context.\\ \hline
+\end{longtable}\normalsize
+
+\sech{5.3 Working of the project}\label{s:5.3}
+\subh{5.3.1 Procedural Workflow}\label{s:5.3.1}
+\todo{draw the workflow flowchart by hand from the blueprint; template wants at least one page of explanation with this diagram}\par Fig.~\ref{f:workflow} shows the procedure from raw data to delivered results: a \emph{development loop} that may repeat but only on clean data, and a \emph{one-way evaluation path} that each locked method traverses once.
+
+\handfig{f:workflow}{190pt}{Procedural workflow of the project}{START $\rightarrow$ ``Download bigP3BCI D, Q, E, G'' $\rightarrow$ ``Reconstruct events; integrity checks'' $\rightarrow$ diamond ``In held-out manifest?'' (yes $\rightarrow$ ``Label vault''; no $\rightarrow$ ``Clean pool'') $\rightarrow$ DEVELOPMENT LOOP (``Preprocessing probes'' $\rightarrow$ ``Classifier screen'' $\rightarrow$ ``Calibrate $T$'' $\rightarrow$ ``Stopping policy'' $\rightarrow$ back arrow) $\rightarrow$ ``Commit lock + manifest hash'' $\rightarrow$ ``Verify hashes, access flag, run-once marker'' $\rightarrow$ ``Decode once (EEG-only, $\alpha$=0.1)'' $\rightarrow$ ``Statistics; results with hashes'' $\rightarrow$ diamond ``Further question?'' (yes $\rightarrow$ ``Reproduce locked records'' $\rightarrow$ ``Post hoc analysis''); ``Replication'' $\rightarrow$ ``Commit protocol alone'' $\rightarrow$ ``Run once on E/G'' $\rightarrow$ ``Demo replays (parity 342/342)'' $\rightarrow$ ``Tables/figures from results'' $\rightarrow$ END. Side box: ``Audit: 19/102 runs overlap $\rightarrow$ quarantine $\rightarrow$ restart on 83 clean runs''.}
+
+\B{1. Acquire and reconstruct.} Files are parsed into flashes and characters; integrity failures stop the pipeline instead of being skipped. \B{2. Partition and audit.} Runs are assigned to pools at run or session level, every historical training run is compared with the manifest, overlaps are quarantined and held-out labels move into the vault, so development code cannot see them even by accident. \B{3. Develop.} Preprocessing probes, the nested classifier screen and the stopping policy are chosen on clean data only; $\alpha$ stays at 0.1. \B{4. Lock.} The configuration and manifest hash are committed; the commit time proves the method existed before the test. \B{5. Evaluate once.} The evaluator verifies hashes, needs the access flag, writes the run-once marker and decodes every held-out character with both decoders, writing per-character records with the hashes. \B{6. Analyse and extend.} Paired statistics are computed; later questions are answered post hoc after reproducing the locked records; replication needs its own protocol committed first. \B{7. Deliver.} Demo replays are accepted only if they match the locked decisions, and tables and figures are generated from result files. The audit step (2) was added after our first pass lacked it; results from before it appear only as quarantined history.
+
+\subh{5.3.2 Algorithmic Approaches Used}\label{s:5.3.2}
+Three algorithms form the core of the system.
+
+\begin{algorithm}[H]
+\caption{Sequential Bayesian decoding with a fixed language prior and dynamic stopping}\label{alg:decode}
+\begin{algorithmic}[1]
+\Require context $x_{<i}$, weight $\alpha$, temperature $T$, stopping $(\tau,m,M)$
+\State $p_L\gets$ \Call{LMPrior}{$x_{<i}$}; \quad $\lambda(c)\gets\alpha\log p_L(c)$ for all keys $c$
+\For{$j=1$ to $M$}
+  \State $\ell_f\gets h(x_f)/T$ for each flash $f$ of sequence $j$
+  \State $p^{(j)}_E\gets$ row/column product (Eq.~\ref{eq:rowcol}) or softmax of summed logits per key
+  \State $\lambda(c)\gets\lambda(c)+\log\max\{p^{(j)}_E(c),10^{-9}\}$; \quad $\pi\gets\mathrm{softmax}(\lambda)$
+  \If{$j\ge m$ \textbf{and} $\max_c\pi(c)\ge\tau$} \textbf{break} \EndIf
+\EndFor
+\State \Return $\arg\max_c\pi(c)$, depth $j$
+\Function{LMPrior}{$x$}
+  \State split $x$ into completed prefix $u$ and partial word $w$
+  \State $s_c\gets\sum\log P_{\text{DistilGPT-2}}(\text{tokens of } w\,t(c)\mid u)$ for each key text $t(c)$
+  \State \Return $\mathrm{softmax}(s)$ over the 72 keys \Comment{uniform if $x$ is empty}
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+Algorithm~\ref{alg:decode} implements Eq.~\ref{eq:bias}. The prior is added once, before any EEG evidence; calibrated EEG log-posteriors of successive sequences are then summed. Because the prior term is constant while the EEG term grows, a wrong prior can delay but rarely override strong evidence, which keeps the fusion safe for weak users; stopping at 80\% after at least two sequences lets confident characters finish early. Calibration matters: an over-confident EEG posterior would make the prior irrelevant, an under-confident one would let it dominate.
+
+\begin{algorithm}[H]
+\caption{Locked one-shot evaluation with access control}\label{alg:oneshot}
+\begin{algorithmic}[1]
+\Require lock file $L$, manifest $\mathcal M$, access flag
+\State \textbf{assert} SHA256$(\mathcal M)=L$.manifest\_hash \textbf{and} SHA256$(L)$ matches the committed lock
+\State \textbf{assert} access flag given; create run-once marker \textbf{exclusively} (abort if it exists)
+\State labels $\gets$ vault entries for runs in $\mathcal M$
+\For{each character of each run in $\mathcal M$, for $\alpha\in\{0,L.\alpha\}$}
+  \State record Algorithm~\ref{alg:decode} decision, depth and correctness
+\EndFor
+\State per subject: accuracy per arm, $\Delta=$ fused $-$ EEG-only; Wilcoxon $p$, bootstrap CI, Holm
+\State write records and summary with SHA256 of $L$ and $\mathcal M$
+\end{algorithmic}
+\end{algorithm}
+Algorithm~\ref{alg:oneshot} is the code form of the protocol: hash checks prove that the method and test set are the committed ones, the exclusive marker makes a second run impossible without trace, labels are read only after both, and the hashes in the output let anyone verify which lock produced which number.
+
+\begin{algorithm}[H]
+\caption{Word-suggestion simulation (demonstrator)}\label{alg:wc}
+\begin{algorithmic}[1]
+\Require intended text $y$, seed, vocabulary $V$ (24,568 words)
+\State text $\gets$ ``''; $i\gets0$
+\While{$i<|y|$}
+  \State $w\gets$ partial word; $S\gets$ top-4 $v\in V$ with prefix $w$, $|v|>|w|$, ranked by $\log P(\text{`` }v\text{ ''}\mid\text{text})$ \Comment{$S=\emptyset$ if $w=$ ``''}
+  \State target $\gets$ intended word's cell if it is in $S$, else key $y_i$
+  \State decode one selection over 72 keys $+$ $|S|$ cells with scores sampled from recorded Study D distributions
+  \State apply it (letter appends; word replaces $w$ and adds a space; errors kept); advance $i$
+\EndWhile
+\State \Return text, selections, accuracy, recording time, keystroke savings
+\end{algorithmic}
+\end{algorithm}
+Algorithm~\ref{alg:wc} drives the word-suggestion concept: suggestions are deterministic, appear only after a word's first letter, and form an extra flash row whose cells share prior mass equally with no tuned weight. The simulated user selects a suggestion only when it is the intended word; flash scores are independent samples, so the result describes the mechanism, not real users.
+
+\subh{5.3.3 Project Deployment}\label{s:5.3.3}
+The system is one repository running on one machine (Fig.~\ref{f:deploy}). \todo{draw the component/deployment diagram by hand from the blueprint}
+
+\handfig{f:deploy}{150pt}{Component and deployment diagram}{Node ``Researcher laptop (Python 3.11)'' with components ``run\_pipeline.py / src'' (decoder, classifiers, LM predictor), ``Evaluators (scripts/)'', ``Locks \& manifests (splits/)'', ``Label vault'', ``Results (results/tables/)'', ``Demo build scripts (scripts/demo/)'', ``demo\_data/*.json'', ``DistilGPT-2 weights''. Node ``Python HTTP server (prototype/server.py, 127.0.0.1)'' with GET /api/demo/*.json, POST /simulate, /simulate\_wc. Node ``Web browser'' with ``Neural Type UI (index.html, app.js, logic.js, styles.css)''. Connectors: build scripts $\rightarrow$ demo\_data (write once); server $\rightarrow$ demo\_data (read); browser $\leftrightarrow$ server (HTTP, localhost); server $\rightarrow$ simulator $\rightarrow$ model weights. External ``GitHub repository (tags)''.}
+
+\texttt{src/} and \texttt{run\_pipeline.py} hold parsing, preprocessing, classifiers, the LM predictor, decoder and statistics; \texttt{splits/} the locks and manifests; \texttt{scripts/} the evaluators, table and figure generators and demo builders (\texttt{build\_demo\_replays.py}, \texttt{sim\_core.py}, \texttt{word\_suggest.py}, \texttt{check\_demo.py}); \texttt{results/tables/} the read-only records; \texttt{prototype/} the server and UI; \texttt{tests/} 89 pytest tests; \texttt{docs/} the component documents. Locked results are reproduced by checking out a tagged commit and running its evaluator. The demonstrator starts with \texttt{python prototype/server.py} at \texttt{http://127.0.0.1:8000} (\texttt{?present=1} for presentation mode); playback needs no third-party package and no internet.
+
+\subh{5.3.4 System Screenshots}\label{s:5.3.4}
+Figs.~\ref{f:ss1} and~\ref{f:ss2} were captured from the running system.
+
+\fig{f:ss1}{figures/ss2_replay_mid.png}{0.86\linewidth}{Screenshot: recorded replay of held-out run D\_09 (intended ``COURSE'') at 4$\times$}
+In Fig.~\ref{f:ss1} the language-model column has spelled all six characters correctly in 20 sequences (0:43 recording time) and reports ``Finished -- 51 s sooner'', while the EEG-only column is still deciding the fourth character (72\% sure, needs 80\%). Its end card reports 5/6 correct in 44 sequences without the LM versus 6/6 in 20 with it, beside the paper's prespecified gains.
+
+\fig{f:ss2}{figures/ss5_wordsugg.png}{0.86\linewidth}{Screenshot: word-suggestion simulation (``GOOD MORNING'')}
+In Fig.~\ref{f:ss2} the suggestion row offered ``GOOD'' after ``G'' and ``MORNING'' after ``M'', so the right column finished in four selections (0:54, 13.3 characters/min) while the letters-only column was at the fifth of twelve; the screen labels this as a simulated concept feature. The quick-phrase simulation works the same way: spelling ``I N'' and selecting the water phrase completes ``I NEED WATER'' in four selections.
+
+%================== 5.4 TESTING ==================
+\sech{5.4 Testing Process}\label{s:5.4}
+\subh{5.4.1 Test Plan}\label{s:5.4.1}
+Testing had to show that the software meets its specification and that reported numbers are exactly what the locked methods produce. It combined unit and integration tests (pytest), protocol tests (locks, vault, run-once markers), \emph{reproduction tests} requiring post hoc evaluators and the demonstrator to regenerate locked per-character records, and UI tests of displayed numbers and timing.
+
+\subh{5.4.2 Features to be tested}\label{s:5.4.2}
+EDF parsing and target reconstruction; group-flash scoring; classifier protocol; locks, hashes and label vault; run-once evaluators; evaluator parity; demo API contract; replay parity; UI numbers; stopwatch and timing; simulation determinism; word-suggestion display and keystroke savings; recorded/simulated labelling; layout at projector resolutions.
+
+\subh{5.4.3 Test Strategy}\label{s:5.4.3}
+Bottom-up: parser, scorer and predictor in isolation, then the decoder on development data, then evaluators against locked outputs, then the demonstrator. Any change to evaluation code had to leave locked records unchanged; when refactoring broke this for the Study D evaluator, post hoc work ran from the tagged commits rather than ``fixing'' numbers. Determinism was tested by generating every file twice and comparing bytes.
+
+\subh{5.4.4 Test Techniques}\label{s:5.4.4}
+Unit testing; integration testing; regression by record-by-record comparison (decision, correctness, depth); property checks (masks tile the grid, stopwatch never decreases, displayed text equals stored text); black-box API tests with invalid and oversized requests; cross-implementation checks (\texttt{logic.js} under JavaScriptCore versus Python JSON); timing in headless Chrome; visual inspection of screenshots.
+
+\subh{5.4.5 Test Cases}\label{s:5.4.5}
+Table~\ref{t:testcases} lists representative test cases with their results.
+
+\tcap{t:testcases}{Test cases and results}
+\fontsize{9.5}{11}\selectfont\noindent\begin{longtable}{|c|>{\raggedright\arraybackslash}p{80pt}|>{\raggedright\arraybackslash}p{125pt}|>{\raggedright\arraybackslash}p{95pt}|>{\raggedright\arraybackslash}p{60pt}|}
+\hline
+\B{ID} & \B{Test case} & \B{Input / action} & \B{Expected} & \B{Result}\\ \hline \endhead
+TC1 & Layout and target integrity & 307 Study D files; cued target vs \texttt{CurrentTarget} & All pass; equal & Pass\\ \hline
+TC2 & Group-flash masks & Study Q, E, G files & Masks tile grid & Pass\\ \hline
+TC3 & Clean cache & Build training cache & No manifest run; hash recorded & Pass\\ \hline
+TC4 & Access flag, lock hash & Run without flag; edit a lock & Refuse; abort & Pass\\ \hline
+TC5 & Run-once marker & Run Study Q evaluator twice & Second run aborts & Pass\\ \hline
+TC6 & Evaluator parity & 498 OOF characters, $\alpha\in\{0,0.1,0.85\}$ & Identical decisions & Pass\\ \hline
+TC7 & Locked reproduction & Post hoc evaluators re-run locked config & Records identical & 349/349, 678/678, 1,296/1,296\\ \hline
+TC8 & Replay parity & Demo replays of 57 manifest runs & Equal post hoc records & 342/342\\ \hline
+TC9 & API whitelist & Unknown file, traversal, $>$16\,KB, $>$40 chars & Rejected & Pass\\ \hline
+TC10 & Byte identity, UI numbers & Load JSON twice; compute counters in \texttt{logic.js} & Identical; equal & Pass\\ \hline
+TC11 & Stopwatch, word display & All replay and simulation files & Flashes $\times$ 125\,ms; text matches & Pass\\ \hline
+TC12 & Timing & \texttt{?present=1} cold start & First frame $<$1\,s & 351\,ms; 206.1\,s total\\ \hline
+\end{longtable}\normalsize
+
+\subh{5.4.6 Test Results}\label{s:5.4.6}
+All 89 pytest tests and all 766 demonstrator checks pass. Four defects were found and fixed during testing: partial final sequences in online-stopped runs, playback stalling in headless browsers (made timer-driven), control keys typed as literal text in the word simulation (fixed before any number was reported) and word suggestions displayed as extra characters (display only). Two interrupted evaluator attempts (a parsing error and a zero-coverage character, both before any metric) were recorded and rerun once. The Study D evaluator at later revisions no longer reproduces the locked numbers; all Study D results are therefore reproduced from the tagged commits, where they match exactly.
+
+%================== 5.5 RESULTS ==================
+\sech{5.5 Results and Discussions}\label{s:5.5}
+Results are reported in the order they were produced: development experiments on clean data (Section~\ref{s:5.5.1}), the leakage audit (\ref{s:5.5.2}), the locked Study D finalist comparison (\ref{s:5.5.3}), the Study Q confirmatory test (\ref{s:5.5.4}), cross-study generalization and the E/G replication (\ref{s:5.5.5}), the Study D ablation and retrieval extensions (\ref{s:5.5.6}), arms that were retired (\ref{s:5.5.7}), the demonstrator (\ref{s:5.5.8}) and comparison with related work (\ref{s:5.5.9}). Every table states its evidence tier (Table~\ref{t:partitions}); development and post hoc numbers are never used as confirmatory evidence.
+
+%---------------------------------------------------------------
+\subh{5.5.1 Development Experiments on the Clean Pool}\label{s:5.5.1}
+\B{Preprocessing.} Four preprocessing variants were compared with the tuned SWLDA baseline under 3-fold run-grouped cross-validation on the 83 clean Study D runs (84,660 epochs, 498 characters); the held-out manifest was excluded. A narrow 1--12\,Hz band-pass without baseline correction gave the best epoch AUC and character accuracy (Table~\ref{t:preproc}); against the 0.1--30\,Hz reference the paired run-bootstrap difference was $+2.49$ AUC points (95\% CI 1.94 to 3.06) and $+5.02$ accuracy points (CI 0.80 to 9.24). Baseline correction did not help and was dropped. This configuration was locked before any classifier screen.
+
+\tcap{t:preproc}{Preprocessing ablation on the clean Study D pool (tuned SWLDA, 3-fold run-grouped CV; development tier)}
+{\setlength{\tabcolsep}{4pt}\st\noindent\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}X|c|c|c|c|}
+\hline
+\B{Band-pass / baseline correction} & \B{Epoch AUC} & \B{Char. acc. (\%)} & \B{Acc. after 2 seq. (\%)} & \B{Acc. after 5 seq. (\%)}\\ \hline
+None (unfiltered) / on & 0.736 & 63.05 & 28.31 & 49.40\\ \hline
+0.1--30\,Hz / on & 0.738 & 60.04 & 28.92 & 48.80\\ \hline
+0.1--30\,Hz / off (reference) & 0.735 & 62.05 & 30.32 & 50.80\\ \hline
+\B{1--12\,Hz / off (adopted)} & \B{0.760} & \B{67.07} & -- & --\\ \hline
+\multicolumn{5}{|l|}{Adopted minus reference (paired run bootstrap, 10,000 replicates): AUC $+2.49$ [1.94, 3.06]; accuracy $+5.02$ [0.80, 9.24] points}\\ \hline
+\end{tabularx}}\normalsize
+
+\B{Classifier screen.} Five classifiers were then screened with the same cross-validation over the 17 clean-pool subjects (Table~\ref{t:screen}). xDAWN with shrinkage LDA (M3a) had the highest AUC and beat M0 in 14 of 17 subjects, so it was locked as the finalist against M0. Shrinkage LDA (M2) had the highest out-of-fold character accuracy, while the Riemannian models (M3b, M3c) brought no gain. Temperature scaling lowered NLL for M2 and M3a but did not improve accuracy under the locked stopping rule. The character accuracies here use the development scorer on out-of-fold sequences and are not comparable with the held-out numbers in later tables.
+
+\tcap{t:screen}{Nested classifier screen on the clean Study D pool (17 subjects; development tier)}
+{\setlength{\tabcolsep}{3pt}\st\noindent\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}X|c|c|c|c|c|}
+\hline
+\B{Model} & \B{Epoch AUC} & \B{Char. acc. (\%)} & \B{Subj. AUC $>$ M0} & \B{Temp. $T$} & \B{NLL before / after $T$}\\ \hline
+M0 SGD logistic (baseline) & 0.803 & 32.13 & -- & -- & --\\ \hline
+M2 shrinkage LDA & 0.799 & 36.55 & 11/17 & 1.60 & 0.566 / 0.537\\ \hline
+\B{M3a xDAWN + shrinkage LDA (finalist)} & \B{0.813} & 34.54 & \B{14/17} & 1.24 & 0.524 / 0.518\\ \hline
+M3b xDAWN + tangent space + LR & 0.803 & 31.73 & -- & -- & --\\ \hline
+M3c Riemannian MDM & 0.794 & 32.53 & -- & -- & --\\ \hline
+\end{tabularx}}\normalsize
+
+\B{Stopping rule.} Before the audit, a 14-point sweep of the dynamic-stopping threshold $\tau$ and sequence limits traced a speed--accuracy frontier (Fig.~\ref{f:stopping}). The configuration first chosen ($\tau=0.80$, 2--10 sequences) matched the default's decisions exactly at 1.9\% fewer flashes. Because the sweep used sessions that later formed the held-out manifest, it is shown only as quarantined history; the locked evaluations use the default policy fixed beforehand.
+
+\todo{this plot is pre-audit (quarantined) history; keep only if you want the retired stopping sweep shown, otherwise delete it and its List-of-Figures entry}\par
+\fig{f:stopping}{figures/fig_stopping.pdf}{0.62\linewidth}{Speed--accuracy trade-off of the dynamic-stopping rule (pre-audit development sweep, 100 characters; label $=\tau$-min/max sequences; quarantined history, not used for any locked result)}
+
+%---------------------------------------------------------------
+\subh{5.5.2 Leakage Audit}\label{s:5.5.2}
+Retraining M0 with the 19 overlapping runs changed held-out fused accuracy from 78.40\% to 79.59\% (subject mean $+0.61$ points, CI $-1.66$ to $+2.94$) and EEG-only from 72.49\% to 72.78\%; every main interval included zero, so for this linear model the overlap inflated results by at most about 2 points (Fig.~\ref{f:leakage}). The audit mattered more for what it prevented: a stopping threshold tuned on test sessions and an inflated ablation would otherwise have been reported as held-out results.
+
+\fig{f:leakage}{figures/fig_leakage.pdf}{0.82\linewidth}{Leakage magnitude: paired subject-level difference in held-out accuracy (historical 102-run pool minus clean 83-run pool) for fused and EEG-only decoding; subject-bootstrap 95\% intervals, all including zero}
+
+%---------------------------------------------------------------
+\subh{5.5.3 Study D Finalist Comparison}\label{s:5.5.3}
+xDAWN-LDA (M3a) led M0 in development (AUC 0.813 vs 0.803; Table~\ref{t:screen}) but trailed on the frozen manifest (Table~\ref{t:studyd}): 74.26\% versus 78.40\% fused accuracy ($-4.20$ points, CI $-10.25$ to $+1.08$, $p=.266$), so M0 was retained. M3a stopped earlier (2.95 against 3.82 sequences per character), which raised its ITR but cost accuracy. A development winner losing on held-out data is exactly the case the one-shot protocol is designed to expose.
+
+\tcap{t:studyd}{Study D finalist comparison on the held-out manifest (57 runs, 17 subjects; accuracy in \%)}
+{\setlength{\tabcolsep}{3pt}\st\noindent\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}X|c|c|c|c|c|c|c|}
+\hline
+\B{Model} & \B{EEG-only} & \B{Fused} & \B{Seq./char} & \B{Flashes} & \B{ITR} & \B{Cued EEG} & \B{Cued fused}\\ \hline
+M0 (retained) & 72.49 & 78.40 & 3.82 & 65.0 & 32.1 & 74.71 & 84.12\\ \hline
+M3a (finalist) & 60.95 & 74.26 & 2.95 & 50.2 & 38.2 & 62.06 & 79.12\\ \hline
+\end{tabularx}}\normalsize
+
+%---------------------------------------------------------------
+\subh{5.5.4 Study Q Confirmatory Test}\label{s:5.5.4}
+Fixed fusion raised SE003 accuracy from 55.86\% to 59.41\% (+3.55 points, CI 2.47 to 4.78, Holm-adjusted $p=3.95\times10^{-5}$; Table~\ref{t:studyq}). Of the 36 subjects, 25 improved, 11 were unchanged and none declined (Fig.~\ref{f:slope}). The gain was significant in each of the three stimulus conditions (Table~\ref{t:qcond}). Over the first four sequences, where all characters contribute, fused accuracy after three sequences (41.98\%) matched EEG-only accuracy after four, a saving of about one 12-flash sequence (Fig.~\ref{f:depth}).
+
+\fig{f:slope}{figures/figQ_slope.pdf}{0.55\linewidth}{Study Q SE003: EEG-only versus fused accuracy per subject (blue: improved; grey: tied; black: pooled mean 55.9\% $\rightarrow$ 59.4\%)}
+
+\tcap{t:studyq}{Study Q SE003 confirmatory test and sensitivity analyses (36 subjects, 1,296 characters, $\alpha=0.1$)}
+{\setlength{\tabcolsep}{3pt}\fontsize{9.5}{11}\selectfont\noindent\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}X|c|c|c|c|c|c|}
+\hline
+\B{Reference / context} & \B{EEG} & \B{Fused} & \B{Gain [95\% CI]} & \B{Holm $p$} & \B{+/=/$-$} & \B{Tier}\\ \hline
+Locked reference, teacher-forced & 55.86 & 59.41 & +3.55 [2.47, 4.78] & $3.95\times10^{-5}$ & 25/11/0 & Confirm.\\ \hline
+Locked reference, decoded context & 55.86 & 58.95 & +3.09 [2.08, 4.17] & $5.0\times10^{-5}$ & 24/12/0 & Post hoc\\ \hline
+Cued target, teacher-forced & 68.67 & 76.39 & +7.72 [6.02, 9.49] & $3.0\times10^{-6}$ & 32/4/0 & Post hoc\\ \hline
+Cued target, decoded context & 68.67 & 73.61 & +4.94 [3.55, 6.40] & $9.0\times10^{-6}$ & 29/7/0 & Post hoc\\ \hline
+Shrinkage LDA, cued target & 74.00 & 79.40 & +5.40 [4.17, 6.71] & $3.98\times10^{-6}$ & -- & Post hoc\\ \hline
+\end{tabularx}}\normalsize
+
+\tcap{t:qcond}{Study Q SE003 fusion gain by stimulus condition (locked reference, teacher-forced context)}
+{\setlength{\tabcolsep}{4pt}\st\noindent\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}X|c|c|c|}
+\hline
+\B{Condition} & \B{Subjects} & \B{Gain [95\% CI] (points)} & \B{Holm $p$}\\ \hline
+All conditions (confirmatory) & 36 & +3.5 [2.5, 4.8] & $4.0\times10^{-5}$\\ \hline
+Colour intensification & 11 & +3.3 [1.0, 5.8] & .027\\ \hline
+Grey $\rightarrow$ colour & 12 & +3.5 [1.6, 5.6] & .021\\ \hline
+Grey $\rightarrow$ white & 13 & +3.8 [2.4, 5.6] & .009\\ \hline
+\end{tabularx}}\normalsize
+
+\fig{f:depth}{figures/fig2_depth_curve.pdf}{0.55\linewidth}{Study Q accuracy versus number of sequences (solid: depths 1--4, all characters; dashed: selection-biased later depths)}
+
+Fig.~\ref{f:heatmap} breaks the gain down by condition and depth. Fusion helps most when EEG evidence is thinnest: after one or two sequences the prior adds 10--13 points in every condition, falling to 2--4 points after nine or ten sequences, when the EEG alone is usually decisive. This is the behaviour expected of a bounded, calibrated prior with a small weight.
+
+\fig{f:heatmap}{figures/figQ_heatmap.pdf}{0.80\linewidth}{Study Q fusion gain (fused $-$ EEG-only, points) by stimulus condition and number of sequences observed, among characters reaching each depth}
+
+\B{Reference label and context.} The locked reference (the online selection) equalled the cued target for only 73.7\% of SE003 characters. Against cued targets EEG-only accuracy rose by 12.8 points and the fusion gain doubled to +7.72 points. With the decoder's own output as context, the realistic case, it was +4.94 points, so correct-context estimates are optimistic by about a third (Fig.~\ref{f:gains}). Shrinkage LDA beat M0 in EEG-only accuracy by 4.48 points, but fusion improved LDA too.
+
+\fig{f:gains}{figures/fig3_subject_gains.pdf}{0.62\linewidth}{Per-subject Study Q fusion gains (left: locked reference; middle: cued target; right: cued target, decoded context; diamonds: mean, 95\% CI)}
+
+%---------------------------------------------------------------
+\subh{5.5.5 Cross-study Generalization and External Replication}\label{s:5.5.5}
+\B{Generalization (exploratory).} Before the replication protocol was written, the Study D classifier was applied without tuning to Studies E and G, and EEG-only leave-one-subject-out (LOSO) training was compared for three training pools over three seeds (Table~\ref{t:transfer}, Fig.~\ref{f:transfer}). Zero-shot transfer kept useful discrimination (AUC 0.702 on E and 0.767 on G). Pooling D, E and G was the best training pool for every study, most clearly for the small Study E (48.55\% against 35.44\% with its own eight subjects). These are exploratory numbers used only to choose the replication design.
+
+\tcap{t:transfer}{Cross-study generalization on Studies E and G (Train runs, cued target, ten sequences; accuracy in \%)}
+{\setlength{\tabcolsep}{3pt}\st\noindent\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}X|c|c|c|c|c|}
+\hline
+ & \multicolumn{2}{c|}{\B{Zero-shot D$\rightarrow$X}} & \multicolumn{3}{c|}{\B{EEG-only LOSO, mean of 3 seeds (exploratory)}}\\ \cline{2-6}
+\B{Study} & \B{AUC} & \B{Acc.} & \B{Own study} & \B{Study D only} & \B{Pooled D+E+G}\\ \hline
+E (8 subjects) & 0.702 & 36.93 & 35.44 & 37.88 & \B{48.55}\\ \hline
+G (20 subjects) & 0.767 & 66.30 & 69.27 & 66.20 & \B{75.96}\\ \hline
+D (17 subjects) & -- & -- & 74.07 & 74.07 & \B{77.53}\\ \hline
+\end{tabularx}}\normalsize
+
+\fig{f:transfer}{figures/fig_transfer.pdf}{0.70\linewidth}{Exploratory LOSO accuracy by training pool (large dot: mean of three seeds; small dots: individual seeds)}
+
+\B{Prespecified replication.} The replication protocol (within-study LOSO, M0 with per-fold temperature, fixed $\alpha=0.1$, cued target, teacher-forced context) was committed alone (\texttt{305159a}) before any E/G evaluation. After the EEG-only arm reproduced earlier LOSO results exactly for all 28 subjects, fixed fusion improved accuracy in both studies (Table~\ref{t:eg}), including Study E with only 33\% EEG-only accuracy. Per-subject gains are shown in Fig.~\ref{f:eggain}: 7 of 8 Study E subjects and 14 of 20 Study G subjects improved, and only one subject (G-19) declined. With decoded context the gains were smaller (+1.05, $p=.078$, and +3.04, $p=.0024$).
+
+\tcap{t:eg}{External replication on Studies E and G (locked before evaluation; cued target)}
+{\setlength{\tabcolsep}{3pt}\st\noindent\begin{tabularx}{\linewidth}{|c|c|c|c|c|>{\centering\arraybackslash}X|c|c|}
+\hline
+\B{Study} & \B{$n$} & \B{AUC} & \B{EEG-only} & \B{Fused} & \B{Gain [95\% CI]} & \B{Holm $p$} & \B{+/=/$-$}\\ \hline
+E & 8 & 0.656 & 32.67 & 37.54 & +4.87 [3.13, 6.61] & .018 & 7/1/0\\ \hline
+G & 20 & 0.787 & 68.67 & 74.22 & +5.54 [3.32, 7.78] & .0024 & 14/5/1\\ \hline
+\end{tabularx}}\normalsize
+
+\par\vspace{10pt}\noindent\begin{minipage}{\linewidth}\centering
+\begin{minipage}[t]{0.48\linewidth}\centering\includegraphics[width=\linewidth]{figures/figE_gain.pdf}\par\small (a) Study E\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\centering\includegraphics[width=\linewidth]{figures/figG_gain.pdf}\par\small (b) Study G\end{minipage}
+\par\vspace{3pt}\fcap{f:eggain}{Per-subject fusion gain in the prespecified E/G replication (dashed: mean; band: 95\% CI)}\end{minipage}\par\vspace{8pt}
+
+%---------------------------------------------------------------
+\subh{5.5.6 Study D Ablation Ladder and Retrieval Extensions}\label{s:5.5.6}
+\B{Ablation ladder.} Fixed fusion ($\alpha=0.85$) raised accuracy from 70.80\% to 75.81\% and cut sequences from 4.92 to 3.79 (Table~\ref{t:ablation}), but did not survive Holm correction. The retrieval rungs changed accuracy by at most 1.18 points, and rungs 2 and 4 were identical in all 17 subjects (Fig.~\ref{f:ladder}). Subject banks held only 2--6 entries while personalization required 10, so the personalization path was never exercised on Study D.
+
+\tcap{t:ablation}{Study D ablation ladder (held-out manifest; accuracy in \%)}
+{\setlength{\tabcolsep}{3pt}\fontsize{9.5}{11}\selectfont\noindent\begin{tabularx}{\linewidth}{|c|>{\raggedright\arraybackslash}X|c|c|c|c|c|}
+\hline
+\B{Rung} & \B{Configuration} & \B{Locked} & \B{Cued} & \B{Seq./char} & \B{ITR} & \B{Holm $p$ (locked/cued)}\\ \hline
+0 & EEG only & 70.80 & 74.41 & 4.92 & 22.3 & --\\ \hline
+1 & Fixed LM, $\alpha=0.85$ & 75.81 & 81.76 & 3.79 & 31.9 & .861 / .258\\ \hline
+2 & Adaptive LM + global retrieval & 76.11 & 83.82 & 3.59 & 33.9 & 1.000\\ \hline
+3 & Adaptive LM + subject-only retrieval & 75.52 & 81.47 & 3.86 & 31.2 & 1.000\\ \hline
+4 & Adaptive LM + personalized retrieval & 76.11 & 83.82 & 3.59 & 33.9 & 1.000\\ \hline
+\end{tabularx}}\normalsize
+
+\fig{f:ladder}{figures/figD_ladder.pdf}{0.70\linewidth}{Per-subject accuracy across the Study D ablation ladder (frozen manifest, 17 subjects; each dot is one subject)}
+
+\B{Retrieval on text.} Because Study D's fixed vocabulary cannot test personalization, the retrieval code was debugged on a language-only benchmark built from four public-domain authors (train/tune/test split by position in each text). Every retrieval variant improved next-character prediction over the plain LM, and the gated blend was best on cross-entropy and keystroke savings (Table~\ref{t:ragbench}). These numbers check the code path; they are not evidence that participants would benefit.
+
+\tcap{t:ragbench}{Retrieval development benchmark on public-domain author text (macro over 4 authors; development tier)}
+{\setlength{\tabcolsep}{3pt}\st\noindent\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}X|c|c|c|c|c|}
+\hline
+\B{Predictor} & \B{Cross-entropy (nats)} & \B{Top-1 (\%)} & \B{Top-3 (\%)} & \B{MRR} & \B{Keystroke savings, top-3 (\%)}\\ \hline
+LM only & 4.463 & 20.8 & 32.3 & 0.334 & 32.3\\ \hline
+LM + global bank & 4.151 & 27.1 & 44.8 & 0.408 & 44.8\\ \hline
+LM + subject bank & 4.245 & 31.3 & 45.8 & 0.427 & 45.8\\ \hline
+\B{Gated blend} & \B{3.763} & 30.2 & \B{47.9} & \B{0.428} & \B{47.9}\\ \hline
+\end{tabularx}}\normalsize
+
+\B{Phase gates.} Both extensions were held to written go/no-go gates (Table~\ref{t:gates}). Live retrieval (G2) needed at least 700 tokens of each participant's own text, which the archive does not contain; a bank built from a different author made prediction worse (NLL 4.739 to 5.217), so a wrong bank is actively harmful. The adaptive scheduler (G3) needed an EEG simulator that reproduces known results; it matched Study Q but overestimated Study D accuracy by 17.9 points, so live flashing stayed uniform.
+
+\tcap{t:gates}{Phase-gate decisions for the extensions}
+{\setlength{\tabcolsep}{3pt}\st\noindent\begin{tabularx}{\linewidth}{|c|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|c|}
+\hline
+\B{Gate} & \B{Criterion} & \B{Observed} & \B{Decision}\\ \hline
+G2 & $\ge$700 tokens of participant text; chronological 60/20/20 split; bank from first 60\% & No participant text in bigP3BCI; mismatched-author bank raised NLL from 4.739 to 5.217 & No-go\\ \hline
+G3 (Q) & Simulated LOSO accuracy within 0.05 of the known result; depth curve passes & 71.67\% vs 68.75\% (error 2.9 points); curve MAE 0.028 & Pass\\ \hline
+G3 (D) & Same & 93.70\% vs 75.81\% (error 17.9 points); curve MAE 0.079 & Fail\\ \hline
+\end{tabularx}}\normalsize
+
+%---------------------------------------------------------------
+\subh{5.5.7 Retired Arms}\label{s:5.5.7}
+Several ideas were tried and dropped. They are listed in Table~\ref{t:dead} so that the final design can be read against what did not work; all pre-audit numbers are quarantined history.
+
+\tcap{t:dead}{Retired arms and the reason each was dropped}
+{\setlength{\tabcolsep}{3pt}\st\noindent\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{95pt}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{110pt}|}
+\hline
+\B{Arm} & \B{Observed result} & \B{Reason retired}\\ \hline
+CNN classifier (Phase 0) & Best validation balanced accuracy 0.638; about 22\% character accuracy after row/column softmax decoding & Weaker than linear models; never connected to the locked pipeline\\ \hline
+SWLDA + CNN ensemble & Designed, not run & Dropped with the CNN\\ \hline
+Focus Scan (row-then-column) & Corrected replay: 13.89 flashes/char at 25.89\% accuracy (18 sessions); the original 75\% flash-saving claim could not be verified & Independent stage locking compounds errors; speed bought with accuracy\\ \hline
+Tuned stopping threshold & 1.9\% fewer flashes at identical decisions (Fig.~\ref{f:stopping}) & Tuned on sessions later held out; withdrawn\\ \hline
+Subject-only retrieval & $+0.25$ points after gating, $p=1.0$ & Banks of 2--6 entries; data, not mechanism, is the limit\\ \hline
+M3a xDAWN-LDA & Development AUC leader; $-4.20$ points on the manifest & Lost the one-shot finalist test\\ \hline
+Adaptive flash scheduler & Simulator failed the Study D known-result check & Gate G3 not met\\ \hline
+\end{tabularx}}\normalsize
+
+%---------------------------------------------------------------
+\subh{5.5.8 Demonstrator Results}\label{s:5.5.8}
+Over all 57 manifest runs against cued targets, the replays reproduce the locked decoder exactly (Table~\ref{t:wc}, top). A replay ends with the decoded text, per-character confidence and both arms side by side (Fig.~\ref{f:ss3}). In simulation (10 presets $\times$ 50 seeds; Table~\ref{t:wc}, bottom; Fig.~\ref{f:wc}), word suggestions cut selections from 13.6 to 8.26 (35.6\% keystroke savings) and raised typing rate from 4.35 to 7.18 characters per minute with accuracy unchanged (Fig.~\ref{f:ss6}). They were slower than letters alone in 46 of 500 runs, most often for ``YES'', and ITR barely moved, because a suggestion selection carries about as much information as a letter. Quick phrases completed each message in two to four selections (Fig.~\ref{f:ss4}). All simulation results are labelled as such in the interface and are not reported as measured EEG.
+
+\tcap{t:wc}{Demonstrator replay and word-suggestion simulation results}
+{\setlength{\tabcolsep}{3pt}\st\noindent\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}X|c|c|c|c|c|}
+\hline
+\B{Replay of 57 manifest runs (cued)} & \B{Accuracy} & \multicolumn{2}{c|}{\B{Sequences / char}} & \multicolumn{2}{c|}{\B{ITR (bits/min)}}\\ \hline
+EEG only & 74.7\% & \multicolumn{2}{c|}{4.98} & \multicolumn{2}{c|}{21.5}\\ \hline
+LM, $\alpha=0.1$ & 84.1\% & \multicolumn{2}{c|}{3.77} & \multicolumn{2}{c|}{34.1}\\ \hline
+\B{Simulation (50 seeds, 10 presets)} & \B{Accuracy} & \B{Time (s)} & \B{Selections} & \B{Chars/min} & \B{Savings}\\ \hline
+EEG only, letters & 92.18\% & 198.7 & 13.6 & 4.08 & 0\\ \hline
+LM, letters & 93.86\% & 188.2 & 13.6 & 4.35 & 0\\ \hline
+LM + word suggestions & 94.78\% & 118.5 & 8.26 & 7.18 & 35.6\%\\ \hline
+\end{tabularx}}\normalsize
+
+\fig{f:wc}{figures/fig_wc_sim.pdf}{0.88\linewidth}{Word-suggestion simulation: (a) characters per minute per preset and arm; (b) keystroke savings with suggestions (dashed: pooled mean)}
+
+\fig{f:ss3}{figures/ss3_replay_end.png}{0.86\linewidth}{Screenshot: completed replay of held-out run D\_09 with EEG-only and LM-fused arms side by side}
+
+\fig{f:ss4}{figures/ss4_phrase.png}{0.86\linewidth}{Screenshot: quick-phrase selection (simulation)}
+
+\fig{f:ss6}{figures/ss6_wc_end.png}{0.86\linewidth}{Screenshot: completed word-suggestion simulation (``GOOD MORNING'') with selection count and keystroke savings}
+
+%---------------------------------------------------------------
+\subh{5.5.9 Comparison with Related Work}\label{s:5.5.9}
+\todo{sync Table~\ref{t:sota} with the paper's final context table (paper/tables/tab\_sota.tex) before submission}\par
+Table~\ref{t:sota} places the results beside the closest studies. On the same archive, Gorenshtein et al. report +1.93 points of net correct selections for GPT-2 fixed fusion on $6\times6$ grids \rf{gorenshtein2026limits}, against +3.55 to +5.54 points here; simulations and online studies report speed metrics \rf{parthasarathy2026nearoptimal,hong2026chatbci}. Because data, paradigms, decoders and references differ and no shared split exists, this is context, not a ranking; the distinguishing feature of this work is its protocol. Fig.~\ref{f:forest} brings together every fusion gain measured in this project.
+
+\tcap{t:sota}{Comparison with related work (not a ranking; settings differ)}
+\fontsize{9}{10.5}\selectfont\noindent\begin{longtable}{|>{\raggedright\arraybackslash}p{68pt}|>{\raggedright\arraybackslash}p{78pt}|>{\raggedright\arraybackslash}p{78pt}|>{\raggedright\arraybackslash}p{60pt}|>{\raggedright\arraybackslash}p{100pt}|}
+\hline
+\B{Study} & \B{Data, setting} & \B{Split} & \B{LM} & \B{Reported result}\\ \hline \endhead
+Gorenshtein \textit{et al.} \rf{gorenshtein2026limits} & bigP3BCI, 47 with ALS; offline & Per-session decoders & 22 priors & GPT-2 fixed fusion +1.93 points\\ \hline
+Hong \textit{et al.} \rf{hong2026chatbci} & 7 healthy; online & After calibration & GPT-3.5 words & ITR$^*$ 64.76--83.46 bits/min\\ \hline
+Parthasarathy \textit{et al.} \rf{parthasarathy2026nearoptimal} & 78 healthy; simulation & Within/across subject & 14 LLMs & Within 5\% of a bound\\ \hline
+Speier \textit{et al.} \rf{speier2017comparison} & 25 healthy; offline + online & 3-fold CV & Particle filter & 9.78--11.97 chars/min\\ \hline
+\B{This work} & bigP3BCI Q (36), E (8), G (20); offline & Session-held-out / LOSO, locked & DistilGPT-2, $\alpha=0.1$ & +3.55 (Q), +4.87 (E), +5.54 (G) points\\ \hline
+\end{longtable}\normalsize
+
+\fig{f:forest}{figures/fig4_fusion_forest.pdf}{0.95\linewidth}{Language-model fusion gains across all tests (a) and EEG-only versus fused accuracy for the prespecified tests (b); 95\% subject-bootstrap intervals}
+
+%================== 5.6 INFERENCES ==================
+\sech{5.6 Inferences Drawn}\label{s:5.6}
+(1) A small, fixed prior helps consistently: all three prespecified tests improved, no Study Q subject got worse, and the gain held across conditions, depths, two classifiers and decoded context. (2) It helps under weak EEG evidence, modestly: seven of eight Study E subjects improved, but with decoded context the gain was small and not significant -- consistent with a bounded, calibrated prior. (3) The reference label is not a detail: scoring against recorded selections measures agreement with the online decoder and halved the measured gain. (4) Realistic context costs about a third of the gain. (5) Development winners can lose on held-out data. (6) Leakage was real but small for a linear model -- the reason to audit before, not after. (7) Personalization and scheduling need data the archive lacks. (8) In simulation, word-level prediction was the larger lever for speed, raising characters per minute by about 65\%.
+
+%================== 5.7 VALIDATION ==================
+\sech{5.7 Validation of Objectives}\label{s:5.7}
+Table~\ref{t:validation} maps each objective to its evidence.
+
+\tcap{t:validation}{Validation of objectives}
+\st\noindent\begin{longtable}{|c|>{\raggedright\arraybackslash}p{290pt}|>{\raggedright\arraybackslash}p{60pt}|}
+\hline
+\B{Obj.} & \B{Evidence} & \B{Status}\\ \hline \endhead
+O1 & Pipeline end to end; integrity checks pass; locked results reproduce from tags & Achieved\\ \hline
+O2 & 19/102 runs found and quarantined; locks, hashes, vault, run-once markers tested (TC3--TC5) & Achieved\\ \hline
+O3 & Finalist locked; one manifest comparison; M0 retained (Table~\ref{t:studyd}) & Achieved\\ \hline
+O4 & Study Q +3.55, E +4.87, G +5.54 points under locked protocols (Tables~\ref{t:studyq},~\ref{t:eg}) & Achieved\\ \hline
+O5 & Leakage magnitude, cued re-scoring, decoded context, LDA baseline reported & Achieved\\ \hline
+O6 & Both modules implemented and gated; gates not met & Partial\\ \hline
+O7 & Replay parity 342/342; 766 checks pass; phrase and word simulations; presentation mode & Achieved\\ \hline
+\end{longtable}\normalsize
+\clearpage
